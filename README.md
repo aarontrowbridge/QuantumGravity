@@ -11,6 +11,8 @@
 
 `128 / 128` Lean 4 proofs (`28` shared + `100` QG-specific) · `0` `sorry` · `61` pure-NumPy audits · `26` vector PDFs · [Read Monograph (v35, 71 pp.)](paper/qg_spectral_closures_v35.pdf)
 
+> **arXiv v1 vs. Live `main`:** `paper/qg_spectral_closures_v35.pdf` is the exact **arXiv v1** snapshot (`71` pages, `26` figures, Lean `#1–#127`, submitted Dec 24, 2026). The live `main` branch actively advances the remaining constructive frontier ahead of arXiv v2 — currently at **`128 / 128` verified Lean 4 theorems** (`+#128` in `lean/`).
+
 **Author:** Aaron Trowbridge (Independent Researcher, Brooklyn, NY) · **Suite:** [`CausalSpectralClosures`](https://github.com/aarontrowbridge/CausalSpectralClosures) · [`ImpurityComplexity`](https://github.com/aarontrowbridge/ImpurityComplexity) ([arXiv:2612.39674](https://arxiv.org/abs/2612.39674)) · [`YangMills`](https://github.com/aarontrowbridge/YangMills)
 
 ---

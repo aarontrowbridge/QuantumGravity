@@ -46,7 +46,7 @@ jobs:
           test -s paper/figures/fig22_nonperturbative_4d_as_lattice_bphz_measure.pdf
 
   lean4-verification:
-    name: Lean 4 Machine-Checked Proofs (123/123)
+    name: Lean 4 Machine-Checked Proofs (127/127)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

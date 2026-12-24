@@ -2,8 +2,8 @@ import QuantumGravity
 
 /-!
 Axiom audit for `QuantumGravity`: run `lake env lean Audit.lean`.
-Verifies all 123 / 123 theorems under `QGSpectralClosures` (28 re-exported from
-`CausalSpectralClosures` + 95 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
+Verifies all 127 / 127 theorems under `QGSpectralClosures` (28 re-exported from
+`CausalSpectralClosures` + 99 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
 Expected output for every theorem: strictly standard Lean/Mathlib axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx`.
 -/
@@ -131,3 +131,7 @@ Expected output for every theorem: strictly standard Lean/Mathlib axioms
 #print axioms QGSpectralClosures.global_sl4_geodesic_convexity_bakry_emery_ricci_and_block_spin_hessian
 #print axioms QGSpectralClosures.faddeev_popov_log_barrier_convexity_helffer_sjostrand_and_ricci_trichotomy
 #print axioms QGSpectralClosures.exact_unimodular_eh_two_sided_coercivity_and_preconditioned_helffer_sjostrand
+#print axioms QGSpectralClosures.localized_rough_link_calm_distance_combes_thomas_and_annealed_cluster_decoupling
+#print axioms QGSpectralClosures.herglotz_holder_momentum_supremum_all_n_offshell_mswi_and_geodesic_fp_barrier
+#print axioms QGSpectralClosures.herbst_lsi_peierls_rough_percolation_volume_independent_block_spin_and_gribov_collar
+#print axioms QGSpectralClosures.multiscale_sl4_schur_block_spin_convexity_balaban_inductive_ball_and_ir_af_closure

@@ -1,6 +1,6 @@
 # Numerical Audits & Publication Figure Generators
 
-This directory contains all **58 numerical audit scripts** (`tracks/track1`–`track59`, omitting unused index `track3`), **24 cached high-precision JSON result bundles** (`tracks/track36_results.json`–`track59_results.json`), the unified Nature/PRX plotting style module (`qg_pub_style.py`), and all **26 publication figure generators** (**4 main-body conceptual schematics** `figures/make_main_fig01.py`–`make_main_fig04.py` + **22 quantitative appendix master figures** `figures/make_fig01.py`–`make_fig22.py`).
+This directory contains all **59 numerical audit scripts** (`tracks/track1`–`track60`, omitting unused index `track3`), **25 cached high-precision JSON result bundles** (`tracks/track36_results.json`–`track60_results.json`), the unified Nature/PRX plotting style module (`qg_pub_style.py`), and all **26 publication figure generators** (**4 main-body conceptual schematics** `figures/make_main_fig01.py`–`make_main_fig04.py` + **22 quantitative appendix master figures** `figures/make_fig01.py`–`make_fig22.py`).
 
 All scripts use portable `pathlib.Path(__file__).resolve()` paths (pure `numpy` + `matplotlib`, zero `scipy`) and can be executed from **any working directory**.
 
@@ -25,7 +25,7 @@ python3 numerics/tracks/track52_nonperturbative_4d_lattice_hmc.py
 
 - Vector PDFs are written to `paper/figures/fig_mainXX_*.pdf` and `paper/figures/figXX_*.pdf`.
 - Diagnostic preview PNGs are written to `numerics/preview/` (gitignored; created automatically).
-- Cached JSON outputs for Tracks 36–59 are written to and read from `numerics/tracks/trackXX_results.json`.
+- Cached JSON outputs for Tracks 36–60 are written to and read from `numerics/tracks/trackXX_results.json`.
 
 ---
 
@@ -131,3 +131,4 @@ python3 numerics/tracks/track52_nonperturbative_4d_lattice_hmc.py
 | 57 | `track57_nonperturbative_4d_asymptotic_safety.py` | Non-perturbative 4D AS audit: coupled 2-channel Banach–Kantorovich, 4-regulator stability, $S^4$ $f(R)$ ($N=50$) & $L=4,6,8$ lattice crossing (+ `track57_results.json`) |
 | 58 | `track58_constructive_bphz_overlapping_and_interacting_measure.py` | Constructive 3-loop $K_4$ overlapping Zimmermann forests (28.7 orders), analytic $C_{\mathrm{tot}}^{(1)} < 30$ & 40-scale Polchinski flow (+ `track58_results.json`) |
 | 59 | `track59_all_n_vertex_banach_lipschitz_and_mswi_flow.py` | Coupled all-$n$ graviton vertex hierarchy ($N_{\max} = 4$–$8$, $N = 10, 12$ plateau), Banach-space Fréchet Hessian Lipschitz contraction ($K < 1$, $0/1{,}000$ stress violations) & 50-e-fold bimetric mSWI invariant-manifold IR restoration (+ `track59_results.json`) |
+| 60 | `track60_sl4_bakry_emery_geodesic_convexity_and_hessian_audit.py` | Global $SL(4,\mathbb{R})/SO(4)$ geodesic convexity, Cartan–Einstein $\mathrm{Ric} = -g$, uniform Bakry–Émery gap ($\lambda_{\mathrm{BE}} = m_k^2/\kappa^2 - 1 > 0$), and 4D $L = 4$ ($2{,}304$-DOF) lattice Poincaré ($0/6{,}174$ violations), block-spin Hessian ($0/252$ violations) & Helffer–Sjöstrand decay stiffening audit (+ `track60_results.json`) |

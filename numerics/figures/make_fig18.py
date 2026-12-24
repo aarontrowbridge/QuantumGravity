@@ -171,7 +171,7 @@ def main() -> None:
         fontsize=4.60, color=PALETTE["slate"], ha="right", va="bottom",
     )
 
-    clean_tag(ax_a, 0.98, 0.72, r"Track 42 · Lean #94",
+    clean_tag(ax_a, 0.98, 0.72, r"Sec. 7 · Lean #94",
               color=PALETTE["navy"], ha="right", va="top", fontsize=5.15, bold=True, bg=True)
 
     ax_a.set_xlim(9.0e-4, 10.5)
@@ -312,7 +312,7 @@ def main() -> None:
         zorder=7,
     )
 
-    clean_tag(ax_b, 0.985, 0.028, r"Tracks 43–44 · Lean #95–#96",
+    clean_tag(ax_b, 0.985, 0.028, r"Sec. 7 · Lean #95–#96",
               color=PALETTE["navy"], ha="right", va="bottom", fontsize=4.95, bold=True, bg=True)
 
     ax_b.set_xlim(0.9540, 0.9866)
@@ -474,7 +474,7 @@ def main() -> None:
         zorder=9,
     )
 
-    clean_tag(ax_c, 0.025, 0.035, r"Track 45 · Lean #97",
+    clean_tag(ax_c, 0.025, 0.035, r"Sec. 7 · Lean #97",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=5.15, bold=True, bg=True)
 
     ax_c.set_xlim(0.85, 2.0e9)
@@ -550,7 +550,7 @@ def main() -> None:
         zorder=7,
     )
 
-    clean_tag(ax_d, 0.985, 0.975, r"$S^4$ ($H_{\mathrm{UV}} = M_*$) · Track 46 · Lean #98",
+    clean_tag(ax_d, 0.985, 0.975, r"$S^4$ ($H_{\mathrm{UV}} = M_*$) · Sec. 7 · Lean #98",
               color=PALETTE["navy"], ha="right", va="top", fontsize=4.85, bold=True, bg=True)
 
     ax_d.set_yscale("symlog", linthresh=5.0, linscale=0.55)

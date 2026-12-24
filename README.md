@@ -2,14 +2,14 @@
 
 **Causal Spectral Closures for Four-Dimensional Quantum Gravity**
 
-[![Lean 4](https://img.shields.io/badge/Lean%204-127%2F127%20Verified-1B365D.svg)](#verification-architecture)
+[![Lean 4](https://img.shields.io/badge/Lean%204-128%2F128%20Verified-1B365D.svg)](#verification-architecture)
 [![Sorry](https://img.shields.io/badge/sorry-0-0F766E.svg)](#verification-architecture)
 [![Paper](https://img.shields.io/badge/Monograph-71%20pp.%20%7C%2026%20PDFs-2B6CB0.svg)](paper/qg_spectral_closures_v35.pdf)
 [![Numerics](https://img.shields.io/badge/Audits-61%20Scripts-475569.svg)](numerics/)
 [![Code](https://img.shields.io/badge/Code-PolyForm%20NC%201.0.0-6D3B8E.svg)](LICENSE-CODE)
 [![Paper](https://img.shields.io/badge/Paper-CC%20BY--NC--SA%204.0-C87A14.svg)](LICENSE-PAPER)
 
-`127 / 127` Lean 4 proofs (`28` shared + `99` QG-specific) · `0` `sorry` · `61` pure-NumPy audits · `26` vector PDFs · [Read Monograph (v35, 71 pp.)](paper/qg_spectral_closures_v35.pdf)
+`128 / 128` Lean 4 proofs (`28` shared + `100` QG-specific) · `0` `sorry` · `61` pure-NumPy audits · `26` vector PDFs · [Read Monograph (v35, 71 pp.)](paper/qg_spectral_closures_v35.pdf)
 
 **Author:** Aaron Trowbridge (Independent Researcher, Brooklyn, NY) · **Suite:** [`CausalSpectralClosures`](https://github.com/aarontrowbridge/CausalSpectralClosures) · [`ImpurityComplexity`](https://github.com/aarontrowbridge/ImpurityComplexity) ([arXiv:2612.39674](https://arxiv.org/abs/2612.39674)) · [`YangMills`](https://github.com/aarontrowbridge/YangMills)
 
@@ -30,16 +30,16 @@ Inside this single closure:
 
 ---
 
-## Structure & Verified Results (`6` Lemmas · `6` Theorems · `5` Corollaries · `127` Lean Proofs)
+## Structure & Verified Results (`6` Lemmas · `6` Theorems · `5` Corollaries · `128` Lean Proofs)
 
 | Pillar | Monograph | Key Machine-Checked & Numerical Results |
 | :--- | :--- | :--- |
 | **I. Duality & IR CQ** | Secs. 2–3, App. A | Zero-ghost pseudomodes, BQP rank, Herglotz-cliff cure, DMFT–FRG isomorphism, cutoff-free CQ Schur/SQL bounds ($\tau_{\mathrm{mem}} \le 5.96\,\mathrm{ms}$, $0.84\,\mu\mathrm{m}$ Osmium in $3.1\,\mathrm{hr}$), Everettian einselection & Zurek Born rule (#116). |
 | **II. UV Asymptotic Safety** | Sec. 4, App. B | Sixfold $0 < \eta_h < 2$ equivalence, $D = 3+1$ pinch (#117), 2-channel Banach–Kantorovich ($h_{\mathrm{NK}} \sim 10^{-12}$), 4-regulator $d_s^{\mathrm{UV}} \in [1.427, 1.456]$, $S^4$ $f(R)$ ($N=50$), $L=4,6,8$ lattice crossing ($\beta_g^* = 0.3121$), $U(1)_Y$ rescue & seesaw dichotomy. |
-| **III. Constructive 4D QG** | Sec. 5, App. C | Mathlib `infinitePi`/`withDensity` FP measures, literal `NormedSpace.exp` $SL(4,\mathbb{R})/SO(4)$ Mayer/MGF KP closure (#118), OS GNS $\mathcal{H}_{\mathrm{phys}}$ (#113), $\alpha_{\mathrm{GR}} = \frac{3}{184\pi}$ hyperbolic RG stable manifold (#119), all-$n$ Banach vertex contraction ($K_\infty = 0.471/0.545$) & 50-e-fold mSWI invariance (#120, #125), global Bakry–Émery geodesic convexity + 4-index `ehDensity4` coercivity (#121–#123), calm-distance Combes–Thomas (`0/524,288` to $w_e = 10^8$, #124), Herbst LSI Peierls percolation & volume-independent 4D block-spin bounds (#126), and gauge-fixing-free multiscale Schur block-spin convexity + Balaban inductive ball (#127). |
+| **III. Constructive 4D QG** | Sec. 5, App. C | Mathlib `infinitePi`/`withDensity` FP measures, literal `NormedSpace.exp` $SL(4,\mathbb{R})/SO(4)$ Mayer/MGF KP closure (#118), OS GNS $\mathcal{H}_{\mathrm{phys}}$ (#113), $\alpha_{\mathrm{GR}} = \frac{3}{184\pi}$ hyperbolic RG stable manifold (#119), all-$n$ Banach vertex contraction ($K_\infty = 0.471/0.545$) & 50-e-fold mSWI invariance (#120, #125), global Bakry–Émery geodesic convexity + 4-index `ehDensity4` coercivity (#121–#123), calm-distance Combes–Thomas (`0/524,288` to $w_e = 10^8$, #124), Herbst LSI Peierls percolation & volume-independent 4D block-spin bounds (#126), gauge-fixing-free multiscale Schur block-spin convexity + Balaban inductive ball (#127), and exact Quantum Brascamp–Lieb marginal convexity + CGF $D^2\mathcal{R}_M = -\mathrm{Cov}$ all-scale mutual induction (#128). |
 | **IV. Curved & Black Holes** | Sec. 6, App. D | $\mathrm{dS}_4$ principal-series positivity, Wald floor, $H_{\mathrm{hor}}$ $SO(3)$ Cardy microstates ($c_{\log}^{\mathrm{Sen}} = 31/15$) & MSS cap (#106), two-layer nonlinear $\ell=0,2,4$ double-null PDE (#109), Ingoing Kerr–Schild regularity, and unitary $4/7$ Page turnover onto $C_V > 0$ remnants. |
 | **V. Cosmic History & Gates** | Secs. 7–8, App. E | Foliated ADM FRG bounce ($b_4^{(3)} > 0$, #112), BKL cap ($\Omega_\sigma < 0.0725$), $S^4$ Weyl positivity, continuum OS4 $\Omega_\Lambda^* = 0.6893$ (#107), DESI DR2 $\mathcal{R}_K$, $3.44\,\mathrm{meV}$ $U(1)_D$ DM, and five 2026–2040 experimental gates. |
-| **Unified Master Theorem** | Sec. 5, App. F | **Lean #115** (`quantum_gravity_unified_spectral_closure_master_theorem`) stitches Pillars I–V (#8, #10, #104–#114) from one shared input package, extended by **#116–#127**. |
+| **Unified Master Theorem** | Sec. 5, App. F | **Lean #115** (`quantum_gravity_unified_spectral_closure_master_theorem`) stitches Pillars I–V (#8, #10, #104–#114) from one shared input package, extended by **#116–#128**. |
 
 ---
 
@@ -47,12 +47,12 @@ Inside this single closure:
 
 ```text
 CausalSpectralClosures @ 13e7690   (28 shared core theorems)
-        └── QuantumGravity/lean/   (+99 QG-specific theorems = 127 / 127 verified)
+        └── QuantumGravity/lean/   (+100 QG-specific theorems = 128 / 128 verified)
             ├── QuantumGravity/QGSpectralClosures.lean
             └── Audit.lean         (#print axioms -> [propext, Classical.choice, Quot.sound])
 ```
 
-- **Tier I (Exact Theorems):** `127 / 127` Lean 4 (`v4.37.1`) proofs, `0` `sorry`, strictly standard axioms.
+- **Tier I (Exact Theorems):** `128 / 128` Lean 4 (`v4.37.1`) proofs, `0` `sorry`, strictly standard axioms (`v35` arXiv snapshot documents `#1–#127`; `#128` extends the constructive mutual induction in `lean/`).
 - **Tier II (Numerical Closures):** `61` pure-NumPy scripts (`numerics/tracks/`) + `26` vector PDF generators (`numerics/figures/`).
 - **Tier III (Empirical Verdict):** 12 published 2016–2025 datasets + 5 decisive 2026–2040 gates.
 - **Honest Open Frontiers (Sec. 8):** (1) wiring an unbroken literal bare-lattice Balaban induction directly from the unexpanded UV-stabilized 4D integral without intermediate operator/Banach steps; (2) exascale 3+1D AMR relativity & $L \gtrsim 32^4$ dynamical-fermion CDT/EDT lattices; (3) the 2026–2040 experimental verdict.
@@ -62,8 +62,8 @@ CausalSpectralClosures @ 13e7690   (28 shared core theorems)
 ## Verify & Build Locally
 
 ```bash
-make verify    # Path hygiene, py_compile (61 scripts), figure smoke tests, 127/127 Lean audit
-make lean      # Lean 4 build + 127/127 #print axioms audit only
+make verify    # Path hygiene, py_compile (61 scripts), figure smoke tests, 128/128 Lean audit
+make lean      # Lean 4 build + 128/128 #print axioms audit only
 make figures   # Regenerate all 26 vector PDFs into paper/figures/ (pure numpy + matplotlib)
 make paper     # Compile 71-page monograph PDF (pdflatex x 3)
 ```

@@ -13,6 +13,9 @@ It lives cleanly outside `lean/` so that the verified library (`make verify` / `
 | **Zero-`sorry` `subgoal_1` Bridge (`984` lines)** | `qg_goal/SubGoal1Bridge.lean` | **PROVED (`0 sorry`)** — reflection-symmetrized bare `SL(4,ℝ)/SO(4)` Schur OS RP & Balaban atomic decomposition | Strictly `[propext, Classical.choice, Quot.sound]` |
 | **Zero-`sorry` Analytic Bounds (`489` lines)** | `qg_goal/SubGoal1AnalyticBounds.lean` | **PROVED (`0 sorry`)** — Pure 4D GR `α_GR` brackets, `λ_BE > 18`, `C_BS < 27`, midpoint coercivity, all-scale `#131–#132` NK/BK/IR-AF certificate | Strictly `[propext, Classical.choice, Quot.sound]` |
 | **Zero-`sorry` Literal Measure & RG Tower (`875` lines)** | `qg_goal/SubGoal1LiteralMeasureOSRP.lean` | **PROVED (`0 sorry`)** — literal `S_4 ⋉ ℤ_L^4` hypercubic invariance, `MeasureTheory.integral` Cauchy–Schwarz & `Θ`-invariance, `k`-scale `qgCoarsePow` RG tower | Strictly `[propext, Classical.choice, Quot.sound]` |
+| **Zero-`sorry` `SL(4,ℝ)/SO(4)` Exp Chart & Bare Measure (`1,207` lines)** | [`qg_goal/SubGoal1LiteralSL4MeasureAndGaussianBridge.lean`](SubGoal1LiteralSL4MeasureAndGaussianBridge.lean) | **PROVED (`0 sorry`, `43/43` theorems)** — global `NormedSpace.exp` chart `ℝ⁹ → UnimodularMetricSpace4D`, `det(exp H) = 1`, compact-support `muRef4D`, literal `0 < qgBarePartitionFunction` (`hZ_pos`), and strict variance positivity (`dim H_QG ≥ 2` brick) | Strictly `[propext, Classical.choice, Quot.sound]` |
+| **Zero-`sorry` Balaban Master Reduction (`628` lines)** | [`qg_goal/SubGoal1BalabanMasterReduction.lean`](SubGoal1BalabanMasterReduction.lean) | **PROVED (`0 sorry`, `10/10` theorems)** — `MinimalQGBalabanInput → Nonempty HardenedConstructive4DQGSolution` directly from literal `qgBareExpectation` (`Cauchy`, `E0'`, `SO(4)`, `S_4^conn ≠ 0` transfers + IR-AF `α_run k → 0` via `#132`) | Strictly `[propext, Classical.choice, Quot.sound]` |
+| **Zero-`sorry` Curved Hessian, Schur RG & `S_4^conn` (`1,673` lines)** | [`qg_goal/SubGoal1CurvedSL4HessianAndBrascampLieb.lean`](SubGoal1CurvedSL4HessianAndBrascampLieb.lean) | **PROVED (`0 sorry`, `10/10` theorems)** — bare `qgBareAction4D` Maurer–Cartan coercivity (`#123`), exact zero-loss block-spin Schur-complement convexity, unconditional literal-integral quartic cumulant `κ_4 < 0` (`S_4^conn ≠ 0`) vs. Gaussian `0`, and 1D/finite-vector Brascamp–Lieb variance bounds | Strictly `[propext, Classical.choice, Quot.sound]` |
 | **Single Open Frontier-1 Leaf (`subgoal_1`)** | `qg_goal/QGContinuumTarget.lean` | **1 `sorry`** (multiscale Balaban RG on `qgBareAction4D`) | `sorryAx` (isolated to `subgoal_1` only) |
 | **Immutable Final Target (v1)** | `constructive_4d_unimodular_quantum_gravity_existence` | Compiles cleanly; depends **only** on `subgoal_1` | `[propext, Classical.choice, Quot.sound, sorryAx]` |
 | **Hardened v2 Target (`463` lines)** | `qg_goal/QGContinuumTargetHardened.lean` | `hardened_subgoal_2` **PROVED (`0 sorry`)**; **1 open `sorry`** leaf (`hardened_subgoal_1`, line 444) | `hardened_subgoal_2`: standard axioms only |
@@ -64,6 +67,11 @@ cd repos/QuantumGravity/lean
 lake env lean -DwarningAsError=true ../qg_goal/SubGoal1Bridge.lean
 lake env lean -DwarningAsError=true ../qg_goal/SubGoal1AnalyticBounds.lean
 lake env lean -DwarningAsError=true ../qg_goal/SubGoal1LiteralMeasureOSRP.lean
+# The 3 files below import QGContinuumTargetHardened; build its .olean into a scratch dir via -R ../qg_goal
+# and pass LEAN_PATH="$SCRATCH:$(lake env printenv LEAN_PATH)" without modifying lakefile.lean.
+lake env lean -DwarningAsError=true ../qg_goal/SubGoal1LiteralSL4MeasureAndGaussianBridge.lean
+lake env lean -DwarningAsError=true ../qg_goal/SubGoal1BalabanMasterReduction.lean
+lake env lean -DwarningAsError=true ../qg_goal/SubGoal1CurvedSL4HessianAndBrascampLieb.lean
 ```
 
 *(Note: because `qgBareAction4D` uses a one-sided forward difference `g(x)⁻¹(g(x + e_μ) - g(x))`, `SubGoal1Bridge.lean` proves exact `Θ`-invariance and `M`-channel Schur OS RP for the reflection-symmetrized bare action `qgBareAction4D_symm`, while proving translation invariance, positivity, and spatial Maurer–Cartan `Θ`-equivariance for raw `qgBareAction4D`.)*

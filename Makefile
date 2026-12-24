@@ -39,7 +39,7 @@ verify:
 	@echo "==> Running figure smoke tests (main01-04 + fig01, fig19, fig20, fig21, fig22)..."
 	$(PYTHON) numerics/run_all_figures.py --main --only 1 19 20 21 22
 	@if [ -d lean ]; then \
-		echo "==> Verifying Lean 4 proofs (128/128)..."; \
+		echo "==> Verifying Lean 4 proofs (129/129)..."; \
 		cd lean && $(LAKE) build && $(LAKE) env lean Audit.lean; \
 	fi
 

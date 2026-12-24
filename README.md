@@ -4,12 +4,12 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean%204-127%2F127%20Verified-1B365D.svg)](#verification-architecture)
 [![Sorry](https://img.shields.io/badge/sorry-0-0F766E.svg)](#verification-architecture)
-[![Paper](https://img.shields.io/badge/Monograph-73%20pp.%20%7C%2026%20PDFs-2B6CB0.svg)](paper/qg_spectral_closures_v35.pdf)
+[![Paper](https://img.shields.io/badge/Monograph-71%20pp.%20%7C%2026%20PDFs-2B6CB0.svg)](paper/qg_spectral_closures_v35.pdf)
 [![Numerics](https://img.shields.io/badge/Audits-61%20Scripts-475569.svg)](numerics/)
 [![Code](https://img.shields.io/badge/Code-PolyForm%20NC%201.0.0-6D3B8E.svg)](LICENSE-CODE)
 [![Paper](https://img.shields.io/badge/Paper-CC%20BY--NC--SA%204.0-C87A14.svg)](LICENSE-PAPER)
 
-`127 / 127` Lean 4 proofs (`28` shared + `99` QG-specific) · `0` `sorry` · `61` pure-NumPy audits · `26` vector PDFs · [Read Monograph (v35, 73 pp.)](paper/qg_spectral_closures_v35.pdf)
+`127 / 127` Lean 4 proofs (`28` shared + `99` QG-specific) · `0` `sorry` · `61` pure-NumPy audits · `26` vector PDFs · [Read Monograph (v35, 71 pp.)](paper/qg_spectral_closures_v35.pdf)
 
 **Author:** Aaron Trowbridge (Independent Researcher, Brooklyn, NY) · Companion repos: [`CausalSpectralClosures`](https://github.com/aarontrowbridge/CausalSpectralClosures) · [`ImpurityComplexity`](https://github.com/aarontrowbridge/ImpurityComplexity) · [`YangMills`](https://github.com/aarontrowbridge/YangMills)
 
@@ -65,7 +65,7 @@ CausalSpectralClosures @ 13e7690   (28 shared core theorems)
 make verify    # Path hygiene, py_compile (61 scripts), figure smoke tests, 127/127 Lean audit
 make lean      # Lean 4 build + 127/127 #print axioms audit only
 make figures   # Regenerate all 26 vector PDFs into paper/figures/ (pure numpy + matplotlib)
-make paper     # Compile 73-page monograph PDF (pdflatex x 3)
+make paper     # Compile 71-page monograph PDF (pdflatex x 3)
 ```
 
 ---

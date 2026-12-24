@@ -26,22 +26,27 @@ jobs:
 
       - name: Check portable path hygiene
         run: |
-          ! grep -rn --exclude-dir=__pycache__ --exclude-dir=preview "/home/" numerics/ paper/qg_spectral_closures.tex
+          ! grep -rn --exclude-dir=.lake --exclude-dir=.git --exclude-dir=__pycache__ --exclude-dir=preview "[/]home/" .
 
       - name: Syntax-check all Python scripts
         run: |
           python -c "import pathlib, py_compile; files = sorted(pathlib.Path('numerics').rglob('*.py')); [py_compile.compile(str(p), doraise=True) for p in files]; print(f'py_compile passed for {len(files)} files.')"
 
-      - name: Run master figure smoke tests (Figs 1, 16, 17, 18)
+      - name: Run master figure smoke tests (Main 01-04 + Appendix Figs 1, 19, 20, 21, 22)
         run: |
-          python numerics/run_all_figures.py --only 1 16 17 18
+          python numerics/run_all_figures.py --main --only 1 19 20 21 22
+          test -s paper/figures/fig_main01_herglotz_cone_gravity_impurity_duality.pdf
+          test -s paper/figures/fig_main02_master_theorem_115_architecture.pdf
+          test -s paper/figures/fig_main03_kerr_herglotz_bh_two_layer_defense.pdf
+          test -s paper/figures/fig_main04_cosmic_history_and_2026_2040_gates.pdf
           test -s paper/figures/fig01_ir_cq_master.pdf
-          test -s paper/figures/fig16_bh_dynamics_kerr_unitarity.pdf
-          test -s paper/figures/fig17_de_microscopic_perturbations_omega.pdf
-          test -s paper/figures/fig18_bigbang_inflation_dm_weyl.pdf
+          test -s paper/figures/fig19_frontiers_dm_bounce_bh_edt.pdf
+          test -s paper/figures/fig20_forthcoming_experiments_2026_2040.pdf
+          test -s paper/figures/fig21_frontier_horizon_bh_bounce_unimodular.pdf
+          test -s paper/figures/fig22_nonperturbative_4d_as_lattice_bphz_measure.pdf
 
   lean4-verification:
-    name: Lean 4 Machine-Checked Proofs (98/98)
+    name: Lean 4 Machine-Checked Proofs (115/115)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

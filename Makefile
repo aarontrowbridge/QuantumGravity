@@ -3,15 +3,15 @@ PDFLATEX ?= pdflatex
 LAKE ?= lake
 PAPER_DIR := paper
 PAPER_TEX := qg_spectral_closures.tex
-PAPER_JOB := qg_spectral_closures_v26
+PAPER_JOB := qg_spectral_closures_v28
 
 .PHONY: help lean figures paper verify clean
 
 help:
 	@echo "Available targets:"
-	@echo "  make lean     - Build and verify all 103 Lean 4 proofs (0 sorry)"
-	@echo "  make figures  - Regenerate all 20 publication vector PDFs into paper/figures/"
-	@echo "  make paper    - Compile paper/qg_spectral_closures_v26.pdf (3 pdflatex passes)"
+	@echo "  make lean     - Build and verify all 115 Lean 4 proofs (0 sorry)"
+	@echo "  make figures  - Regenerate all 26 publication vector PDFs (4 main + 22 appendix) into paper/figures/"
+	@echo "  make paper    - Compile paper/qg_spectral_closures_v28.pdf (3 pdflatex passes)"
 	@echo "  make verify   - Run path hygiene, Python syntax checks, figure smoke tests, and Lean verification"
 	@echo "  make clean    - Remove LaTeX auxiliary files, Python caches, and preview PNGs"
 
@@ -33,13 +33,13 @@ paper:
 
 verify:
 	@echo "==> Checking for hardcoded machine paths..."
-	@! grep -rn --exclude-dir=__pycache__ --exclude-dir=preview "/home/" numerics/ paper/$(PAPER_TEX)
+	@! grep -rn --exclude-dir=.lake --exclude-dir=.git --exclude-dir=__pycache__ --exclude-dir=preview "[/]home/" .
 	@echo "==> Checking Python syntax across numerics/..."
 	$(PYTHON) -c "import pathlib, py_compile; [py_compile.compile(str(p), doraise=True) for p in sorted(pathlib.Path('numerics').rglob('*.py'))]; print('All Python scripts compiled cleanly.')"
-	@echo "==> Running figure smoke tests (fig01, fig16, fig18, fig19, fig20)..."
-	$(PYTHON) numerics/run_all_figures.py --only 1 16 18 19 20
+	@echo "==> Running figure smoke tests (main01-04 + fig01, fig19, fig20, fig21, fig22)..."
+	$(PYTHON) numerics/run_all_figures.py --main --only 1 19 20 21 22
 	@if [ -d lean ]; then \
-		echo "==> Verifying Lean 4 proofs..."; \
+		echo "==> Verifying Lean 4 proofs (115/115)..."; \
 		cd lean && $(LAKE) build && $(LAKE) env lean Audit.lean; \
 	fi
 

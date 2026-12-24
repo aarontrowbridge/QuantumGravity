@@ -2,8 +2,8 @@ import QuantumGravity
 
 /-!
 Axiom audit for `QuantumGravity`: run `lake env lean Audit.lean`.
-Verifies all 103 / 103 theorems under `QGSpectralClosures` (26 re-exported from
-`CausalSpectralClosures` + 72 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
+Verifies all 115 / 115 theorems under `QGSpectralClosures` (28 re-exported from
+`CausalSpectralClosures` + 87 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
 Expected output for every theorem: strictly standard Lean/Mathlib axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx`.
 -/
@@ -111,3 +111,15 @@ Expected output for every theorem: strictly standard Lean/Mathlib axioms
 #print axioms QGSpectralClosures.discrete_horizon_microstates_v4_maxent_and_laiho_edt_window
 #print axioms QGSpectralClosures.noncircular_covariant_kretschmann_ratio_and_bbn_cmb_decoupling
 #print axioms QGSpectralClosures.concrete_mathlib_gaussian_measure_os_and_exponential_integrability
+#print axioms QGSpectralClosures.infinite_dim_mathlib_interacting_gaussian_sobolev_os_measure
+#print axioms QGSpectralClosures.four_index_christoffel_unimodular_trace_and_r4_dyadic_exhaustion
+#print axioms QGSpectralClosures.lorentzian_horizon_hamiltonian_so3_cardy_and_mss_chaos_cap
+#print axioms QGSpectralClosures.unimodular_continuum_cluster_variance_and_kappa_monotonicity
+#print axioms QGSpectralClosures.concrete_sl4_matrix_exp_uv_dominated_convergence_and_ir_tychonoff_limit
+#print axioms QGSpectralClosures.nonlinear_nonspherical_bh_flux_gaunt_two_layer_and_bkl_cap
+#print axioms QGSpectralClosures.analytic_maurer_cartan_ctot_lt_30_zimmermann_and_polchinski_closure
+#print axioms QGSpectralClosures.eight_matching_sl4_matrix_exp_polymer_bound_kp_uniqueness_and_nontriviality
+#print axioms QGSpectralClosures.foliated_adm_frg_bounce_saturation_and_gauss_codazzi_positivity
+#print axioms QGSpectralClosures.faddeev_popov_withDensity_double_limit_commutativity_and_os_gns_hilbert_space
+#print axioms QGSpectralClosures.nonperturbative_as_coupled_contraction_all_n_irrelevance_and_similarity
+#print axioms QGSpectralClosures.quantum_gravity_unified_spectral_closure_master_theorem

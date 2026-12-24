@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "e334a04cbd1e0aaec00e4edbc10c585013892bb2",
+   "rev": "13e76900331ed346203d889df9e9ea50cb7cf6cb",
    "name": "CausalSpectralClosures",
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",

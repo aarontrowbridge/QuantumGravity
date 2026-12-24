@@ -1,6 +1,7 @@
 """Unified Nature / PRX editorial matplotlib style for Causal Spectral Closures Master Figures.
 
-All 18 Master Figures import this module to guarantee identical typography,
+All 26 publication figures (4 main-body conceptual schematics + 22 appendix master figures)
+import this module to guarantee identical typography,
 colorblind-safe editorial palette, open axes, line weights, panel labels,
 and crisp vector PDF output (with matching 220 DPI PNG previews for visual audit).
 """

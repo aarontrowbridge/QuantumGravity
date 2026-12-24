@@ -1,32 +1,46 @@
 # Numerical Audits & Publication Figure Generators
 
-This directory contains all **50 numerical track scripts** (`tracks/track1`–`track51`, omitting unused index `track3`), **16 cached high-precision JSON result bundles** (`tracks/track36_results.json`–`track51_results.json`), the unified Nature/PRX plotting style module (`qg_pub_style.py`), and all **20 master figure generators** (`figures/make_fig01.py`–`make_fig20.py`).
+This directory contains all **57 numerical track scripts** (`tracks/track1`–`track58`, omitting unused index `track3`), **23 cached high-precision JSON result bundles** (`tracks/track36_results.json`–`track58_results.json`), the unified Nature/PRX plotting style module (`qg_pub_style.py`), and all **26 publication figure generators** (**4 main-body conceptual schematics** `figures/make_main_fig01.py`–`make_main_fig04.py` + **22 quantitative appendix master figures** `figures/make_fig01.py`–`make_fig22.py`).
 
-All scripts use portable `pathlib.Path(__file__).resolve()` paths and can be executed from **any working directory**.
+All scripts use portable `pathlib.Path(__file__).resolve()` paths (pure `numpy` + `matplotlib`, zero `scipy`) and can be executed from **any working directory**.
 
 ## Running Scripts
 
 ```bash
-# Regenerate all 20 vector master PDFs into paper/figures/
+# Regenerate all 26 vector PDFs (4 main-body + 22 appendix) into paper/figures/
 python3 numerics/run_all_figures.py
 
-# Regenerate specific figures (e.g., Figs. 1, 18, 19, 20)
-python3 numerics/run_all_figures.py --only 1 18 19 20
+# Regenerate only the 4 main-body conceptual figures
+python3 numerics/run_all_figures.py --main
+
+# Regenerate specific appendix figures (e.g., Figs. 1, 19, 20, 21, 22)
+python3 numerics/run_all_figures.py --only 1 19 20 21 22
 
 # Run any individual figure generator directly
-python3 numerics/figures/make_fig01.py
+python3 numerics/figures/make_fig22.py
 
 # Run any individual numerical audit track
-python3 numerics/tracks/track36_bh_mass_inflation_ori.py
+python3 numerics/tracks/track52_nonperturbative_4d_lattice_hmc.py
 ```
 
-- Vector master PDFs are written to `paper/figures/figXX_*.pdf`.
+- Vector PDFs are written to `paper/figures/fig_mainXX_*.pdf` and `paper/figures/figXX_*.pdf`.
 - Diagnostic preview PNGs are written to `numerics/preview/` (gitignored; created automatically).
-- Cached JSON outputs for Tracks 36–51 are written to and read from `numerics/tracks/trackXX_results.json`.
+- Cached JSON outputs for Tracks 36–58 are written to and read from `numerics/tracks/trackXX_results.json`.
 
 ---
 
-## Master Figure Generators (`numerics/figures/`)
+## Main-Body Conceptual Figure Generators (`numerics/figures/`)
+
+| Script | Output PDF (`paper/figures/`) | Topic |
+| :--- | :--- | :--- |
+| `make_main_fig01.py` | `fig_main01_herglotz_cone_gravity_impurity_duality.pdf` | Complex $z$-plane Herglotz cone vs. derivative truncations & Gravity–Impurity spin-2 cliff |
+| `make_main_fig02.py` | `fig_main02_master_theorem_115_architecture.pdf` | Proof DAG & three-tier epistemic roadmap to Grand Unified Master Theorem #115 |
+| `make_main_fig03.py` | `fig_main03_kerr_herglotz_bh_two_layer_defense.pdf` | Classical GR vs. Kerr–Herglotz regular BH interior, two-layer defense & unitary Page turnover |
+| `make_main_fig04.py` | `fig_main04_cosmic_history_and_2026_2040_gates.pdf` | 60-decade unified cosmic history & five 2026–2040 falsifiable experimental gates |
+
+---
+
+## Appendix Quantitative Figure Generators (`numerics/figures/`)
 
 | Script | Output PDF (`paper/figures/`) | Topic |
 | :--- | :--- | :--- |
@@ -50,6 +64,8 @@ python3 numerics/tracks/track36_bh_mass_inflation_ori.py
 | `make_fig18.py` | `fig18_bigbang_inflation_dm_weyl.pdf` | Nonsingular BKL-free bounce, ACT DR6 reheating, trans-Planckian WKB, $U(1)_D$ DM & Weyl hypothesis |
 | `make_fig19.py` | `fig19_frontiers_dm_bounce_bh_edt.pdf` | Frontier audits: $\mathbb{Z}_2$ kinetic mixing, Gauss–Codazzi bounce & $\ell \ge 2$ BH, zero-scale $\mathcal{R}_K$ & Laiho 4D EDT |
 | `make_fig20.py` | `fig20_forthcoming_experiments_2026_2040.pdf` | Forthcoming 2026–2040 experimental Fisher forecasts & discovery pipeline across all 5 gates |
+| `make_fig21.py` | `fig21_frontier_horizon_bh_bounce_unimodular.pdf` | Frontier closures: Lorentzian $H_{\mathrm{hor}}$ chaos/Page, nonlinear $\ell=0,2,4$ BH PDE, ADM FRG bounce & continuum OS4 $V_4$ |
+| `make_fig22.py` | `fig22_nonperturbative_4d_as_lattice_bphz_measure.pdf` | Non-perturbative 4D lattice HMC OS positivity, $S^4$ $f(R)$ ($n \le 50$), $L=4,6,8$ lattice scaling & 40-scale Polchinski/BPHZ |
 
 ---
 
@@ -107,3 +123,10 @@ python3 numerics/tracks/track36_bh_mass_inflation_ori.py
 | 49 | `track49_bh_microstate_enum_v4_selection_edt.py` | Discrete horizon microstate DP, unimodular MaxEnt $V_4$ & Syracuse 4D EDT confrontation (+ `track49_results.json`) |
 | 50 | `track50_forthcoming_experiments_forecasts.py` | Full 2026–2040 experimental Fisher-forecast & discovery pipeline across all 5 gates (+ `track50_results.json`) |
 | 51 | `track51_noncircular_rlambda_desi_cmb.py` | Zero-extra-scale covariant Kretschmann ratio $\mathcal{R}_K(x)$ DESI DR2, RSD/ISW & Sorkin cure (+ `track51_results.json`) |
+| 52 | `track52_nonperturbative_4d_lattice_hmc.py` | Non-perturbative 4D lattice HMC on $SL(4,\mathbb{R})/SO(4)$ ($L=4,6$): Herglotz OS RP vs. Stelle ghost & $C_{\mathrm{tot}}^{\mathrm{NP}}$ (+ `track52_results.json`) |
+| 53 | `track53_lorentzian_horizon_hamiltonian.py` | Explicit Lorentzian stretched-horizon Hamiltonian $H_{\mathrm{hor}}$: $SO(3)$ Cardy microstates, spectral form factor & MSS chaos cap (+ `track53_results.json`) |
+| 54 | `track54_nonlinear_nonspherical_bh_pde.py` | Nonlinear coupled multi-mode ($\ell=0,2,4$) double-null BH interior PDE & two-layer defense (+ `track54_results.json`) |
+| 55 | `track55_frg_derivation_bounce_action.py` | Foliated 4D ADM Wetterich FRG derivation of the Born–Infeld/Gauss–Codazzi bounce action (+ `track55_results.json`) |
+| 56 | `track56_unimodular_volume_variance_and_boundary.py` | Continuum OS4 cluster volume variance & zero-fit $\Omega_\Lambda^*(\mathrm{PLC})$ fixed point (+ `track56_results.json`) |
+| 57 | `track57_nonperturbative_4d_asymptotic_safety.py` | Non-perturbative 4D AS audit: coupled 2-channel Banach–Kantorovich, 4-regulator stability, $S^4$ $f(R)$ ($N=50$) & $L=4,6,8$ lattice crossing (+ `track57_results.json`) |
+| 58 | `track58_constructive_bphz_overlapping_and_interacting_measure.py` | Constructive 3-loop $K_4$ overlapping Zimmermann forests (28.7 orders), analytic $C_{\mathrm{tot}}^{(1)} < 30$ & 40-scale Polchinski flow (+ `track58_results.json`) |

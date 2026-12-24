@@ -14,7 +14,10 @@ It lives cleanly outside `lean/` so that the verified library (`make verify` / `
 | **Zero-`sorry` Analytic Bounds (`489` lines)** | `qg_goal/SubGoal1AnalyticBounds.lean` | **PROVED (`0 sorry`)** — Pure 4D GR `α_GR` brackets, `λ_BE > 18`, `C_BS < 27`, midpoint coercivity, all-scale `#131–#132` NK/BK/IR-AF certificate | Strictly `[propext, Classical.choice, Quot.sound]` |
 | **Zero-`sorry` Literal Measure & RG Tower (`875` lines)** | `qg_goal/SubGoal1LiteralMeasureOSRP.lean` | **PROVED (`0 sorry`)** — literal `S_4 ⋉ ℤ_L^4` hypercubic invariance, `MeasureTheory.integral` Cauchy–Schwarz & `Θ`-invariance, `k`-scale `qgCoarsePow` RG tower | Strictly `[propext, Classical.choice, Quot.sound]` |
 | **Single Open Frontier-1 Leaf (`subgoal_1`)** | `qg_goal/QGContinuumTarget.lean` | **1 `sorry`** (multiscale Balaban RG on `qgBareAction4D`) | `sorryAx` (isolated to `subgoal_1` only) |
-| **Immutable Final Target** | `constructive_4d_unimodular_quantum_gravity_existence` | Compiles cleanly; depends **only** on `subgoal_1` | `[propext, Classical.choice, Quot.sound, sorryAx]` |
+| **Immutable Final Target (v1)** | `constructive_4d_unimodular_quantum_gravity_existence` | Compiles cleanly; depends **only** on `subgoal_1` | `[propext, Classical.choice, Quot.sound, sorryAx]` |
+| **Hardened v2 Target (`463` lines)** | `qg_goal/QGContinuumTargetHardened.lean` | `hardened_subgoal_2` **PROVED (`0 sorry`)**; **1 open `sorry`** leaf (`hardened_subgoal_1`, line 444) | `hardened_subgoal_2`: standard axioms only |
+
+> **Honest Self-Audit Note (v1 → v2 Hardening):** A self-audit of immutable v1 `QGContinuumTarget.lean` spotted three specification loopholes: `S_lat` was not syntactically tied to `qgBareExpectation`, `dim H_QG ≥ 2` was not required, and `S_4^conn ≠ 0` was not required. Rather than exploiting them, v2 [`QGContinuumTargetHardened.lean`](QGContinuumTargetHardened.lean) closes all three loopholes while keeping v1 immutable: it couples `S_cont` directly to `Filter.Tendsto` of literal `qgBareExpectation` (`L_k → ∞`, `c_H > 0`, `0 < Z_k`), enforces an explicit orthogonal unit graviton `ψ_grav` (`dim H_QG ≥ 2`), and enforces interacting non-Gaussianity (`S_4^conn ≠ 0`).
 
 ## Why 4D Unimodular Quantum Gravity Has Only ONE Open Leaf (vs. Yang–Mills's TWO)
 
@@ -46,12 +49,13 @@ To guarantee that closing `subgoal_1` represents a genuine, unconditional mathem
 ```bash
 cd repos/QuantumGravity/lean
 lake env lean ../qg_goal/QGContinuumTarget.lean
+lake env lean -DwarningAsError=false ../qg_goal/QGContinuumTargetHardened.lean
 ```
 
 Expected output:
 - `0` errors
-- `QGContinuumTarget.subgoal_2_qg_os_to_hilbert_reconstruction` depends on `[propext, Classical.choice, Quot.sound]` (`0 sorryAx`!)
-- `QGContinuumTarget.constructive_4d_unimodular_quantum_gravity_existence` depends on `[propext, Classical.choice, Quot.sound, sorryAx]` solely from the single `subgoal_1` leaf.
+- `QGContinuumTarget.subgoal_2_qg_os_to_hilbert_reconstruction` and `QGContinuumTargetHardened.hardened_subgoal_2_qg_os_to_hilbert_reconstruction` depend on `[propext, Classical.choice, Quot.sound]` (`0 sorryAx`!)
+- `QGContinuumTarget.constructive_4d_unimodular_quantum_gravity_existence` and `QGContinuumTargetHardened.hardened_4d_unimodular_quantum_gravity_existence` depend on `[propext, Classical.choice, Quot.sound, sorryAx]` solely from their single `subgoal_1` / `hardened_subgoal_1` leaf.
 
 To also verify the standalone zero-`sorry` bare `SL(4,ℝ)/SO(4)` OS RP and Balaban atomic bridge:
 

@@ -3,15 +3,15 @@ PDFLATEX ?= pdflatex
 LAKE ?= lake
 PAPER_DIR := paper
 PAPER_TEX := qg_spectral_closures.tex
-PAPER_JOB := qg_spectral_closures_v24
+PAPER_JOB := qg_spectral_closures_v26
 
 .PHONY: help lean figures paper verify clean
 
 help:
 	@echo "Available targets:"
-	@echo "  make lean     - Build and verify all 98 Lean 4 proofs (0 sorry)"
-	@echo "  make figures  - Regenerate all 18 publication vector PDFs into paper/figures/"
-	@echo "  make paper    - Compile paper/qg_spectral_closures_v24.pdf (3 pdflatex passes)"
+	@echo "  make lean     - Build and verify all 103 Lean 4 proofs (0 sorry)"
+	@echo "  make figures  - Regenerate all 20 publication vector PDFs into paper/figures/"
+	@echo "  make paper    - Compile paper/qg_spectral_closures_v26.pdf (3 pdflatex passes)"
 	@echo "  make verify   - Run path hygiene, Python syntax checks, figure smoke tests, and Lean verification"
 	@echo "  make clean    - Remove LaTeX auxiliary files, Python caches, and preview PNGs"
 
@@ -36,8 +36,8 @@ verify:
 	@! grep -rn --exclude-dir=__pycache__ --exclude-dir=preview "/home/" numerics/ paper/$(PAPER_TEX)
 	@echo "==> Checking Python syntax across numerics/..."
 	$(PYTHON) -c "import pathlib, py_compile; [py_compile.compile(str(p), doraise=True) for p in sorted(pathlib.Path('numerics').rglob('*.py'))]; print('All Python scripts compiled cleanly.')"
-	@echo "==> Running figure smoke tests (fig01, fig16, fig17, fig18)..."
-	$(PYTHON) numerics/run_all_figures.py --only 1 16 17 18
+	@echo "==> Running figure smoke tests (fig01, fig16, fig18, fig19, fig20)..."
+	$(PYTHON) numerics/run_all_figures.py --only 1 16 18 19 20
 	@if [ -d lean ]; then \
 		echo "==> Verifying Lean 4 proofs..."; \
 		cd lean && $(LAKE) build && $(LAKE) env lean Audit.lean; \

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Run all 18 publication-grade Master Figure generators into paper/figures/.
+"""Run all 20 publication-grade Master Figure generators into paper/figures/.
 
 Usage:
-    python numerics/run_all_figures.py                 # Generate all 18 figures
-    python numerics/run_all_figures.py --only 1 16 18  # Generate selected figures
+    python numerics/run_all_figures.py                    # Generate all 20 figures
+    python numerics/run_all_figures.py --only 1 18 19 20  # Generate selected figures
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ def main() -> int:
         type=int,
         nargs="+",
         metavar="N",
-        help="Optional figure numbers (1..18) to run instead of all 18.",
+        help="Optional figure numbers (1..20) to run instead of all 20.",
     )
     args = parser.parse_args()
 

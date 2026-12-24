@@ -2,7 +2,7 @@ import QuantumGravity
 
 /-!
 Axiom audit for `QuantumGravity`: run `lake env lean Audit.lean`.
-Verifies all 98 / 98 theorems under `QGSpectralClosures` (26 re-exported from
+Verifies all 103 / 103 theorems under `QGSpectralClosures` (26 re-exported from
 `CausalSpectralClosures` + 72 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
 Expected output for every theorem: strictly standard Lean/Mathlib axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx`.
@@ -106,3 +106,8 @@ Expected output for every theorem: strictly standard Lean/Mathlib axioms
 #print axioms QGSpectralClosures.herglotz_transplanckian_wkb_adiabaticity_and_fnl_bound
 #print axioms QGSpectralClosures.dark_matter_u1d_remnant_and_leptogenesis_gauge_dichotomy
 #print axioms QGSpectralClosures.weyl_curvature_hypothesis_s4_positivity_and_entropy_arrow
+#print axioms QGSpectralClosures.dark_u1d_kinetic_mixing_mev_triangle_and_sidm_margins
+#print axioms QGSpectralClosures.covariant_spin0_bounce_and_nonspherical_inner_extremal_stability
+#print axioms QGSpectralClosures.discrete_horizon_microstates_v4_maxent_and_laiho_edt_window
+#print axioms QGSpectralClosures.noncircular_covariant_kretschmann_ratio_and_bbn_cmb_decoupling
+#print axioms QGSpectralClosures.concrete_mathlib_gaussian_measure_os_and_exponential_integrability

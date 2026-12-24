@@ -8,15 +8,15 @@ set_option autoImplicit false
 /-!
 # Causal Spectral Closures for Quantum Gravity: Machine-Checked Theorems
 
-This Lean 4 / Mathlib module verifies all 98 formal theorems of
+This Lean 4 / Mathlib module verifies all 103 formal theorems of
 *Causal Spectral Closures for Quantum Gravity* under the `QGSpectralClosures` namespace:
 
-- **26 foundational core theorems** imported and re-exported with zero proof duplication from
+- **27 foundational core theorems** imported and re-exported with zero proof duplication from
   [`CausalSpectralClosures`](https://github.com/aarontrowbridge/CausalSpectralClosures)
   (Herglotz cone positivity & unitarity windows, ghost-free causal pseudomodes, non-Markovian
   CQ Schur/Bhattacharyya bounds, Banach cone contraction, complexity duality, and
   Osterwalder–Schrader reflection positivity).
-- **72 quantum-gravity-specific theorems** proved below (cutoff-free IR CQ bounds, Lorentzian
+- **76 quantum-gravity-specific theorems** proved below (cutoff-free IR CQ bounds, Lorentzian
   UV Asymptotic Safety & dark `U(1)_D` rescue, constructive Pure 4D GR on `SL(4, ℝ)/SO(4)`,
   regular Kerr–Herglotz black holes & Ori mass inflation, unitary remnants, Big Bang bounce &
   Weyl curvature hypothesis, and unimodular dark energy / ACT inflation).
@@ -28,7 +28,7 @@ namespace QGSpectralClosures
 
 open Complex Matrix BigOperators Filter Topology MeasureTheory
 
-/-! ## Shared Core Theorems Re-Exported from `CausalSpectralClosures` (26 Theorems) -/
+/-! ## Shared Core Theorems Re-Exported from `CausalSpectralClosures` (27 Theorems) -/
 
 export CausalSpectralClosures (
   -- 1. HerglotzCone (5 theorems)
@@ -55,13 +55,14 @@ export CausalSpectralClosures (
   herglotz_impurity_spectral_isomorphism_and_bqp_rank
   herglotz_cliff_complexity_divergence_and_dark_u1_cure
   remnant_hilbert_dimension_and_pythons_lunch_dichotomy
-  -- 5. ReflectionPositivity (6 theorems)
+  -- 5. ReflectionPositivity (7 theorems)
   herglotz_os_reflection_positivity_and_idg_stelle_violation
   os_n_point_gram_positivity_hierarchy
   interacting_herglotz_all_n_os_positivity_and_stability
   constructive_lve_resolvent_bound_herglotz_vs_ghost
   interacting_herglotz_nontrivial_s4_connected
   weak_limit_os_positivity_and_sdiff_inheritance
+  concrete_mathlib_gaussian_measure_os_and_exponential_integrability
 )
 
 /-! ## Theorem 2: Cutoff-Free, Memory-Free Momentum-Space Cauchy–Schwarz Bound -/
@@ -4495,6 +4496,575 @@ theorem weyl_curvature_hypothesis_s4_positivity_and_entropy_arrow :
         div_lt_div_of_pos_left hpi (sq_pos_of_pos hH0) hsq_lt
       linarith
     exact ⟨h1, h2⟩
+
+/-- Track 47 — `ℤ₂`-Protected Kinetic-Mixing IR-Attractive Fixed Point under Universal Gravity,
+Cosmic `meV` Triangle Bracketing ACT DR6, SIDM Spin-2 Gauge Margin Compatibility & Sharp Exclusions,
+and Cluster Velocity-Suppression Safety:
+1. For `b_Y = 41/6`, `b_D ≥ 0`, `f_g > 0`, `g_Y^* = √(16 π² f_g / b_Y)`, and `g_D^* ≥ 0`,
+   the kinetic-mixing beta function `β_ε(ε) = ((b_Y (g_Y^*)² + b_D (g_D^*)²) / (16 π²)) ε`
+   vanishes at `ε = 0` with strictly negative critical exponent `θ_ε ≤ -f_g < 0`.
+2. Cosmic `meV` Triangle rational orderings bracketing ACT DR6 1σ `[2.051, 6.893] meV`
+   and the dimensionless ratio band `[0.0048, 0.0088]`.
+3. Spin-2 gauge margin `m(N_s, N_f, N_v) = 4 N_v - (N_s + 2 N_f)` and total species weight
+   `W(N_s, N_f, N_v) = N_s + 6 N_f + 12 N_v`:
+   - `SM + U(1)_D + χ_D` `(4, 47/2, 13)` has `m = 1 > 0`;
+   - `SM + U(1)_D + U(1)_{B-L} + 3 N_R + χ_D` `(4, 25, 14)` has `m = 2 > 0`;
+   - `SM + U(1)_D + χ_D + 2 N_R` `(4, 49/2, 13)` has `m = -1 < 0`;
+   - `+ Φ_{B-L}` `(6, 25, 14)` hits `m = 0` with `W = 324 > 250`.
+4. SIDM cluster velocity-suppression safety: `(30/1500)^4 * (135/100) < 3 / 10^7 < 1/10`. -/
+theorem dark_u1d_kinetic_mixing_mev_triangle_and_sidm_margins :
+    (∀ b_D f_g g_D_star : ℝ, 0 ≤ b_D → 0 < f_g → 0 ≤ g_D_star →
+      let b_Y : ℝ := 41 / 6
+      let g_Y_star : ℝ := Real.sqrt (16 * Real.pi ^ 2 * f_g / b_Y)
+      let beta_eps : ℝ → ℝ :=
+        fun ε => (b_Y * g_Y_star ^ 2 + b_D * g_D_star ^ 2) / (16 * Real.pi ^ 2) * ε
+      let theta_eps : ℝ :=
+        -(b_Y * g_Y_star ^ 2 + b_D * g_D_star ^ 2) / (16 * Real.pi ^ 2)
+      beta_eps 0 = 0 ∧ theta_eps ≤ -f_g ∧ -f_g < 0) ∧
+    (((2051 / 1000 : ℝ) < 2240 / 1000 ∧ (2240 / 1000 : ℝ) < 3435 / 1000 ∧
+      (3435 / 1000 : ℝ) < 4190 / 1000 ∧ (4190 / 1000 : ℝ) < 6893 / 1000) ∧
+     ((48 / 10000 : ℝ) < 616 / 100000 ∧ (616 / 100000 : ℝ) < 68 / 10000 ∧
+      (68 / 10000 : ℝ) < 842 / 100000 ∧ (842 / 100000 : ℝ) < 88 / 10000)) ∧
+    (let m : ℝ → ℝ → ℝ → ℝ := fun N_s N_f N_v => 4 * N_v - (N_s + 2 * N_f)
+     let W : ℝ → ℝ → ℝ → ℝ := fun N_s N_f N_v => N_s + 6 * N_f + 12 * N_v
+     (m 4 (47 / 2) 13 = 1 ∧ 0 < m 4 (47 / 2) 13) ∧
+     (m 4 25 14 = 2 ∧ 0 < m 4 25 14) ∧
+     (m 4 (49 / 2) 13 = -1 ∧ m 4 (49 / 2) 13 < 0) ∧
+     (m 6 25 14 = 0 ∧ W 6 25 14 = 324 ∧ 250 < W 6 25 14)) ∧
+    ((30 / 1500 : ℝ) ^ 4 * (135 / 100) < 3 / (10 : ℝ) ^ 7 ∧ (3 / (10 : ℝ) ^ 7 : ℝ) < 1 / 10) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro b_D f_g g_D_star hbD hfg hgD
+    dsimp only
+    have hpi : 0 < Real.pi := Real.pi_pos
+    have harg_nonneg : 0 ≤ 16 * Real.pi ^ 2 * f_g / (41 / 6 : ℝ) := by positivity
+    have hsq : Real.sqrt (16 * Real.pi ^ 2 * f_g / (41 / 6 : ℝ)) ^ 2 =
+        16 * Real.pi ^ 2 * f_g / (41 / 6 : ℝ) := Real.sq_sqrt harg_nonneg
+    have htheta_eq :
+        -((41 / 6 : ℝ) * Real.sqrt (16 * Real.pi ^ 2 * f_g / (41 / 6 : ℝ)) ^ 2 +
+          b_D * g_D_star ^ 2) / (16 * Real.pi ^ 2) =
+        -f_g - b_D * g_D_star ^ 2 / (16 * Real.pi ^ 2) := by
+      rw [hsq]
+      field_simp [ne_of_gt hpi]
+      ring
+    have hextra_nonneg : 0 ≤ b_D * g_D_star ^ 2 / (16 * Real.pi ^ 2) := by positivity
+    refine ⟨by ring, ?_, by linarith⟩
+    rw [htheta_eq]
+    linarith
+  · exact ⟨⟨by norm_num, by norm_num, by norm_num, by norm_num⟩,
+      ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩⟩
+  · dsimp only
+    exact ⟨⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩,
+      ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num, by norm_num⟩⟩
+  · exact ⟨by norm_num, by norm_num⟩
+
+/-! ## Theorem 100: Covariant Spin-0 Bounce & Non-Spherical Inner-Extremal BH Stability -/
+
+/-- Track 48 — Single-Valued Born–Infeld Auxiliary-Field Bounce, Ghost-Freedom vs. Minimal Local
+Instability, Gauss–Codazzi Herglotz Bounce Dispersion Positivity, Unconditional Exterior Mode
+Stability of the Universal Inner-Extremal Black Hole, & Triple-Root Non-Spherical Decay Exponents:
+1. Born–Infeld auxiliary-field Euler–Lagrange identity:
+   `d/dt [1 - cos t - sin² t / 2 + (sin t - t) u] = (1 - cos t)(sin t - u)`,
+   and on-shell (`sin θ = u`, `1 - cos θ = 2 ρ / ρ_crit`) recovers the exact Friedmann bounce
+   `sin² θ = (1 - cos θ)(1 + cos θ) = 4 (ρ / ρ_crit)(1 - ρ / ρ_crit)`.
+2. For `M_P > 0` and `0 < ρ ≤ ρ_crit`, `G_K = 3 M_P² ρ_crit / (2 ρ) ≥ (3/2) M_P² > 0` while
+   minimal local `c_s² = -2 ρ / (3 ρ_crit) ∈ [-2/3, 0)`.
+3. For `0 < η_0 < 2`, `M_*, c_H, M_P, q > 0`, `ξ_R > 1`, the Gauss–Codazzi Herglotz dispersion
+   `(ξ_R - 1) q² + (8 c_H / M_P²) (q⁴ / (1 + (q / M_*)^{η_0})) > 0`, and the UV stiffness term
+   `q² / (1 + (q / M_*)^{η_0})` is strictly positive with strictly positive derivative
+   `q (2 + (2 - η_0)(q / M_*)^{η_0}) / (1 + (q / M_*)^{η_0})² > 0`.
+4. Unconditional exterior mode stability of the universal inner-extremal BH (`u ≥ 0, a, ℓ > 0`):
+   `0 < r (N' Q - N Q') / (N + Q)² < 1`, hence for all `ℓ_mode ≥ 2` and `s² ≤ 4`,
+   `ℓ_mode (ℓ_mode + 1) / r² + ((1 - s²) / r) ((N' Q - N Q') / (N + Q)²) > 3 / r² > 0`.
+5. Triple-root non-spherical decay exponents for `ℓ_mode ≥ 2`:
+   `-(2 ℓ_mode + 13/4) ≤ -29/4 < 0` and `-(4 ℓ_mode + 13/2) ≤ -29/2 < 0`. -/
+theorem covariant_spin0_bounce_and_nonspherical_inner_extremal_stability :
+    ((∀ θ u : ℝ,
+        HasDerivAt (fun t : ℝ => 1 - Real.cos t - (Real.sin t) ^ 2 / 2 + (Real.sin t - t) * u)
+          ((1 - Real.cos θ) * (Real.sin θ - u)) θ) ∧
+     (∀ θ u ρ ρ_crit : ℝ, 0 < ρ_crit → Real.sin θ = u → 1 - Real.cos θ = 2 * ρ / ρ_crit →
+        Real.sin θ ^ 2 = (1 - Real.cos θ) * (1 + Real.cos θ) ∧
+        Real.sin θ ^ 2 = 4 * (ρ / ρ_crit) * (1 - ρ / ρ_crit))) ∧
+    (∀ M_P ρ ρ_crit : ℝ, 0 < M_P → 0 < ρ_crit → 0 < ρ → ρ ≤ ρ_crit →
+      let G_K : ℝ := 3 * M_P ^ 2 * ρ_crit / (2 * ρ)
+      let c_s_sq : ℝ := -(2 * ρ / (3 * ρ_crit))
+      ((3 / 2 : ℝ) * M_P ^ 2 ≤ G_K ∧ 0 < (3 / 2 : ℝ) * M_P ^ 2) ∧
+      (-(2 / 3 : ℝ) ≤ c_s_sq ∧ c_s_sq < 0)) ∧
+    (∀ η_0 M_star c_H M_P ξ_R q : ℝ,
+      0 < η_0 → η_0 < 2 → 0 < M_star → 0 < c_H → 0 < M_P → 1 < ξ_R → 0 < q →
+      0 < (ξ_R - 1) * q ^ 2 + (8 * c_H / M_P ^ 2) * (q ^ 4 / (1 + (q / M_star) ^ η_0)) ∧
+      0 < q ^ 2 / (1 + (q / M_star) ^ η_0) ∧
+      HasDerivAt (fun x : ℝ => x ^ 2 / (1 + (x / M_star) ^ η_0))
+        (q * (2 + (2 - η_0) * (q / M_star) ^ η_0) / (1 + (q / M_star) ^ η_0) ^ 2) q ∧
+      0 < q * (2 + (2 - η_0) * (q / M_star) ^ η_0) / (1 + (q / M_star) ^ η_0) ^ 2) ∧
+    (∀ u a ℓ : ℝ, 0 ≤ u → 0 < a → 0 < ℓ →
+      let r : ℝ := u + a + ℓ
+      let r_plus : ℝ := a + ℓ
+      let M : ℝ := (a + 5 * ℓ) / 2
+      let N : ℝ := (r - r_plus) * (r - ℓ) ^ 3
+      let Q : ℝ := 2 * M * r ^ 2 * (r + ℓ)
+      let N' : ℝ := (r - ℓ) ^ 3 + 3 * (r - r_plus) * (r - ℓ) ^ 2
+      let Q' : ℝ := 2 * M * (3 * r ^ 2 + 2 * r * ℓ)
+      (0 < r * (N' * Q - N * Q') / (N + Q) ^ 2 ∧ r * (N' * Q - N * Q') / (N + Q) ^ 2 < 1) ∧
+      (∀ (ℓ_mode : ℕ) (s : ℝ), 2 ≤ ℓ_mode → s ^ 2 ≤ 4 →
+        3 / r ^ 2 < ((ℓ_mode : ℝ) * ((ℓ_mode : ℝ) + 1)) / r ^ 2 +
+          (1 - s ^ 2) / r * ((N' * Q - N * Q') / (N + Q) ^ 2) ∧
+        0 < 3 / r ^ 2)) ∧
+    (∀ ℓ_mode : ℕ, 2 ≤ ℓ_mode →
+      (-(2 * (ℓ_mode : ℝ) + 13 / 4) ≤ -(29 / 4 : ℝ) ∧ -(29 / 4 : ℝ) < 0) ∧
+      (-(4 * (ℓ_mode : ℝ) + 13 / 2) ≤ -(29 / 2 : ℝ) ∧ -(29 / 2 : ℝ) < 0)) := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · intro θ u
+    have h1 : HasDerivAt (fun t : ℝ => 1 - Real.cos t) (0 - -Real.sin θ) θ :=
+      (hasDerivAt_const θ 1).sub (Real.hasDerivAt_cos θ)
+    have h2 : HasDerivAt (fun t : ℝ => (Real.sin t) ^ 2 / 2)
+        (((2 : ℕ) : ℝ) * (Real.sin θ) ^ (2 - 1) * Real.cos θ / 2) θ :=
+      ((Real.hasDerivAt_sin θ).pow 2).div_const 2
+    have h3 : HasDerivAt (fun t : ℝ => (Real.sin t - t) * u) ((Real.cos θ - 1) * u) θ :=
+      ((Real.hasDerivAt_sin θ).sub (hasDerivAt_id θ)).mul_const u
+    convert (h1.sub h2).add h3 using 1
+    norm_num
+    ring
+  · intro θ u ρ ρ_crit _hρc _hsin hcos
+    have hpyth : Real.sin θ ^ 2 + Real.cos θ ^ 2 = 1 := Real.sin_sq_add_cos_sq θ
+    have hfac : Real.sin θ ^ 2 = (1 - Real.cos θ) * (1 + Real.cos θ) := by nlinarith
+    have hplus : 1 + Real.cos θ = 2 * (1 - ρ / ρ_crit) := by
+      have hdiv : 2 * ρ / ρ_crit = 2 * (ρ / ρ_crit) := by ring
+      linarith
+    refine ⟨hfac, ?_⟩
+    rw [hfac, hcos, hplus]
+    ring
+  · intro M_P ρ ρ_crit hMP hρc hρ hle
+    dsimp only
+    have hGK : (3 / 2 : ℝ) * M_P ^ 2 ≤ 3 * M_P ^ 2 * ρ_crit / (2 * ρ) := by
+      rw [le_div_iff₀ (by positivity : (0 : ℝ) < 2 * ρ)]
+      nlinarith [sq_pos_of_pos hMP]
+    have hcs_ge : -(2 / 3 : ℝ) ≤ -(2 * ρ / (3 * ρ_crit)) := by
+      have hdiv : 2 * ρ / (3 * ρ_crit) ≤ 2 / 3 := by
+        rw [div_le_iff₀ (by positivity : (0 : ℝ) < 3 * ρ_crit)]
+        linarith
+      linarith
+    have hcs_neg : -(2 * ρ / (3 * ρ_crit)) < 0 := by
+      have hpos : 0 < 2 * ρ / (3 * ρ_crit) := by positivity
+      linarith
+    exact ⟨⟨hGK, by positivity⟩, ⟨hcs_ge, hcs_neg⟩⟩
+  · intro η_0 M_star c_H M_P ξ_R q hη0 hη2 hMstar hcH hMP hξR hq
+    have hqM_pos : 0 < q / M_star := div_pos hq hMstar
+    have hrpow_pos : 0 < (q / M_star) ^ η_0 := Real.rpow_pos_of_pos hqM_pos η_0
+    have hden_pos : 0 < 1 + (q / M_star) ^ η_0 := by linarith
+    have hξ_sub : 0 < ξ_R - 1 := by linarith
+    have h2_sub : 0 < 2 - η_0 := by linarith
+    have hdisp : 0 < (ξ_R - 1) * q ^ 2 +
+        (8 * c_H / M_P ^ 2) * (q ^ 4 / (1 + (q / M_star) ^ η_0)) := by positivity
+    have hstiff : 0 < q ^ 2 / (1 + (q / M_star) ^ η_0) := by positivity
+    have hderiv_pos :
+        0 < q * (2 + (2 - η_0) * (q / M_star) ^ η_0) / (1 + (q / M_star) ^ η_0) ^ 2 := by
+      positivity
+    have hf : HasDerivAt (fun x : ℝ => x ^ 2) (((2 : ℕ) : ℝ) * q ^ (2 - 1)) q :=
+      hasDerivAt_pow 2 q
+    have hg0 : HasDerivAt (fun x : ℝ => x / M_star) (1 / M_star) q :=
+      (hasDerivAt_id q).div_const M_star
+    have hg1 : HasDerivAt (fun x : ℝ => (x / M_star) ^ η_0)
+        (1 / M_star * η_0 * (q / M_star) ^ (η_0 - 1)) q :=
+      hg0.rpow_const (Or.inl (ne_of_gt hqM_pos))
+    have hg : HasDerivAt (fun x : ℝ => 1 + (x / M_star) ^ η_0)
+        (0 + 1 / M_star * η_0 * (q / M_star) ^ (η_0 - 1)) q :=
+      (hasDerivAt_const q 1).add hg1
+    have hdiv := hf.div hg (ne_of_gt hden_pos)
+    have hrpow_mul : (q / M_star) * (q / M_star) ^ (η_0 - 1) = (q / M_star) ^ η_0 := by
+      calc (q / M_star) * (q / M_star) ^ (η_0 - 1)
+          = (q / M_star) ^ (1 : ℝ) * (q / M_star) ^ (η_0 - 1) := by rw [Real.rpow_one]
+        _ = (q / M_star) ^ (1 + (η_0 - 1)) := (Real.rpow_add hqM_pos 1 (η_0 - 1)).symm
+        _ = (q / M_star) ^ η_0 := by ring_nf
+    have hderiv : HasDerivAt (fun x : ℝ => x ^ 2 / (1 + (x / M_star) ^ η_0))
+        (q * (2 + (2 - η_0) * (q / M_star) ^ η_0) / (1 + (q / M_star) ^ η_0) ^ 2) q := by
+      convert hdiv using 1
+      have hnum :
+          ((2 : ℕ) : ℝ) * q ^ (2 - 1) * (1 + (q / M_star) ^ η_0) -
+            q ^ 2 * (0 + 1 / M_star * η_0 * (q / M_star) ^ (η_0 - 1)) =
+          q * (2 + (2 - η_0) * (q / M_star) ^ η_0) := by
+        have hterm : q ^ 2 * (1 / M_star * η_0 * (q / M_star) ^ (η_0 - 1)) =
+            q * η_0 * (q / M_star) ^ η_0 := by
+          calc q ^ 2 * (1 / M_star * η_0 * (q / M_star) ^ (η_0 - 1))
+              = q * η_0 * ((q / M_star) * (q / M_star) ^ (η_0 - 1)) := by ring
+            _ = q * η_0 * (q / M_star) ^ η_0 := by rw [hrpow_mul]
+        rw [zero_add, hterm]
+        norm_num
+        ring
+      rw [hnum]
+    exact ⟨hdisp, hstiff, hderiv, hderiv_pos⟩
+  · intro u a ℓ hu ha hℓ
+    dsimp only
+    set r : ℝ := u + a + ℓ
+    set r_plus : ℝ := a + ℓ
+    set M : ℝ := (a + 5 * ℓ) / 2
+    set N : ℝ := (r - r_plus) * (r - ℓ) ^ 3
+    set Q : ℝ := 2 * M * r ^ 2 * (r + ℓ)
+    set N' : ℝ := (r - ℓ) ^ 3 + 3 * (r - r_plus) * (r - ℓ) ^ 2
+    set Q' : ℝ := 2 * M * (3 * r ^ 2 + 2 * r * ℓ)
+    have hr_pos : 0 < r := by linarith
+    have hN_nonneg : 0 ≤ N := by
+      have h1 : r - r_plus = u := by dsimp only [r, r_plus]; ring
+      have h2 : r - ℓ = u + a := by dsimp only [r]; ring
+      dsimp only [N]
+      rw [h1, h2]
+      positivity
+    have hQ_pos : 0 < Q := by
+      have hM_pos : 0 < M := by dsimp only [M]; positivity
+      dsimp only [Q]
+      positivity
+    have hNQ_pos : 0 < N + Q := by linarith
+    set B1 : ℝ :=
+      4 * u * (u + a) * ℓ + 6 * u * ℓ ^ 2 + (u + a) ^ 3 +
+      3 * (u + a) ^ 2 * ℓ + 2 * (u + a) * ℓ ^ 2
+    have hE1_fac : r * (N' * Q - N * Q') = (a + 5 * ℓ) * r ^ 2 * (u + a) ^ 2 * B1 := by
+      have h1 : N = u * (u + a) ^ 3 := by dsimp only [N, r, r_plus]; ring
+      have h2 : Q = (a + 5 * ℓ) * r ^ 2 * (r + ℓ) := by dsimp only [Q, M]; ring
+      have h3 : N' = (u + a) ^ 2 * (4 * u + a) := by dsimp only [N', r, r_plus]; ring
+      have h4 : Q' = (a + 5 * ℓ) * r * (3 * r + 2 * ℓ) := by dsimp only [Q', M]; ring
+      rw [h1, h2, h3, h4]
+      dsimp only [r, B1]
+      ring
+    have hB1_pos : 0 < B1 := by dsimp only [B1]; positivity
+    have hE1_pos : 0 < r * (N' * Q - N * Q') := by rw [hE1_fac]; positivity
+    set B2 : ℝ :=
+      u * (u + a) ^ 4 +
+      ℓ * (2 * u ^ 4 + 14 * u ^ 3 * a + 22 * u ^ 3 * ℓ + 30 * u ^ 2 * a ^ 2 +
+        85 * u ^ 2 * a * ℓ + 65 * u ^ 2 * ℓ ^ 2 + 26 * u * a ^ 3 + 104 * u * a ^ 2 * ℓ +
+        142 * u * a * ℓ ^ 2 + 60 * u * ℓ ^ 3 + 8 * a ^ 4 + 41 * a ^ 3 * ℓ +
+        77 * a ^ 2 * ℓ ^ 2 + 64 * a * ℓ ^ 3 + 20 * ℓ ^ 4)
+    have hB2_eq :
+        (a + 5 * ℓ) * r ^ 2 * (r + ℓ) ^ 2 + 2 * u * (u + a) ^ 3 * (r + ℓ) - (u + a) ^ 2 * B1 =
+        B2 := by
+      dsimp only [r, B1, B2]
+      ring
+    have hE2_fac : (N + Q) ^ 2 - r * (N' * Q - N * Q') = N ^ 2 + (a + 5 * ℓ) * r ^ 2 * B2 := by
+      rw [hE1_fac, ← hB2_eq]
+      have h1 : N = u * (u + a) ^ 3 := by dsimp only [N, r, r_plus]; ring
+      have h2 : Q = (a + 5 * ℓ) * r ^ 2 * (r + ℓ) := by dsimp only [Q, M]; ring
+      rw [h1, h2]
+      ring
+    have hB2_pos : 0 < B2 := by
+      dsimp only [B2]
+      have htail : 0 < 2 * u ^ 4 + 14 * u ^ 3 * a + 22 * u ^ 3 * ℓ + 30 * u ^ 2 * a ^ 2 +
+          85 * u ^ 2 * a * ℓ + 65 * u ^ 2 * ℓ ^ 2 + 26 * u * a ^ 3 + 104 * u * a ^ 2 * ℓ +
+          142 * u * a * ℓ ^ 2 + 60 * u * ℓ ^ 3 + 8 * a ^ 4 + 41 * a ^ 3 * ℓ +
+          77 * a ^ 2 * ℓ ^ 2 + 64 * a * ℓ ^ 3 + 20 * ℓ ^ 4 := by
+        have hp1 : 0 ≤ 2 * u ^ 4 + 14 * u ^ 3 * a + 22 * u ^ 3 * ℓ + 30 * u ^ 2 * a ^ 2 +
+            85 * u ^ 2 * a * ℓ + 65 * u ^ 2 * ℓ ^ 2 + 26 * u * a ^ 3 + 104 * u * a ^ 2 * ℓ := by
+          positivity
+        have hp2 : 0 < 142 * u * a * ℓ ^ 2 + 60 * u * ℓ ^ 3 + 8 * a ^ 4 + 41 * a ^ 3 * ℓ +
+            77 * a ^ 2 * ℓ ^ 2 + 64 * a * ℓ ^ 3 + 20 * ℓ ^ 4 := by
+          positivity
+        linarith only [hp1, hp2]
+      positivity
+    have hE2_pos : 0 < (N + Q) ^ 2 - r * (N' * Q - N * Q') := by rw [hE2_fac]; positivity
+    have hX_pos : 0 < r * (N' * Q - N * Q') / (N + Q) ^ 2 := by positivity
+    have hX_lt1 : r * (N' * Q - N * Q') / (N + Q) ^ 2 < 1 := by
+      rw [div_lt_one (sq_pos_of_pos hNQ_pos)]
+      linarith only [hE2_pos]
+    refine ⟨⟨hX_pos, hX_lt1⟩, ?_⟩
+    intro ℓ_mode s hℓ_mode hs
+    have hℓR : (2 : ℝ) ≤ (ℓ_mode : ℝ) := by exact_mod_cast hℓ_mode
+    have hℓ6 : (6 : ℝ) ≤ (ℓ_mode : ℝ) * ((ℓ_mode : ℝ) + 1) := by nlinarith only [hℓR]
+    set X : ℝ := r * (N' * Q - N * Q') / (N + Q) ^ 2
+    have hrew : ((ℓ_mode : ℝ) * ((ℓ_mode : ℝ) + 1)) / r ^ 2 +
+        (1 - s ^ 2) / r * ((N' * Q - N * Q') / (N + Q) ^ 2) =
+        ((ℓ_mode : ℝ) * ((ℓ_mode : ℝ) + 1) + (1 - s ^ 2) * X) / r ^ 2 := by
+      dsimp only [X]
+      field_simp [ne_of_gt hr_pos, ne_of_gt hNQ_pos]
+    have hnum : (3 : ℝ) < (ℓ_mode : ℝ) * ((ℓ_mode : ℝ) + 1) + (1 - s ^ 2) * X := by
+      have h1 : (-3 : ℝ) * X ≤ (1 - s ^ 2) * X :=
+        mul_le_mul_of_nonneg_right (by linarith only [hs]) hX_pos.le
+      have h2 : (-3 : ℝ) < (-3 : ℝ) * X := by linarith only [hX_lt1]
+      linarith only [hℓ6, h1, h2]
+    rw [hrew]
+    exact ⟨div_lt_div_of_pos_right hnum (sq_pos_of_pos hr_pos), by positivity⟩
+  · intro ℓ_mode hℓ_mode
+    have hℓR : (2 : ℝ) ≤ (ℓ_mode : ℝ) := by exact_mod_cast hℓ_mode
+    exact ⟨⟨by linarith, by norm_num⟩, ⟨by linarith, by norm_num⟩⟩
+
+/-! ## Theorem 101: Discrete Horizon Microstates, Unimodular MaxEnt Selection & Laiho 4D EDT Window -/
+
+/-- Track 49 — Exact `SO(3)` Rotational Multiplet Sum, Gibbons–Hawking Unimodular Maximum-Entropy
+Boundary Selection, & Bijective Herglotz UV Spectral-Dimension Window / Laiho 4D EDT Equivalence:
+1. Exact `SO(3)` rotational multiplet sum: for all `J ∈ ℕ`,
+   `3 ∑_{j=0}^J (2 j + 1)² = (J + 1)(2 J + 1)(2 J + 3) > 4 J³`.
+2. Gibbons–Hawking unimodular MaxEnt boundary selection: for `G_N, H_0, g_*, B > 0`, any strictly
+   decreasing map `Φ` on `(0, 1)` with fixed point `Ω^* = Φ(Ω^*) ∈ (0, 1)`, and any admissible
+   `Ω ∈ (0, 1)` satisfying `Ω ≥ Φ(Ω)` with `G_N H_0² Ω < 2π / B` and `G_N H_0² Ω^* < 2π / B`,
+   we have `Ω ≥ Ω^*`, the unimodular entropy `S_uni(x) = π/(G_N H_0² x) + π/g_* - (B/2) ln(1/(G_N H_0² x))`
+   has strictly negative derivative `-π/(G_N H_0² x²) + B/(2 x) < 0` on `(0, min(1, 2π/(B G_N H_0²)))`,
+   and `S_uni(Ω) ≤ S_uni(Ω^*)` (strictly smaller whenever `Ω > Ω^*`).
+3. Bijective Herglotz UV spectral-dimension window `d_s^{UV}(η_2) = 8 / (4 + η_2)`:
+   - `0 < η_2 < 2 ↔ 4/3 < d_s^{UV}(η_2) < 2`;
+   - Pure GR rational evaluation: `d_s^{UV}(21/115) = 920/481 ∈ (19/10, 2)`;
+   - Exact Laiho 4D EDT / Banks–Shomer holographic equivalence:
+     `d_s^{UV}(η_2) = 3/2 ↔ η_2 = 4/3`, where `Z_0 = 1 - η_2/4 = 2/3` and
+     `α_cont = η_2 / (4 - η_2) = 1/2 ∈ (0, 1)`. -/
+theorem discrete_horizon_microstates_v4_maxent_and_laiho_edt_window :
+    (∀ J : ℕ,
+      3 * (∑ j ∈ Finset.range (J + 1), (2 * (j : ℝ) + 1) ^ 2) =
+        ((J : ℝ) + 1) * (2 * (J : ℝ) + 1) * (2 * (J : ℝ) + 3) ∧
+      4 * (J : ℝ) ^ 3 < ((J : ℝ) + 1) * (2 * (J : ℝ) + 1) * (2 * (J : ℝ) + 3)) ∧
+    (∀ (G_N H_0 g_star B Ω_star Ω : ℝ) (Φ : ℝ → ℝ),
+      0 < G_N → 0 < H_0 → 0 < g_star → 0 < B →
+      StrictAntiOn Φ (Set.Ioo 0 1) →
+      0 < Ω_star → Ω_star < 1 → Φ Ω_star = Ω_star →
+      0 < Ω → Ω < 1 → Φ Ω ≤ Ω →
+      G_N * H_0 ^ 2 * Ω < 2 * Real.pi / B →
+      G_N * H_0 ^ 2 * Ω_star < 2 * Real.pi / B →
+      let S_uni : ℝ → ℝ :=
+        fun x => Real.pi / (G_N * H_0 ^ 2 * x) + Real.pi / g_star -
+          (B / 2) * Real.log (1 / (G_N * H_0 ^ 2 * x))
+      Ω_star ≤ Ω ∧
+      (∀ x : ℝ, 0 < x → x < min 1 (2 * Real.pi / (B * G_N * H_0 ^ 2)) →
+        HasDerivAt S_uni (-Real.pi / (G_N * H_0 ^ 2 * x ^ 2) + B / (2 * x)) x ∧
+        -Real.pi / (G_N * H_0 ^ 2 * x ^ 2) + B / (2 * x) < 0) ∧
+      S_uni Ω ≤ S_uni Ω_star ∧ (Ω_star < Ω → S_uni Ω < S_uni Ω_star)) ∧
+    ((∀ η_2 : ℝ, (0 < η_2 ∧ η_2 < 2) ↔ (4 / 3 < 8 / (4 + η_2) ∧ 8 / (4 + η_2) < 2)) ∧
+     (8 / (4 + (21 / 115 : ℝ)) = 920 / 481 ∧
+      (19 / 10 : ℝ) < 920 / 481 ∧ (920 / 481 : ℝ) < 2) ∧
+     ((∀ η_2 : ℝ, 8 / (4 + η_2) = 3 / 2 ↔ η_2 = 4 / 3) ∧
+      (1 - (4 / 3 : ℝ) / 4 = 2 / 3) ∧
+      ((4 / 3 : ℝ) / (4 - 4 / 3) = 1 / 2 ∧ (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1))) := by
+  refine ⟨?_, ?_, ⟨?_, ?_, ?_⟩⟩
+  · intro J
+    constructor
+    · induction J with
+      | zero => norm_num
+      | succ k ih =>
+        rw [Finset.sum_range_succ, mul_add, ih]
+        push_cast
+        ring
+    · have hJ : (0 : ℝ) ≤ (J : ℝ) := Nat.cast_nonneg J
+      nlinarith [sq_nonneg (J : ℝ)]
+  · intro G_N H_0 g_star B Ω_star Ω Φ hGN hH0 hg hB hΦ hΩs0 hΩs1 hfix hΩ0 hΩ1 hadm hΩB hΩsB
+    dsimp only
+    set C : ℝ := G_N * H_0 ^ 2
+    have hC_pos : 0 < C := by positivity
+    set S_uni : ℝ → ℝ :=
+      fun x => Real.pi / (C * x) + Real.pi / g_star - (B / 2) * Real.log (1 / (C * x))
+    have hΩ_ge : Ω_star ≤ Ω := by
+      rcases lt_or_ge Ω Ω_star with hlt | hge
+      · have hΦ_lt : Φ Ω_star < Φ Ω := hΦ ⟨hΩ0, hΩ1⟩ ⟨hΩs0, hΩs1⟩ hlt
+        linarith
+      · exact hge
+    have hderiv_all : ∀ x : ℝ, 0 < x → x < min 1 (2 * Real.pi / (B * C)) →
+        HasDerivAt S_uni (-Real.pi / (C * x ^ 2) + B / (2 * x)) x ∧
+        -Real.pi / (C * x ^ 2) + B / (2 * x) < 0 := by
+      intro x hx0 hx_hi
+      have hxB : x < 2 * Real.pi / (B * C) := lt_of_lt_of_le hx_hi (min_le_right _ _)
+      have hCx_pos : 0 < C * x := mul_pos hC_pos hx0
+      have h1_raw : HasDerivAt (fun t : ℝ => Real.pi / (C * t))
+          ((0 * (C * x) - Real.pi * (C * 1)) / (C * x) ^ 2) x :=
+        (hasDerivAt_const x Real.pi).div ((hasDerivAt_id x).const_mul C) (ne_of_gt hCx_pos)
+      have h1 : HasDerivAt (fun t : ℝ => Real.pi / (C * t)) (-Real.pi / (C * x ^ 2)) x := by
+        convert h1_raw using 1
+        field_simp [ne_of_gt hC_pos, ne_of_gt hx0]
+        ring
+      have h2 : HasDerivAt (fun _ : ℝ => Real.pi / g_star) 0 x := hasDerivAt_const x _
+      have hinv : HasDerivAt (fun t : ℝ => 1 / (C * t))
+          ((0 * (C * x) - 1 * (C * 1)) / (C * x) ^ 2) x :=
+        (hasDerivAt_const x 1).div ((hasDerivAt_id x).const_mul C) (ne_of_gt hCx_pos)
+      have hlog : HasDerivAt (fun t : ℝ => Real.log (1 / (C * t)))
+          (((0 * (C * x) - 1 * (C * 1)) / (C * x) ^ 2) / (1 / (C * x))) x :=
+        hinv.log (ne_of_gt (div_pos one_pos hCx_pos))
+      have h3 : HasDerivAt (fun t : ℝ => (B / 2) * Real.log (1 / (C * t))) (-(B / (2 * x))) x := by
+        convert hlog.const_mul (B / 2) using 1
+        field_simp [ne_of_gt hC_pos, ne_of_gt hx0]
+        ring
+      have hS : HasDerivAt S_uni (-Real.pi / (C * x ^ 2) + B / (2 * x)) x := by
+        convert (h1.add h2).sub h3 using 1
+        ring
+      have hBCx_lt : B * C * x < 2 * Real.pi := by
+        have hlt := (lt_div_iff₀ (mul_pos hB hC_pos)).mp hxB
+        linarith
+      have hneg : -Real.pi / (C * x ^ 2) + B / (2 * x) < 0 := by
+        have hrew : -Real.pi / (C * x ^ 2) + B / (2 * x) =
+            (B * C * x - 2 * Real.pi) / (2 * C * x ^ 2) := by
+          field_simp [ne_of_gt hC_pos, ne_of_gt hx0]
+          ring
+        rw [hrew]
+        exact div_neg_of_neg_of_pos (by linarith) (by positivity)
+      exact ⟨hS, hneg⟩
+    have hanti : StrictAntiOn S_uni (Set.Ioo 0 (min 1 (2 * Real.pi / (B * C)))) := by
+      apply strictAntiOn_of_deriv_neg (convex_Ioo _ _)
+      · intro x hx
+        exact (hderiv_all x hx.1 hx.2).1.continuousAt.continuousWithinAt
+      · intro x hx
+        have hx' : x ∈ Set.Ioo 0 (min 1 (2 * Real.pi / (B * C))) := interior_subset hx
+        rw [(hderiv_all x hx'.1 hx'.2).1.deriv]
+        exact (hderiv_all x hx'.1 hx'.2).2
+    have hΩ_lt_bound : Ω < 2 * Real.pi / (B * C) := by
+      rw [lt_div_iff₀ (mul_pos hB hC_pos)]
+      have h := (lt_div_iff₀ hB).mp hΩB
+      dsimp only [C]
+      linarith
+    have hΩs_lt_bound : Ω_star < 2 * Real.pi / (B * C) := by
+      rw [lt_div_iff₀ (mul_pos hB hC_pos)]
+      have h := (lt_div_iff₀ hB).mp hΩsB
+      dsimp only [C]
+      linarith
+    have hΩ_mem : Ω ∈ Set.Ioo 0 (min 1 (2 * Real.pi / (B * C))) :=
+      ⟨hΩ0, lt_min hΩ1 hΩ_lt_bound⟩
+    have hΩs_mem : Ω_star ∈ Set.Ioo 0 (min 1 (2 * Real.pi / (B * C))) :=
+      ⟨hΩs0, lt_min hΩs1 hΩs_lt_bound⟩
+    have hstrict : Ω_star < Ω → S_uni Ω < S_uni Ω_star :=
+      fun hlt => hanti hΩs_mem hΩ_mem hlt
+    have hle : S_uni Ω ≤ S_uni Ω_star := by
+      rcases eq_or_lt_of_le hΩ_ge with rfl | hlt
+      · exact le_rfl
+      · exact (hstrict hlt).le
+    refine ⟨hΩ_ge, ?_, hle, hstrict⟩
+    intro x hx0 hxhi
+    have hxhi' : x < min 1 (2 * Real.pi / (B * C)) := by
+      have hEq : B * G_N * H_0 ^ 2 = B * C := by dsimp only [C]; ring
+      rwa [← hEq]
+    exact hderiv_all x hx0 hxhi'
+  · intro η_2
+    constructor
+    · rintro ⟨h1, h2⟩
+      have hpos : 0 < 4 + η_2 := by linarith
+      constructor
+      · rw [lt_div_iff₀ hpos]; linarith
+      · rw [div_lt_iff₀ hpos]; linarith
+    · rintro ⟨h1, h2⟩
+      have hdiv_pos : 0 < 8 / (4 + η_2) := by linarith
+      have hpos : 0 < 4 + η_2 := by
+        rcases lt_or_ge 0 (4 + η_2) with hpos | hle
+        · exact hpos
+        · have : 8 / (4 + η_2) ≤ 0 := div_nonpos_of_nonneg_of_nonpos (by norm_num) hle
+          linarith
+      have h1' := (lt_div_iff₀ hpos).mp h1
+      have h2' := (div_lt_iff₀ hpos).mp h2
+      exact ⟨by linarith, by linarith⟩
+  · exact ⟨by norm_num, by norm_num, by norm_num⟩
+  · refine ⟨?_, by norm_num, ⟨by norm_num, by norm_num, by norm_num⟩⟩
+    intro η_2
+    constructor
+    · intro h
+      have hne : 4 + η_2 ≠ 0 := by
+        intro hz
+        rw [hz, div_zero] at h
+        norm_num at h
+      have hmul : (8 : ℝ) = (3 / 2) * (4 + η_2) := by
+        calc (8 : ℝ) = (8 / (4 + η_2)) * (4 + η_2) := by field_simp [hne]
+          _ = (3 / 2) * (4 + η_2) := by rw [h]
+      linarith
+    · intro h
+      rw [h]
+      norm_num
+
+/-! ## Theorem 102: Non-Circular Covariant Kretschmann Ratio & BBN/CMB Decoupling -/
+
+/-- Track 51 — Non-Circular Covariant Kretschmann Ratio `R_K = Λ_0 / (Λ_0 + H² √(1 + u + u²/2))`
+with Zero Extra Scale Parameters, Unconditional Big Bang Memory-Source Cap, & Ricci-Scalar
+Radiation Failure Witness:
+1. Unconditional Kretschmann floor: for all `u ∈ ℝ`, `1 + u + u²/2 = (u + 1)²/2 + 1/2 ≥ 1/2`,
+   hence for `H > 0`, `H² √(1 + u + u²/2) ≥ H² / √2 > 0`.
+2. Zero-extra-scale decoupling bound: for `Λ_0, H > 0` and `u ∈ ℝ`,
+   `0 < R_K ≤ Λ_0 / (Λ_0 + H² / √2) < min(1, √2 Λ_0 / H²)`.
+3. Uniform Big Bang memory-source cap: `0 < H² R_K < √2 Λ_0` unconditionally, and for
+   `γ > 0, t ≥ t_in`, `0 ≤ √2 Λ_0 (1 - exp(-γ (t - t_in))) < √2 Λ_0`.
+4. Ricci-scalar radiation failure witness: at `u = -2` (`w = 1/3`), `6 H² (2 + u) = 0` and
+   `Λ_0 / (Λ_0 + |6 H² (2 + u)|) = 1`. -/
+theorem noncircular_covariant_kretschmann_ratio_and_bbn_cmb_decoupling :
+    ((∀ u : ℝ, 1 + u + (1 / 2 : ℝ) * u ^ 2 = (1 / 2) * (u + 1) ^ 2 + 1 / 2 ∧
+        (1 / 2 : ℝ) ≤ 1 + u + (1 / 2) * u ^ 2) ∧
+     (∀ H u : ℝ, 0 < H →
+        H ^ 2 / Real.sqrt 2 ≤ H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2) ∧
+        0 < H ^ 2 / Real.sqrt 2)) ∧
+    (∀ Λ_0 H u : ℝ, 0 < Λ_0 → 0 < H →
+      let R_K : ℝ := Λ_0 / (Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2))
+      0 < R_K ∧
+      R_K ≤ Λ_0 / (Λ_0 + H ^ 2 / Real.sqrt 2) ∧
+      Λ_0 / (Λ_0 + H ^ 2 / Real.sqrt 2) < min 1 (Real.sqrt 2 * Λ_0 / H ^ 2)) ∧
+    ((∀ Λ_0 H u : ℝ, 0 < Λ_0 → 0 < H →
+        let R_K : ℝ := Λ_0 / (Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2))
+        0 < H ^ 2 * R_K ∧ H ^ 2 * R_K < Real.sqrt 2 * Λ_0) ∧
+     (∀ Λ_0 γ t t_in : ℝ, 0 < Λ_0 → 0 < γ → t_in ≤ t →
+        0 ≤ Real.sqrt 2 * Λ_0 * (1 - Real.exp (-γ * (t - t_in))) ∧
+        Real.sqrt 2 * Λ_0 * (1 - Real.exp (-γ * (t - t_in))) < Real.sqrt 2 * Λ_0)) ∧
+    (∀ Λ_0 H : ℝ, 0 < Λ_0 →
+      6 * H ^ 2 * (2 + (-2 : ℝ)) = 0 ∧
+      Λ_0 / (Λ_0 + |6 * H ^ 2 * (2 + (-2 : ℝ))|) = 1) := by
+  have hK_floor : ∀ u : ℝ, (1 / 2 : ℝ) ≤ 1 + u + u ^ 2 / 2 := fun u => by
+    nlinarith [sq_nonneg (u + 1)]
+  have hsqrt_floor : ∀ u : ℝ, 1 / Real.sqrt 2 ≤ Real.sqrt (1 + u + u ^ 2 / 2) := fun u => by
+    have h1 : Real.sqrt (1 / 2 : ℝ) ≤ Real.sqrt (1 + u + u ^ 2 / 2) :=
+      Real.sqrt_le_sqrt (hK_floor u)
+    rwa [Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 1), Real.sqrt_one] at h1
+  refine ⟨⟨?_, ?_⟩, ?_, ⟨?_, ?_⟩, ?_⟩
+  · intro u
+    exact ⟨by ring, by nlinarith [sq_nonneg (u + 1)]⟩
+  · intro H u hH
+    have hH2 : 0 < H ^ 2 := sq_pos_of_pos hH
+    have hle : H ^ 2 / Real.sqrt 2 ≤ H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2) := by
+      have hm := mul_le_mul_of_nonneg_left (hsqrt_floor u) hH2.le
+      rwa [mul_one_div] at hm
+    exact ⟨hle, by positivity⟩
+  · intro Λ_0 H u hΛ hH
+    dsimp only
+    have hsqrt2 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+    have hH2 : 0 < H ^ 2 := sq_pos_of_pos hH
+    have hK_ge : H ^ 2 / Real.sqrt 2 ≤ H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2) := by
+      have hm := mul_le_mul_of_nonneg_left (hsqrt_floor u) hH2.le
+      rwa [mul_one_div] at hm
+    have hden_lo : 0 < Λ_0 + H ^ 2 / Real.sqrt 2 := by positivity
+    have hden_pos : 0 < Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2) := by linarith
+    have hRK_pos : 0 < Λ_0 / (Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2)) :=
+      div_pos hΛ hden_pos
+    have hRK_le : Λ_0 / (Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2)) ≤
+        Λ_0 / (Λ_0 + H ^ 2 / Real.sqrt 2) :=
+      div_le_div_of_nonneg_left hΛ.le hden_lo (by linarith)
+    have hlt1 : Λ_0 / (Λ_0 + H ^ 2 / Real.sqrt 2) < 1 := by
+      rw [div_lt_one hden_lo]
+      have : 0 < H ^ 2 / Real.sqrt 2 := by positivity
+      linarith
+    have hlt2 : Λ_0 / (Λ_0 + H ^ 2 / Real.sqrt 2) < Real.sqrt 2 * Λ_0 / H ^ 2 := by
+      have hrewrite : Real.sqrt 2 * Λ_0 / H ^ 2 = Λ_0 / (H ^ 2 / Real.sqrt 2) := by
+        field_simp [ne_of_gt hH2, ne_of_gt hsqrt2]
+      rw [hrewrite]
+      exact div_lt_div_of_pos_left hΛ (by positivity) (by linarith)
+    exact ⟨hRK_pos, hRK_le, lt_min hlt1 hlt2⟩
+  · intro Λ_0 H u hΛ hH
+    dsimp only
+    have hsqrt2 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+    have hH2 : 0 < H ^ 2 := sq_pos_of_pos hH
+    have hK_ge : H ^ 2 / Real.sqrt 2 ≤ H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2) := by
+      have hm := mul_le_mul_of_nonneg_left (hsqrt_floor u) hH2.le
+      rwa [mul_one_div] at hm
+    have hden_pos : 0 < Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2) := by
+      have : 0 < H ^ 2 / Real.sqrt 2 := by positivity
+      linarith
+    have hRK_pos : 0 < Λ_0 / (Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2)) :=
+      div_pos hΛ hden_pos
+    have hcap : H ^ 2 * (Λ_0 / (Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2))) <
+        Real.sqrt 2 * Λ_0 := by
+      have hden_gt : H ^ 2 / Real.sqrt 2 < Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2) := by
+        linarith
+      have h1 : Λ_0 / (Λ_0 + H ^ 2 * Real.sqrt (1 + u + u ^ 2 / 2)) <
+          Λ_0 / (H ^ 2 / Real.sqrt 2) :=
+        div_lt_div_of_pos_left hΛ (by positivity) hden_gt
+      have h2 := mul_lt_mul_of_pos_left h1 hH2
+      have hsimp : H ^ 2 * (Λ_0 / (H ^ 2 / Real.sqrt 2)) = Real.sqrt 2 * Λ_0 := by
+        field_simp [ne_of_gt hH2, ne_of_gt hsqrt2]
+      rwa [hsimp] at h2
+    exact ⟨mul_pos hH2 hRK_pos, hcap⟩
+  · intro Λ_0 γ t t_in hΛ hγ hle
+    have hsqrt2 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+    have hexp_pos : 0 < Real.exp (-γ * (t - t_in)) := Real.exp_pos _
+    have hexp_le1 : Real.exp (-γ * (t - t_in)) ≤ 1 := by
+      rw [Real.exp_le_one_iff]
+      nlinarith
+    have hcoeff_pos : 0 < Real.sqrt 2 * Λ_0 := mul_pos hsqrt2 hΛ
+    exact ⟨by nlinarith, by nlinarith⟩
+  · intro Λ_0 H hΛ
+    refine ⟨by ring, ?_⟩
+    have hzero : 6 * H ^ 2 * (2 + (-2 : ℝ)) = 0 := by ring
+    rw [hzero, abs_zero, add_zero, div_self (ne_of_gt hΛ)]
+
+/-! ## Theorem 103: Concrete Mathlib Gaussian Measure, OS Positivity & Exponential Integrability -/
 
 end QGSpectralClosures
 

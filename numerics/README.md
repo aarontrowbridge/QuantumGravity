@@ -1,17 +1,17 @@
 # Numerical Audits & Publication Figure Generators
 
-This directory contains all **45 numerical track scripts** (`tracks/track1`–`track46`, omitting unused index `track3`), **11 cached high-precision JSON result bundles** (`tracks/track36_results.json`–`track46_results.json`), the unified Nature/PRX plotting style module (`qg_pub_style.py`), and all **18 master figure generators** (`figures/make_fig01.py`–`make_fig18.py`).
+This directory contains all **50 numerical track scripts** (`tracks/track1`–`track51`, omitting unused index `track3`), **16 cached high-precision JSON result bundles** (`tracks/track36_results.json`–`track51_results.json`), the unified Nature/PRX plotting style module (`qg_pub_style.py`), and all **20 master figure generators** (`figures/make_fig01.py`–`make_fig20.py`).
 
 All scripts use portable `pathlib.Path(__file__).resolve()` paths and can be executed from **any working directory**.
 
 ## Running Scripts
 
 ```bash
-# Regenerate all 18 vector master PDFs into paper/figures/
+# Regenerate all 20 vector master PDFs into paper/figures/
 python3 numerics/run_all_figures.py
 
-# Regenerate specific figures (e.g., Figs. 1, 16, 17, 18)
-python3 numerics/run_all_figures.py --only 1 16 17 18
+# Regenerate specific figures (e.g., Figs. 1, 18, 19, 20)
+python3 numerics/run_all_figures.py --only 1 18 19 20
 
 # Run any individual figure generator directly
 python3 numerics/figures/make_fig01.py
@@ -22,7 +22,7 @@ python3 numerics/tracks/track36_bh_mass_inflation_ori.py
 
 - Vector master PDFs are written to `paper/figures/figXX_*.pdf`.
 - Diagnostic preview PNGs are written to `numerics/preview/` (gitignored; created automatically).
-- Cached JSON outputs for Tracks 36–46 are written to and read from `numerics/tracks/trackXX_results.json`.
+- Cached JSON outputs for Tracks 36–51 are written to and read from `numerics/tracks/trackXX_results.json`.
 
 ---
 
@@ -48,6 +48,8 @@ python3 numerics/tracks/track36_bh_mass_inflation_ori.py
 | `make_fig16.py` | `fig16_bh_dynamics_kerr_unitarity.pdf` | Ori mass inflation taming, 50-digit Kerr–Herglotz ring regularity, echoes & unitary S-matrix |
 | `make_fig17.py` | `fig17_de_microscopic_perturbations_omega.pdf` | Microscopic Bianchi dark energy, 18-point RSD / Planck ISW perturbations & $\Omega_\Lambda$ fixed point |
 | `make_fig18.py` | `fig18_bigbang_inflation_dm_weyl.pdf` | Nonsingular BKL-free bounce, ACT DR6 reheating, trans-Planckian WKB, $U(1)_D$ DM & Weyl hypothesis |
+| `make_fig19.py` | `fig19_frontiers_dm_bounce_bh_edt.pdf` | Frontier audits: $\mathbb{Z}_2$ kinetic mixing, Gauss–Codazzi bounce & $\ell \ge 2$ BH, zero-scale $\mathcal{R}_K$ & Laiho 4D EDT |
+| `make_fig20.py` | `fig20_forthcoming_experiments_2026_2040.pdf` | Forthcoming 2026–2040 experimental Fisher forecasts & discovery pipeline across all 5 gates |
 
 ---
 
@@ -100,3 +102,8 @@ python3 numerics/tracks/track36_bh_mass_inflation_ori.py
 | 44 | `track44_transplanckian_bogoliubov_fnl.py` | Trans-Planckian Herglotz dispersion, exact Bogoliubov $\lvert\beta_k\rvert^2$ & $f_{\mathrm{NL}}$ (+ `track44_results.json`) |
 | 45 | `track45_dark_matter_u1d_remnants_relic.py` | Built-in dark matter relic abundance ($3.44\,\mathrm{meV}$ dark $U(1)_D$ + cold remnants) (+ `track45_results.json`) |
 | 46 | `track46_weyl_curvature_hypothesis_entropy.py` | Penrose's Weyl Curvature Hypothesis on $S^4$ & 122-decade entropy arrow (+ `track46_results.json`) |
+| 47 | `track47_dark_u1d_kinetic_mixing_mev_triangle.py` | 2-loop AS $\mathbb{Z}_2$ kinetic mixing ($\varepsilon_{\mathrm{mix}}^* = 0$), Cosmic $\mathrm{meV}$ Triangle, SIDM & PBH scope (+ `track47_results.json`) |
+| 48 | `track48_spin0_bounce_and_nonspherical_bh.py` | Covariant Born–Infeld/Gauss–Codazzi bounce & non-spherical $\ell \ge 2$ 1+1D BH PDE stability (+ `track48_results.json`) |
+| 49 | `track49_bh_microstate_enum_v4_selection_edt.py` | Discrete horizon microstate DP, unimodular MaxEnt $V_4$ & Syracuse 4D EDT confrontation (+ `track49_results.json`) |
+| 50 | `track50_forthcoming_experiments_forecasts.py` | Full 2026–2040 experimental Fisher-forecast & discovery pipeline across all 5 gates (+ `track50_results.json`) |
+| 51 | `track51_noncircular_rlambda_desi_cmb.py` | Zero-extra-scale covariant Kretschmann ratio $\mathcal{R}_K(x)$ DESI DR2, RSD/ISW & Sorkin cure (+ `track51_results.json`) |

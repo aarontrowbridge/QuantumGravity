@@ -1,0 +1,1331 @@
+{
+  "track": "Track 59",
+  "title": "Coupled All-n Graviton Vertex Banach Contraction (N_max = 4..8, Lean #119/#120) and Exact mSWI Invariant-Manifold Flow & IR Background-Independence Restoration",
+  "runtime_sec": 5.818266868591309,
+  "all_verification_checks_passed": true,
+  "figure_filename": "track59_all_n_vertex_banach_lipschitz_and_mswi_flow.png",
+  "part1_all_n_vertex_banach_contraction": {
+    "pure_4d_gr": {
+      "model": "Pure 4D GR",
+      "parameters": {
+        "g_star_sq": 0.8195459096321199,
+        "kappa": 0.9052877496310883,
+        "alpha": 0.005189835100822674,
+        "eta2_star": 0.1826086956521739,
+        "M_block_spin": 2.0,
+        "banach_weight_R": 0.5,
+        "r0_reference": 0.05
+      },
+      "truncations": {
+        "4": {
+          "N_max": 4,
+          "dim": 3,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 3.469446951953614e-18,
+          "composition_crosscheck_err": 1.734723475976807e-18,
+          "u_star": 0.0034114278243276147,
+          "v_star": [
+            -1.0267604365918747e-05,
+            0.00029504430839554484
+          ],
+          "c_mc_bare": [
+            0.9052877496310883,
+            0.40977295481605996
+          ],
+          "W_total_star": [
+            0.9052774820267223,
+            0.4100679991244555
+          ],
+          "jacobian_eigenvalues": [
+            3.558855748631665,
+            0.21110229937461666,
+            0.051186801935844795
+          ],
+          "bare_herglotz_lams": [
+            3.5244333042303904,
+            0.2067683044193457,
+            0.04852199264050137
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 3.558855748631667,
+            "lam_u_exact": 0.28098919164804215,
+            "lam_s_exact_R": 0.21167027696208732,
+            "off_block_diag_err": 2.0816681711721685e-17,
+            "Df0_Dg0_err": 1.833243995654323e-11,
+            "basis_condition_R": 1.049016768231945
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.2837335576189501,
+            "lam_s_diag": 0.2067683044193457,
+            "D_nl_norm_center": 0.09700146288295672,
+            "D_nl_norm_ball_sup": 0.1633900801989478,
+            "rho_diag": 0.999999,
+            "K_diag": 0.5335489983662397,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.05,
+            "min_1_plus_u_in_ball": 0.8034114278243276,
+            "H_center_R": 0.9981530052756598,
+            "H_sup_total_R": 2.5287906746668387,
+            "H_sup_f_R": 2.186605063680957,
+            "H_sup_g_R": 0.4314578112755596,
+            "eps_NL_full": 0.12643953373334194,
+            "eps_NL_comp": 0.10933025318404786,
+            "rho_opt": 0.999999,
+            "K_exact": 0.46454980897858017,
+            "rho_comp": 0.999999,
+            "K_comp": 0.4303312136613967,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.046213421930151787,
+            "max_empirical_lip_g": 0.007297922363214872,
+            "max_empirical_lip": 0.046213421930151787,
+            "certified_eps_NL_full": 0.12643953373334194,
+            "certified_eps_NL_comp": 0.10933025318404786,
+            "safety_ratio_certified_over_empirical": 2.7359915897257308,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": null
+        },
+        "5": {
+          "N_max": 5,
+          "dim": 4,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 4.336808689942018e-19,
+          "composition_crosscheck_err": 1.734723475976807e-18,
+          "u_star": 0.0034209320949245034,
+          "v_star": [
+            0.00040907453015456423,
+            -9.658352460656103e-05,
+            5.9479222992483505e-05
+          ],
+          "c_mc_bare": [
+            0.9052877496310883,
+            0.40977295481605996,
+            0.12365414537503751
+          ],
+          "W_total_star": [
+            0.9056968241612429,
+            0.4096763712914534,
+            0.12371362459803
+          ],
+          "jacobian_eigenvalues": [
+            3.5589331547535314,
+            0.21112279541114023,
+            0.051260554405518244,
+            0.01319035771339241
+          ],
+          "bare_herglotz_lams": [
+            3.5244333042303904,
+            0.2067683044193457,
+            0.04852199264050137,
+            0.011386579661793593
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 3.5589331547535297,
+            "lam_u_exact": 0.28098308018635826,
+            "lam_s_exact_R": 0.2120166736737391,
+            "off_block_diag_err": 6.938893903907228e-18,
+            "Df0_Dg0_err": 2.6061709390120552e-11,
+            "basis_condition_R": 1.049015668023101
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.2837335576189501,
+            "lam_s_diag": 0.2067683044193457,
+            "D_nl_norm_center": 0.09757907837543485,
+            "D_nl_norm_ball_sup": 0.16484822120091758,
+            "rho_diag": 0.999999,
+            "K_diag": 0.5364652832864641,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.05,
+            "min_1_plus_u_in_ball": 0.8034209320949245,
+            "H_center_R": 1.0062925088350525,
+            "H_sup_total_R": 2.5736248396449333,
+            "H_sup_f_R": 2.1878095862737363,
+            "H_sup_g_R": 0.5022208429403395,
+            "eps_NL_full": 0.12868124198224667,
+            "eps_NL_comp": 0.10939047931368683,
+            "rho_opt": 0.999999,
+            "K_exact": 0.4693796270178595,
+            "rho_comp": 0.999999,
+            "K_comp": 0.4307980630991759,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.020432420106188433,
+            "max_empirical_lip_g": 0.005279404388210992,
+            "max_empirical_lip": 0.020432420106188433,
+            "certified_eps_NL_full": 0.12868124198224667,
+            "certified_eps_NL_comp": 0.10939047931368683,
+            "safety_ratio_certified_over_empirical": 6.297895271998278,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": null
+        },
+        "6": {
+          "N_max": 6,
+          "dim": 5,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 2.6020852139652106e-18,
+          "composition_crosscheck_err": 3.096752455161722e-18,
+          "u_star": 0.0034205173956334935,
+          "v_star": [
+            0.000408574810628908,
+            -4.737387976271503e-05,
+            -3.5139365338968136e-07,
+            6.868238029922467e-06
+          ],
+          "c_mc_bare": [
+            0.9052877496310883,
+            0.40977295481605996,
+            0.12365414537503751,
+            0.027985645749780786
+          ],
+          "W_total_star": [
+            0.9056963244417172,
+            0.40972558093629724,
+            0.12365379398138412,
+            0.02799251398781071
+          ],
+          "jacobian_eigenvalues": [
+            3.5589305027255285,
+            0.21112172519346348,
+            0.05127705945884511,
+            0.013376039214611751,
+            0.003918409919765351
+          ],
+          "bare_herglotz_lams": [
+            3.5244333042303904,
+            0.2067683044193457,
+            0.04852199264050137,
+            0.011386579661793593,
+            0.0026720707320281997
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 3.5589305027255285,
+            "lam_u_exact": 0.2809832895680801,
+            "lam_s_exact_R": 0.21201697604229455,
+            "off_block_diag_err": 1.3877787807814457e-17,
+            "Df0_Dg0_err": 4.066678808939833e-11,
+            "basis_condition_R": 1.0490157656107209
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.2837335576189501,
+            "lam_s_diag": 0.2067683044193457,
+            "D_nl_norm_center": 0.09767626266084592,
+            "D_nl_norm_ball_sup": 0.16506980545282407,
+            "rho_diag": 0.999999,
+            "K_diag": 0.5369084522334461,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.05,
+            "min_1_plus_u_in_ball": 0.8034205173956335,
+            "H_center_R": 1.0071606842480254,
+            "H_sup_total_R": 2.586303209364794,
+            "H_sup_f_R": 2.1878147210552252,
+            "H_sup_g_R": 0.5309298824085376,
+            "eps_NL_full": 0.1293151604682397,
+            "eps_NL_comp": 0.10939073605276127,
+            "rho_opt": 0.999999,
+            "K_exact": 0.4706477676265416,
+            "rho_comp": 0.999999,
+            "K_comp": 0.43079887894669605,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.01584996091633141,
+            "max_empirical_lip_g": 0.004288232160341275,
+            "max_empirical_lip": 0.01584996091633141,
+            "certified_eps_NL_full": 0.1293151604682397,
+            "certified_eps_NL_comp": 0.10939073605276127,
+            "safety_ratio_certified_over_empirical": 8.158705321159282,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": null
+        },
+        "7": {
+          "N_max": 7,
+          "dim": 6,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 7.37257477290143e-18,
+          "composition_crosscheck_err": 5.637851296924623e-18,
+          "u_star": 0.0034205179774301456,
+          "v_star": [
+            0.0004085952765577356,
+            -4.740723782978102e-05,
+            5.6609056774880846e-06,
+            -1.307400530581924e-06,
+            9.82486477866521e-07
+          ],
+          "c_mc_bare": [
+            0.9052877496310883,
+            0.40977295481605996,
+            0.12365414537503751,
+            0.027985645749780786,
+            0.005067012452558376
+          ],
+          "W_total_star": [
+            0.9056963449076461,
+            0.4097255475782302,
+            0.12365980628071499,
+            0.027984338349250203,
+            0.005067994939036243
+          ],
+          "jacobian_eigenvalues": [
+            3.558930507466869,
+            0.2111217310888466,
+            0.051277435500952345,
+            0.013423466786130451,
+            0.004280124705112544,
+            0.0013828075811494387
+          ],
+          "bare_herglotz_lams": [
+            3.5244333042303904,
+            0.2067683044193457,
+            0.04852199264050137,
+            0.011386579661793593,
+            0.0026720707320281997,
+            0.0006270506340827776
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 3.5589305074668696,
+            "lam_u_exact": 0.2809832891937436,
+            "lam_s_exact_R": 0.21202021734600246,
+            "off_block_diag_err": 7.541439261266047e-16,
+            "Df0_Dg0_err": 2.7330452861255607e-11,
+            "basis_condition_R": 1.0490157890118164
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.2837335576189501,
+            "lam_s_diag": 0.2067683044193457,
+            "D_nl_norm_center": 0.09769034435181131,
+            "D_nl_norm_ball_sup": 0.16514317587172617,
+            "rho_diag": 0.999999,
+            "K_diag": 0.5370551932179912,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.05,
+            "min_1_plus_u_in_ball": 0.8034205179774301,
+            "H_center_R": 1.00736565761573,
+            "H_sup_total_R": 2.590788409285074,
+            "H_sup_f_R": 2.187814651666286,
+            "H_sup_g_R": 0.5415751193103867,
+            "eps_NL_full": 0.1295394204642537,
+            "eps_NL_comp": 0.10939073258331432,
+            "rho_opt": 0.999999,
+            "K_exact": 0.47109952937403926,
+            "rho_comp": 0.999999,
+            "K_comp": 0.4308021133147444,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.01273816186795043,
+            "max_empirical_lip_g": 0.0032498605460021517,
+            "max_empirical_lip": 0.01273816186795043,
+            "certified_eps_NL_full": 0.1295394204642537,
+            "certified_eps_NL_comp": 0.10939073258331432,
+            "safety_ratio_certified_over_empirical": 10.169396637216433,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": null
+        },
+        "8": {
+          "N_max": 8,
+          "dim": 7,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 2.7899147700188517e-19,
+          "composition_crosscheck_err": 4.899238566918873e-18,
+          "u_star": 0.003420517967200394,
+          "v_star": [
+            0.00040859526036757737,
+            -4.7406030906996803e-05,
+            5.658271056803165e-06,
+            -6.229635183762331e-07,
+            -8.078635774042664e-09,
+            9.409094460003565e-08
+          ],
+          "c_mc_bare": [
+            0.9052877496310883,
+            0.40977295481605996,
+            0.12365414537503751,
+            0.027985645749780786,
+            0.005067012452558376,
+            0.0007645173834215456
+          ],
+          "W_total_star": [
+            0.9056963448914559,
+            0.409725548785153,
+            0.12365980364609432,
+            0.02798502278626241,
+            0.005067004373922602,
+            0.0007646114743661456
+          ],
+          "jacobian_eigenvalues": [
+            3.5589305074074016,
+            0.2111217309966254,
+            0.051277462316297366,
+            0.013427514967292132,
+            0.004447750201922403,
+            0.0018194876509081894,
+            0.0005130897124551413
+          ],
+          "bare_herglotz_lams": [
+            3.5244333042303904,
+            0.2067683044193457,
+            0.04852199264050137,
+            0.011386579661793593,
+            0.0026720707320281997,
+            0.0006270506340827776,
+            0.0001471489856128043
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 3.558930507407401,
+            "lam_u_exact": 0.2809832891984387,
+            "lam_s_exact_R": 0.21202036996239915,
+            "off_block_diag_err": 8.107542134889085e-16,
+            "Df0_Dg0_err": 2.7464999863504722e-11,
+            "basis_condition_R": 1.0490157879114903
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.2837335576189501,
+            "lam_s_diag": 0.2067683044193457,
+            "D_nl_norm_center": 0.0976920931643972,
+            "D_nl_norm_ball_sup": 0.16516266474765892,
+            "rho_diag": 0.999999,
+            "K_diag": 0.5370941710088346,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.05,
+            "min_1_plus_u_in_ball": 0.8034205179672004,
+            "H_center_R": 1.0073957069887634,
+            "H_sup_total_R": 2.592252928263223,
+            "H_sup_f_R": 2.1878148598331033,
+            "H_sup_g_R": 0.5453193657888373,
+            "eps_NL_full": 0.12961264641316114,
+            "eps_NL_comp": 0.10939074299165517,
+            "rho_opt": 0.999999,
+            "K_exact": 0.4712461340348555,
+            "rho_comp": 0.999999,
+            "K_comp": 0.43080228674799625,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.008405071477707658,
+            "max_empirical_lip_g": 0.003074497581889992,
+            "max_empirical_lip": 0.008405071477707658,
+            "certified_eps_NL_full": 0.12961264641316114,
+            "certified_eps_NL_comp": 0.10939074299165517,
+            "safety_ratio_certified_over_empirical": 15.420766706972826,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": {
+            "r_max_certified": 0.07744269543084334,
+            "K_at_r_max": 0.9999997173932276,
+            "delta_u_max_at_r_max": 0.30977078172337336
+          }
+        }
+      },
+      "stabilization_and_plateau": {
+        "N_list": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "K_exact_series": [
+          0.46454980897858017,
+          0.4693796270178595,
+          0.4706477676265416,
+          0.47109952937403926,
+          0.4712461340348555
+        ],
+        "K_diag_series": [
+          0.5335489983662397,
+          0.5364652832864641,
+          0.5369084522334461,
+          0.5370551932179912,
+          0.5370941710088346
+        ],
+        "K_exact_N10_check": 0.47130841027957726,
+        "K_exact_N12_plateau": 0.4713145182514176,
+        "K_diag_N12_plateau": 0.5371091690777682,
+        "delta_K_N8_to_N12": 6.8384216562134e-05,
+        "rel_shift_u_star_N7_to_N8": 2.990702462546246e-09,
+        "rel_shift_v3_star_N7_to_N8": 3.9623950103446203e-08,
+        "uniform_K_exact_lt_1": true,
+        "uniform_K_diag_lt_1": true,
+        "r_max_certified_N8": 0.07744269543084334
+      },
+      "bkar_all_n_bound_N8": {
+        "C0_total_certified": 3.25,
+        "C0_quantum_certified": 1.01,
+        "all_n_3_to_8_pass_total": true,
+        "all_n_3_to_8_pass_quantum": true,
+        "orders": [
+          {
+            "n": 3,
+            "c_mc_bare": 0.9052877496310883,
+            "v_quantum_star": 0.00040859526036757737,
+            "W_total_star": 0.9056963448914559,
+            "alpha_pow_n_half_minus_1": 0.07204051013716292,
+            "C_eff_total": 2.3252444253686124,
+            "C_eff_quantum": 0.17833592895358952,
+            "bkar_bound_total": 2.473015637052296,
+            "bkar_bound_quantum": 0.07422340963482911,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 4,
+            "c_mc_bare": 0.40977295481605996,
+            "v_quantum_star": 4.7406030906996803e-05,
+            "W_total_star": 0.409725548785153,
+            "alpha_pow_n_half_minus_1": 0.005189835100822674,
+            "C_eff_total": 2.98081396112751,
+            "C_eff_quantum": 0.30915053975075013,
+            "bkar_bound_total": 0.5790112512288922,
+            "bkar_bound_quantum": 0.005400563217154829,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 5,
+            "c_mc_bare": 0.12365414537503751,
+            "v_quantum_star": 5.658271056803165e-06,
+            "W_total_star": 0.12365980364609432,
+            "alpha_pow_n_half_minus_1": 0.00037387836819101984,
+            "C_eff_total": 3.1908004366324345,
+            "C_eff_quantum": 0.43250455129296456,
+            "bkar_bound_total": 0.1355648642194808,
+            "bkar_bound_quantum": 0.00039294992248375005,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 6,
+            "c_mc_bare": 0.027985645749780786,
+            "v_quantum_star": 6.229635183762331e-07,
+            "W_total_star": 0.02798502278626241,
+            "alpha_pow_n_half_minus_1": 2.6934388373731097e-05,
+            "C_eff_total": 3.182509859652826,
+            "C_eff_quantum": 0.5337762538830366,
+            "bkar_bound_total": 0.03174002641890152,
+            "bkar_bound_quantum": 2.859139600282886e-05,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 7,
+            "c_mc_bare": 0.005067012452558376,
+            "v_quantum_star": 8.078635774042664e-09,
+            "W_total_star": 0.005067004373922602,
+            "alpha_pow_n_half_minus_1": 1.9403670786760584e-06,
+            "C_eff_total": 3.0769746031292544,
+            "C_eff_quantum": 0.4570061228667287,
+            "bkar_bound_total": 0.007431345008700256,
+            "bkar_bound_quantum": 2.0803361411132063e-06,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 8,
+            "c_mc_bare": 0.0007645173834215456,
+            "v_quantum_star": 9.409094460003565e-08,
+            "W_total_star": 0.0007646114743661456,
+            "alpha_pow_n_half_minus_1": 1.397850342011798e-07,
+            "C_eff_total": 2.932564120623811,
+            "C_eff_quantum": 0.9517237210550257,
+            "bkar_bound_total": 0.0017399131276540842,
+            "bkar_bound_quantum": 1.5136716163119808e-07,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          }
+        ]
+      },
+      "lean119_lyapunov_perron_universality_N8": {
+        "K_scales_checked": 20,
+        "recursion_residual_traj_a": 5.522654816098038e-19,
+        "recursion_residual_traj_b": 4.027432175175732e-19,
+        "v0_diff_norm_R": 0.0205,
+        "final_k20_u_diff_R": 0.0,
+        "final_k20_v_diff_R": 4.73957914369879e-16,
+        "lean119_geometric_bound_all_k_verified": true,
+        "max_ratio_actual_to_lean119_bound": 0.5287538659651445
+      }
+    },
+    "sm_plus_dark_u1d": {
+      "model": "SM + Dark U(1)_D",
+      "parameters": {
+        "g_star_sq": 3.3095,
+        "kappa": 1.8192031222488598,
+        "alpha": 0.020957653579019804,
+        "eta2_star": 1.4183,
+        "M_block_spin": 2.0,
+        "banach_weight_R": 0.35,
+        "r0_reference": 0.02
+      },
+      "truncations": {
+        "4": {
+          "N_max": 4,
+          "dim": 3,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 3.122502256758253e-17,
+          "composition_crosscheck_err": 4.85722573273506e-17,
+          "u_star": 0.030414178376439078,
+          "v_star": [
+            -0.0002514458527540695,
+            0.002348829544003851
+          ],
+          "c_mc_bare": [
+            1.8192031222488598,
+            1.65475
+          ],
+          "W_total_star": [
+            1.8189516763961058,
+            1.657098829544004
+          ],
+          "jacobian_eigenvalues": [
+            1.556347578169309,
+            0.06540904148970215,
+            0.01346286798774785
+          ],
+          "bare_herglotz_lams": [
+            1.4966117427701573,
+            0.05721550617249106,
+            0.008749401205459091
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 1.5563475781693086,
+            "lam_u_exact": 0.6425299939594946,
+            "lam_s_exact_R": 0.06650205741033581,
+            "off_block_diag_err": 6.938893903907228e-18,
+            "Df0_Dg0_err": 8.963403314473474e-11,
+            "basis_condition_R": 1.1358484658509047
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.6681759680363375,
+            "lam_s_diag": 0.05721550617249106,
+            "D_nl_norm_center": 0.10746303298860418,
+            "D_nl_norm_ball_sup": 0.18698756971749933,
+            "rho_diag": 0.6378089717505593,
+            "K_diag": 0.6760498279351957,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.02,
+            "min_1_plus_u_in_ball": 0.8671488722539901,
+            "H_center_R": 2.582874440383421,
+            "H_sup_total_R": 6.095799309118257,
+            "H_sup_f_R": 5.402240738083818,
+            "H_sup_g_R": 1.0379964791257195,
+            "eps_NL_full": 0.12191598618236514,
+            "eps_NL_comp": 0.10804481476167636,
+            "rho_opt": 0.5836696736426946,
+            "K_exact": 0.5316946276106226,
+            "rho_comp": 0.5638812001885639,
+            "K_comp": 0.5011546525033799,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.032273543800256425,
+            "max_empirical_lip_g": 0.0060841726693780535,
+            "max_empirical_lip": 0.032273543800256425,
+            "certified_eps_NL_full": 0.12191598618236514,
+            "certified_eps_NL_comp": 0.10804481476167636,
+            "safety_ratio_certified_over_empirical": 3.777582869018446,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": null
+        },
+        "5": {
+          "N_max": 5,
+          "dim": 4,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 1.734723475976807e-17,
+          "composition_crosscheck_err": 4.336808689942018e-17,
+          "u_star": 0.030553185347235733,
+          "v_star": [
+            0.00115894580203764,
+            -0.0006264978700276456,
+            0.0008954879316513435
+          ],
+          "c_mc_bare": [
+            1.8192031222488598,
+            1.65475,
+            1.0034421221804337
+          ],
+          "W_total_star": [
+            1.8203620680508974,
+            1.6541235021299723,
+            1.004337610112085
+          ],
+          "jacobian_eigenvalues": [
+            1.5566237147882478,
+            0.06560571933558748,
+            0.014389535573753727,
+            0.003796329970557263
+          ],
+          "bare_herglotz_lams": [
+            1.4966117427701573,
+            0.05721550617249106,
+            0.008749401205459091,
+            0.001337959350098258
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 1.5566237147882487,
+            "lam_u_exact": 0.6424160126174311,
+            "lam_s_exact_R": 0.06744542462125899,
+            "off_block_diag_err": 1.3877787807814457e-17,
+            "Df0_Dg0_err": 8.112916140750767e-11,
+            "basis_condition_R": 1.135893631858071
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.6681759680363375,
+            "lam_s_diag": 0.05721550617249106,
+            "D_nl_norm_center": 0.10858609802478206,
+            "D_nl_norm_ball_sup": 0.19029350231362377,
+            "rho_diag": 0.6412303973428639,
+            "K_diag": 0.6827538317177546,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.02,
+            "min_1_plus_u_in_ball": 0.8672878792247867,
+            "H_center_R": 2.628451320418138,
+            "H_sup_total_R": 6.3506687945861895,
+            "H_sup_f_R": 5.429696137149164,
+            "H_sup_g_R": 1.2918736843699559,
+            "eps_NL_full": 0.1270133758917238,
+            "eps_NL_comp": 0.10859392274298328,
+            "rho_opt": 0.5916963089543689,
+            "K_exact": 0.5433060364577976,
+            "rho_comp": 0.5658388302601203,
+            "K_comp": 0.5030288748058834,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.020908903408834147,
+            "max_empirical_lip_g": 0.0059296884149234765,
+            "max_empirical_lip": 0.020908903408834147,
+            "certified_eps_NL_full": 0.1270133758917238,
+            "certified_eps_NL_comp": 0.10859392274298328,
+            "safety_ratio_certified_over_empirical": 6.0746072334936425,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": null
+        },
+        "6": {
+          "N_max": 6,
+          "dim": 5,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 3.122502256758253e-17,
+          "composition_crosscheck_err": 2.5934115965853266e-16,
+          "u_star": 0.030546266252558286,
+          "v_star": [
+            0.0011557769146007717,
+            -0.00024155861409181763,
+            -7.146914363181105e-05,
+            0.00025690708690309286
+          ],
+          "c_mc_bare": [
+            1.8192031222488598,
+            1.65475,
+            1.0034421221804337,
+            0.45636626041666667
+          ],
+          "W_total_star": [
+            1.8203588991634605,
+            1.6545084413859081,
+            1.0033706530368018,
+            0.45662316750356974
+          ],
+          "jacobian_eigenvalues": [
+            1.5566129404959126,
+            0.06559831845037266,
+            0.014833695101269842,
+            0.005232278695267942,
+            0.0011907677225138488
+          ],
+          "bare_herglotz_lams": [
+            1.4966117427701573,
+            0.05721550617249106,
+            0.008749401205459091,
+            0.001337959350098258,
+            0.00020460088416089767
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 1.5566129404959133,
+            "lam_u_exact": 0.6424204591806972,
+            "lam_s_exact_R": 0.06745530431467223,
+            "off_block_diag_err": 2.636779683484747e-16,
+            "Df0_Dg0_err": 6.140699932355581e-11,
+            "basis_condition_R": 1.1358877599845334
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.6681759680363375,
+            "lam_s_diag": 0.05721550617249106,
+            "D_nl_norm_center": 0.10858363623798023,
+            "D_nl_norm_ball_sup": 0.19087210115718847,
+            "rho_diag": 0.6418249706069508,
+            "K_diag": 0.6839243229688614,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.02,
+            "min_1_plus_u_in_ball": 0.8672809601301092,
+            "H_center_R": 2.636879065290027,
+            "H_sup_total_R": 6.373319551065598,
+            "H_sup_f_R": 5.4289567286147635,
+            "H_sup_g_R": 1.4256990821313276,
+            "eps_NL_full": 0.12746639102131196,
+            "eps_NL_comp": 0.10857913457229527,
+            "rho_opt": 0.5923121498685087,
+            "K_exact": 0.5442874781968684,
+            "rho_comp": 0.565826233104995,
+            "K_comp": 0.5030052634665486,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.013756939359774867,
+            "max_empirical_lip_g": 0.004325411439990951,
+            "max_empirical_lip": 0.013756939359774867,
+            "certified_eps_NL_full": 0.12746639102131196,
+            "certified_eps_NL_comp": 0.10857913457229527,
+            "safety_ratio_certified_over_empirical": 9.265606810336187,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": null
+        },
+        "7": {
+          "N_max": 7,
+          "dim": 6,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 1.734723475976807e-17,
+          "composition_crosscheck_err": 2.466830992947644e-16,
+          "u_star": 0.030546284156458835,
+          "v_star": [
+            0.0011559183712033833,
+            -0.00024208390350088205,
+            2.8512897321322387e-05,
+            -1.6730348408680098e-05,
+            5.720410435791859e-05
+          ],
+          "c_mc_bare": [
+            1.8192031222488598,
+            1.65475,
+            1.0034421221804337,
+            0.45636626041666667,
+            0.16604458516780726
+          ],
+          "W_total_star": [
+            1.8203590406200632,
+            1.654507916096499,
+            1.0034706350777551,
+            0.456349530068258,
+            0.16610178927216518
+          ],
+          "jacobian_eigenvalues": [
+            1.5566129830609694,
+            0.06559880922829751,
+            0.014918692224700644,
+            0.006202827623434183,
+            0.002115101210756898,
+            0.000389815325643455
+          ],
+          "bare_herglotz_lams": [
+            1.4966117427701573,
+            0.05721550617249106,
+            0.008749401205459091,
+            0.001337959350098258,
+            0.00020460088416089767,
+            3.128758866728407e-05
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 1.55661298306097,
+            "lam_u_exact": 0.6424204416139265,
+            "lam_s_exact_R": 0.06747050767701825,
+            "off_block_diag_err": 3.677613769070831e-16,
+            "Df0_Dg0_err": 1.1534342222457453e-10,
+            "basis_condition_R": 1.1358887876066204
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.6681759680363375,
+            "lam_s_diag": 0.05721550617249106,
+            "D_nl_norm_center": 0.10860033260670754,
+            "D_nl_norm_ball_sup": 0.19111233875015549,
+            "rho_diag": 0.6420714735940022,
+            "K_diag": 0.6844100723133373,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.02,
+            "min_1_plus_u_in_ball": 0.8672809780340098,
+            "H_center_R": 2.639165042538671,
+            "H_sup_total_R": 6.389031484267765,
+            "H_sup_f_R": 5.4289619327851915,
+            "H_sup_g_R": 1.4863353174934009,
+            "eps_NL_full": 0.1277806296853553,
+            "eps_NL_comp": 0.10857923865570383,
+            "rho_opt": 0.5927492668841122,
+            "K_exact": 0.5449720229023657,
+            "rho_comp": 0.565843940405857,
+            "K_comp": 0.5030167589746973,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.01296011775062783,
+            "max_empirical_lip_g": 0.004018262832735435,
+            "max_empirical_lip": 0.01296011775062783,
+            "certified_eps_NL_full": 0.1277806296853553,
+            "certified_eps_NL_comp": 0.10857923865570383,
+            "safety_ratio_certified_over_empirical": 9.85952690739752,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": null
+        },
+        "8": {
+          "N_max": 8,
+          "dim": 7,
+          "newton_iters": 4,
+          "fixed_point_residual_inf": 2.0816681711721685e-17,
+          "composition_crosscheck_err": 9.136571707535346e-16,
+          "u_star": 0.030546283793704585,
+          "v_star": [
+            0.001155918150597921,
+            -0.00024206391457538663,
+            2.8422358983329025e-05,
+            6.83778843169962e-06,
+            -1.0687039394976703e-05,
+            1.596355865385385e-05
+          ],
+          "c_mc_bare": [
+            1.8192031222488598,
+            1.65475,
+            1.0034421221804337,
+            0.45636626041666667,
+            0.16604458516780726,
+            0.05034480462829861
+          ],
+          "W_total_star": [
+            1.8203590403994578,
+            1.6545079360854245,
+            1.003470544539417,
+            0.45637309820509836,
+            0.1660338981284123,
+            0.05036076818695246
+          ],
+          "jacobian_eigenvalues": [
+            1.556612982334864,
+            0.06559880916969621,
+            0.01493514478584703,
+            0.006670089960574547,
+            0.003007858451185359,
+            0.0008656343644809407,
+            0.00013292550570978787
+          ],
+          "bare_herglotz_lams": [
+            1.4966117427701573,
+            0.05721550617249106,
+            0.008749401205459091,
+            0.001337959350098258,
+            0.00020460088416089767,
+            3.128758866728407e-05,
+            4.784501340880557e-06
+          ],
+          "exact_hyperbolic_splitting": {
+            "mu_u_relevant": 1.5566129823348631,
+            "lam_u_exact": 0.6424204419135938,
+            "lam_s_exact_R": 0.06747088496145322,
+            "off_block_diag_err": 3.3306690738754696e-16,
+            "Df0_Dg0_err": 2.15278720861022e-10,
+            "basis_condition_R": 1.1358887101060617
+          },
+          "bare_diagonal_splitting": {
+            "lam_u_diag": 0.6681759680363375,
+            "lam_s_diag": 0.05721550617249106,
+            "D_nl_norm_center": 0.10860059190999806,
+            "D_nl_norm_ball_sup": 0.1911847311429509,
+            "rho_diag": 0.6421457118160726,
+            "K_diag": 0.6845564182235037,
+            "strict_contraction_diag": true
+          },
+          "ball_contraction": {
+            "r0": 0.02,
+            "min_1_plus_u_in_ball": 0.8672809776712556,
+            "H_center_R": 2.6395786726244195,
+            "H_sup_total_R": 6.394245678653794,
+            "H_sup_f_R": 5.4289619327851915,
+            "H_sup_g_R": 1.5120970227850021,
+            "eps_NL_full": 0.12788491357307588,
+            "eps_NL_comp": 0.10857923865570383,
+            "rho_opt": 0.5928891425675825,
+            "K_exact": 0.5451958703574324,
+            "rho_comp": 0.5658443756511208,
+            "K_comp": 0.5030170388197923,
+            "strict_contraction": true
+          },
+          "lipschitz_stress_test_1000": {
+            "n_samples": 1000,
+            "max_empirical_lip_f": 0.010343732623813962,
+            "max_empirical_lip_g": 0.0039071368622535544,
+            "max_empirical_lip": 0.010343732623813962,
+            "certified_eps_NL_full": 0.12788491357307588,
+            "certified_eps_NL_comp": 0.10857923865570383,
+            "safety_ratio_certified_over_empirical": 12.363516945386964,
+            "violations_full": 0,
+            "violations_comp": 0
+          },
+          "r_max_search": {
+            "r_max_certified": 0.030959476534101627,
+            "K_at_r_max": 0.9999999305572196,
+            "delta_u_max_at_r_max": 0.25273042068654394
+          }
+        }
+      },
+      "stabilization_and_plateau": {
+        "N_list": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "K_exact_series": [
+          0.5316946276106226,
+          0.5433060364577976,
+          0.5442874781968684,
+          0.5449720229023657,
+          0.5451958703574324
+        ],
+        "K_diag_series": [
+          0.6760498279351957,
+          0.6827538317177546,
+          0.6839243229688614,
+          0.6844100723133373,
+          0.6845564182235037
+        ],
+        "K_exact_N10_check": 0.5453095751909979,
+        "K_exact_N12_plateau": 0.545323975339771,
+        "K_diag_N12_plateau": 0.6846258297601113,
+        "delta_K_N8_to_N12": 0.0001281049823385061,
+        "rel_shift_u_star_N7_to_N8": 1.187556079486512e-08,
+        "rel_shift_v3_star_N7_to_N8": 1.908486878323144e-07,
+        "uniform_K_exact_lt_1": true,
+        "uniform_K_diag_lt_1": true,
+        "r_max_certified_N8": 0.030959476534101627
+      },
+      "bkar_all_n_bound_N8": {
+        "C0_total_certified": 3.25,
+        "C0_quantum_certified": 1.1300000000000001,
+        "all_n_3_to_8_pass_total": true,
+        "all_n_3_to_8_pass_quantum": true,
+        "orders": [
+          {
+            "n": 3,
+            "c_mc_bare": 1.8192031222488598,
+            "v_quantum_star": 0.001155918150597921,
+            "W_total_star": 1.8203590403994578,
+            "alpha_pow_n_half_minus_1": 0.1447675846970578,
+            "C_eff_total": 2.3253870099651497,
+            "C_eff_quantum": 0.1998719815735169,
+            "bkar_bound_total": 4.969599743428687,
+            "bkar_bound_quantum": 0.2088847136566307,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 4,
+            "c_mc_bare": 1.65475,
+            "v_quantum_star": 0.00024206391457538663,
+            "W_total_star": 1.6545079360854245,
+            "alpha_pow_n_half_minus_1": 0.020957653579019804,
+            "C_eff_total": 2.980791158167378,
+            "C_eff_quantum": 0.3278286073043194,
+            "bkar_bound_total": 2.33817009324369,
+            "bkar_bound_quantum": 0.03417090108811385,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 5,
+            "c_mc_bare": 1.0034421221804337,
+            "v_quantum_star": 2.8422358983329025e-05,
+            "W_total_star": 1.003470544539417,
+            "alpha_pow_n_half_minus_1": 0.003033988889552346,
+            "C_eff_total": 3.1907893113904464,
+            "C_eff_quantum": 0.3929427017282,
+            "bkar_bound_total": 1.100096520281796,
+            "bkar_bound_quantum": 0.005589927863716587,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 6,
+            "c_mc_bare": 0.45636626041666667,
+            "v_quantum_star": 6.83778843169962e-06,
+            "W_total_star": 0.45637309820509836,
+            "alpha_pow_n_half_minus_1": 0.0004392232435382016,
+            "C_eff_total": 3.182529614274138,
+            "C_eff_quantum": 0.49969506158963034,
+            "bkar_bound_total": 0.5175895275682088,
+            "bkar_bound_quantum": 0.000914441601670969,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 7,
+            "c_mc_bare": 0.16604458516780726,
+            "v_quantum_star": 1.0687039394976703e-05,
+            "W_total_star": 0.1660338981284123,
+            "alpha_pow_n_half_minus_1": 6.358528810983305e-05,
+            "C_eff_total": 3.0769470115030604,
+            "C_eff_quantum": 0.7750991353311323,
+            "bkar_bound_total": 0.24352310375425765,
+            "bkar_bound_quantum": 0.00014959109728306919,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          },
+          {
+            "n": 8,
+            "c_mc_bare": 0.05034480462829861,
+            "v_quantum_star": 1.596355865385385e-05,
+            "W_total_star": 0.05036076818695246,
+            "alpha_pow_n_half_minus_1": 9.205088581927078e-06,
+            "C_eff_total": 2.932635224985074,
+            "C_eff_quantum": 1.0712423104810171,
+            "bkar_bound_total": 0.11457631753241337,
+            "bkar_bound_quantum": 2.4471214285813364e-05,
+            "satisfies_bkar_total": true,
+            "satisfies_bkar_quantum": true
+          }
+        ]
+      },
+      "lean119_lyapunov_perron_universality_N8": {
+        "K_scales_checked": 20,
+        "recursion_residual_traj_a": 4.244967237909764e-17,
+        "recursion_residual_traj_b": 4.716566705706701e-17,
+        "v0_diff_norm_R": 0.008199999999999999,
+        "final_k20_u_diff_R": 0.0,
+        "final_k20_v_diff_R": 0.0,
+        "lean119_geometric_bound_all_k_verified": true,
+        "max_ratio_actual_to_lean119_bound": 0.4548041296425676
+      }
+    }
+  },
+  "part2_mswi_invariant_manifold_and_ir_restoration": {
+    "pure_4d_gr": {
+      "model": "Pure 4D GR",
+      "matter_content": {
+        "Ns": 0.0,
+        "Nf": 0.0,
+        "Nv": 0.0
+      },
+      "uv_fixed_point_exact": {
+        "g_fl_star": 0.4380061871415925,
+        "mu_h_star": -0.24291738524470838,
+        "eta_h_star": 0.12110384215956485,
+        "g_bar_star": 1.1785877871509787,
+        "lam_bar_star": 0.11587626313366979,
+        "C_mSWI_star": -1.4345997007141995,
+        "F_mSWI_star": 0.7405816000093861,
+        "delta_nielsen_g_star": 0.9162246201412051
+      },
+      "ir_asymptotics": {
+        "C_mSWI_IR_exact": -0.9018780108540736,
+        "C_mSWI_IR_numerical": -0.9018780108540737,
+        "min_denom_1_plus_gC_along_flow": 0.31602916109117796,
+        "g_fl_at_t_ir": 8.75651076269652e-27,
+        "g_bar_at_t_ir": 8.756510762696665e-27,
+        "lam_bar_at_t_ir": 3.484104930301334e-28,
+        "mu_h_at_t_ir": -1.0452314790904002e-27
+      },
+      "on_manifold_50_efold_flow": {
+        "t_uv": 20.0,
+        "t_ir": -30.0,
+        "k_ratio_span_orders_of_magnitude": 21.71472409516259,
+        "n_rk4_steps": 40500,
+        "max_abs_E_mSWI_across_50_efolds": 1.3433698597964394e-14,
+        "invariant_manifold_preserved_lt_1e13": true,
+        "abs_gbar_minus_gfl_uv": 0.7405815999762473,
+        "abs_gbar_minus_gfl_ir_rk4": 1.4542017830169595e-40,
+        "abs_F_mswi_ir_exact": 6.9152831926574665e-53,
+        "delta_nielsen_g_uv": 0.9162246200943656,
+        "delta_nielsen_g_ir_mswi": 7.897304508683026e-27,
+        "ir_restoration_abs_lt_1e25": true,
+        "ir_restoration_rel_lt_1e25": true,
+        "ir_log_slope_rel_split_vs_k": 1.9999999999750426,
+        "ir_log_slope_abs_diff_vs_k": 3.9999999999543356
+      },
+      "off_manifold_perturbations": {
+        "1e-03": {
+          "E_uv_initial": 0.001,
+          "E_ir_linearized_rk4": 3.0128079577315804e-48,
+          "E_ir_exact_integral": 3.012807941718643e-48,
+          "E_ir_rel_err_vs_integral": 5.314954496095853e-09,
+          "max_abs_diff_full_vs_linearized": 1.3432459874727741e-14,
+          "full_vs_linearized_rel_agreement_above_1e8": 1.51286469982386e-07,
+          "full_nonlinear_diff_gb_minus_gfl_ir": 1.4542017830169595e-40,
+          "decay_factor_ir_over_uv": 3.01280795773158e-45,
+          "uv_decay_exponent_measured": 2.121103831718702,
+          "uv_decay_exponent_theory_2_plus_etah": 2.121103842159565,
+          "ir_decay_exponent_measured": 1.999999999833583,
+          "ir_decay_exponent_theory": 2.0
+        },
+        "1e-02": {
+          "E_uv_initial": 0.01,
+          "E_ir_linearized_rk4": 3.0128079577316033e-47,
+          "E_ir_exact_integral": 3.012807941718643e-47,
+          "E_ir_rel_err_vs_integral": 5.314962201453936e-09,
+          "max_abs_diff_full_vs_linearized": 1.3421311365597861e-14,
+          "full_vs_linearized_rel_agreement_above_1e8": 1.5257172880698543e-07,
+          "full_nonlinear_diff_gb_minus_gfl_ir": 1.4542017830169595e-40,
+          "decay_factor_ir_over_uv": 3.012807957731603e-45,
+          "uv_decay_exponent_measured": 2.121103831718701,
+          "uv_decay_exponent_theory_2_plus_etah": 2.121103842159565,
+          "ir_decay_exponent_measured": 1.9999999998335836,
+          "ir_decay_exponent_theory": 2.0
+        },
+        "1e-01": {
+          "E_uv_initial": 0.1,
+          "E_ir_linearized_rk4": 3.012807957731537e-46,
+          "E_ir_exact_integral": 3.012807941718643e-46,
+          "E_ir_rel_err_vs_integral": 5.314940223029415e-09,
+          "max_abs_diff_full_vs_linearized": 1.3309826274299067e-14,
+          "full_vs_linearized_rel_agreement_above_1e8": 2.3394394931258302e-07,
+          "full_nonlinear_diff_gb_minus_gfl_ir": 1.4542017830169595e-40,
+          "decay_factor_ir_over_uv": 3.0128079577315366e-45,
+          "uv_decay_exponent_measured": 2.1211038317187025,
+          "uv_decay_exponent_theory_2_plus_etah": 2.121103842159565,
+          "ir_decay_exponent_measured": 1.9999999998335825,
+          "ir_decay_exponent_theory": 2.0
+        }
+      }
+    },
+    "sm_plus_dark_u1d": {
+      "model": "SM + Dark U(1)_D",
+      "matter_content": {
+        "Ns": 4.0,
+        "Nf": 22.5,
+        "Nv": 13.0
+      },
+      "uv_fixed_point_exact": {
+        "g_fl_star": 6.089747537923168,
+        "mu_h_star": 86.81571496057762,
+        "eta_h_star": 1.8102165100298775,
+        "g_bar_star": 2.227778711700225,
+        "lam_bar_star": -3.0102526706862722,
+        "C_mSWI_star": 0.28466719745631663,
+        "F_mSWI_star": -3.8619688262229435,
+        "delta_nielsen_g_star": 0.928633997734076
+      },
+      "ir_asymptotics": {
+        "C_mSWI_IR_exact": -0.9018780108540736,
+        "C_mSWI_IR_numerical": -0.9018780108540737,
+        "min_denom_1_plus_gC_along_flow": 0.9639471525848065,
+        "g_fl_at_t_ir": 8.75651076269652e-27,
+        "g_bar_at_t_ir": 8.756510762696247e-27,
+        "lam_bar_at_t_ir": -1.0103904297873869e-26,
+        "mu_h_at_t_ir": 4.180925916361601e-27
+      },
+      "on_manifold_50_efold_flow": {
+        "t_uv": 20.0,
+        "t_ir": -30.0,
+        "k_ratio_span_orders_of_magnitude": 21.71472409516259,
+        "n_rk4_steps": 40500,
+        "max_abs_E_mSWI_across_50_efolds": 4.440892098500626e-14,
+        "invariant_manifold_preserved_lt_1e13": true,
+        "abs_gbar_minus_gfl_uv": 3.8617614640687346,
+        "abs_gbar_minus_gfl_ir_rk4": 2.732655180981087e-40,
+        "abs_F_mswi_ir_exact": 6.9152831926574665e-53,
+        "delta_nielsen_g_uv": 0.9285593489768937,
+        "delta_nielsen_g_ir_mswi": 7.897304508683026e-27,
+        "ir_restoration_abs_lt_1e25": true,
+        "ir_restoration_rel_lt_1e25": true,
+        "ir_log_slope_rel_split_vs_k": 1.999999999895952,
+        "ir_log_slope_abs_diff_vs_k": 3.999999999943334
+      },
+      "off_manifold_perturbations": {
+        "1e-03": {
+          "E_uv_initial": 0.001,
+          "E_ir_linearized_rk4": 1.4976896792505684e-63,
+          "E_ir_exact_integral": 1.4976896415312804e-63,
+          "E_ir_rel_err_vs_integral": 2.5184982858814316e-08,
+          "max_abs_diff_full_vs_linearized": 4.440892098500626e-14,
+          "full_vs_linearized_rel_agreement_above_1e8": 1.2307345604843905e-07,
+          "full_nonlinear_diff_gb_minus_gfl_ir": 2.732655180981087e-40,
+          "decay_factor_ir_over_uv": 1.4976896792505683e-60,
+          "uv_decay_exponent_measured": 3.8102260246792325,
+          "uv_decay_exponent_theory_2_plus_etah": 3.8102165100298775,
+          "ir_decay_exponent_measured": 1.9999999998566678,
+          "ir_decay_exponent_theory": 2.0
+        },
+        "1e-02": {
+          "E_uv_initial": 0.01,
+          "E_ir_linearized_rk4": 1.4976896792505616e-62,
+          "E_ir_exact_integral": 1.4976896415312804e-62,
+          "E_ir_rel_err_vs_integral": 2.5184978353871175e-08,
+          "max_abs_diff_full_vs_linearized": 4.440892098500626e-14,
+          "full_vs_linearized_rel_agreement_above_1e8": 1.4451839108027158e-07,
+          "full_nonlinear_diff_gb_minus_gfl_ir": 2.732655180981087e-40,
+          "decay_factor_ir_over_uv": 1.4976896792505617e-60,
+          "uv_decay_exponent_measured": 3.8102260246792348,
+          "uv_decay_exponent_theory_2_plus_etah": 3.8102165100298775,
+          "ir_decay_exponent_measured": 1.9999999998566709,
+          "ir_decay_exponent_theory": 2.0
+        },
+        "1e-01": {
+          "E_uv_initial": 0.1,
+          "E_ir_linearized_rk4": 1.4976896792505575e-61,
+          "E_ir_exact_integral": 1.4976896415312804e-61,
+          "E_ir_rel_err_vs_integral": 2.518497561486574e-08,
+          "max_abs_diff_full_vs_linearized": 4.440892098500626e-14,
+          "full_vs_linearized_rel_agreement_above_1e8": 2.575428170619215e-07,
+          "full_nonlinear_diff_gb_minus_gfl_ir": 2.732655180981087e-40,
+          "decay_factor_ir_over_uv": 1.4976896792505573e-60,
+          "uv_decay_exponent_measured": 3.810226024679231,
+          "uv_decay_exponent_theory_2_plus_etah": 3.8102165100298775,
+          "ir_decay_exponent_measured": 1.999999999856672,
+          "ir_decay_exponent_theory": 2.0
+        }
+      }
+    }
+  },
+  "honest_scope": {
+    "rigorously_verified_in_track59": [
+      "Coupled n-point graviton vertex hierarchy (N_max = 4, 5, 6, 7, 8, plus N_max = 10, 12 plateau cross-check) with exact Maurer-Cartan bare vertices c_n^{MC} = kappa^{n-2}/(n-2)!, exact Herglotz RG scaling lambda_n = M^{4 - 2n - (n/2)*eta2^*}, and all 1-loop Litim-Wetterich polygon contractions (tadpoles through N_max-gons) verified against explicit ordered-composition enumeration.",
+      "Exact Newton-Raphson fixed points to residual < 1e-14, exact Frechet Jacobian D R_M(S_*), exact hyperbolic block-diagonalization, exact weighted-l1 Banach Hessian supremum eps_NL(r_0) = sup_{B(0,r_0)} ||D^2 R_M||_R * r_0, and 0/1,000 random pairwise Lipschitz violations at every truncation order for both Pure 4D GR and SM + Dark U(1)_D.",
+      "Uniform verification of Lean #119's global hyperbolic contraction criterion K(N_max, r_0) < 1 across N_max = 4..8 with smooth exponential saturation to K_inf < 1 (verified at N_max = 10, 12), explicit certified attraction ball radius r_max > 0, explicit Lyapunov-Perron trajectory universality verification, and verification of the BKAR norm bound ||W^(n)|| <= C_0^n alpha^{n/2 - 1} for n = 3..8.",
+      "Exact bimetric Einstein-Hilbert mSWI invariant-manifold flow across 50 e-folds (t in [-30, +20]) proving: (i) Track 57's UV Delta_Nielsen,g ~ 0.92 is the exact finite-k regulator trace F_mSWI^*, (ii) exact invariant-manifold preservation max_t |E_mSWI(t)| < 1e-13, (iii) exact quadratic O(k^2) IR restoration of background independence with |g_bar - g_fl| << 1e-25 and |G_bar - G_fl|/G_N < 1e-25 at t = -30, and (iv) monotonic UV-to-IR exponential decay of off-manifold perturbations E_mSWI(t_UV) in {1e-3, 1e-2, 1e-1}."
+    ],
+    "genuinely_open_beyond_track59": [
+      "A full non-truncated bare-lattice constructive renormalization-group proof (in the Balaban / Brydges-Slade / Gawedzki-Kupiainen sense) establishing the uniform bound ||D^2 R_M|| <= C_2 * alpha_GR across ALL n -> infinity with full 4D momentum-dependent tensor structures, non-local form factors, dynamical diffeomorphism gauge fixing, and large-field / Gribov sectors (Track 59 operates in the symmetric-point / single-channel Litim-Wetterich polygon closure up to N_max = 8..12).",
+      "Full functional all-n off-shell UV closure of the modified Split Ward Identity across all higher n-point graviton vertices and derivative operators beyond the bimetric Einstein-Hilbert (g_bar, lam_bar, g_fl, mu_h) projection."
+    ]
+  }
+}

@@ -181,7 +181,7 @@ def main() -> None:
                   lw=0.45, alpha=0.95),
         zorder=8,
     )
-    clean_tag(ax_a, 0.055, 0.030, r"Track 53 · Lean #106",
+    clean_tag(ax_a, 0.055, 0.030, r"Sec. 6 · Lean #106",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=4.85, bold=True, bg=True)
 
     ax_a.set_xlim(-2.0, 122.0)
@@ -324,7 +324,7 @@ def main() -> None:
         zorder=9,
     )
 
-    clean_tag(ax_b, 0.022, 0.975, r"Track 54 · Lean #109",
+    clean_tag(ax_b, 0.022, 0.975, r"Sec. 6 · Lean #109",
               color=PALETTE["navy"], ha="left", va="top", fontsize=4.85, bold=True, bg=True)
 
     ax_b.set_xlim(7.5e-4, 0.56)
@@ -430,7 +430,7 @@ def main() -> None:
               color=PALETTE["teal"], lw=2.20, ls="-", zorder=6,
               label=rf"SM+Dark $U(1)_D$ FRG ({rms_sm:.2f}% RMS)")
     ax_c.plot(r_ref, h2_bi, color=PALETTE["crimson"], lw=1.65, ls="--", zorder=7,
-              label=r"Track 48 Born–Infeld $4r(1-r)$")
+              label=r"Analytic Born–Infeld $4r(1-r)$")
 
     # Mark exact bounce point r = 1, H = 0
     ax_c.scatter([1.0], [0.0], color=PALETTE["amber"], ec=PALETTE["ink"], s=58, marker="*",
@@ -471,7 +471,7 @@ def main() -> None:
         zorder=8,
     )
 
-    clean_tag(ax_c, 0.025, 0.032, r"Track 55 · Lean #112",
+    clean_tag(ax_c, 0.025, 0.032, r"Sec. 7 · Lean #112",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=4.90, bold=True, bg=True)
 
     ax_c.set_xlim(0.0, 1.03)
@@ -584,7 +584,7 @@ def main() -> None:
         zorder=7,
     )
 
-    clean_tag(ax_d, 0.025, 0.032, r"Track 56 · Lean #107",
+    clean_tag(ax_d, 0.025, 0.032, r"Sec. 7 · Lean #107",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=4.90, bold=True, bg=True)
 
     ax_d.set_xlim(9.5, 1080.0)

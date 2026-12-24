@@ -232,7 +232,7 @@ def main() -> None:
     ax_ain.spines["right"].set_visible(False)
     ax_ain.grid(True, axis="x", alpha=0.25, lw=0.35)
 
-    clean_tag(ax_a, 0.985, 0.020, r"Track 52 · Lean #104, #108, #111",
+    clean_tag(ax_a, 0.985, 0.020, r"Sec. 5 · Lean #104, #108, #111",
               color=PALETTE["navy"], ha="right", va="bottom", fontsize=4.50, bold=True, bg=True)
 
     ax_a.set_xlim(-0.52, 2.52)
@@ -360,7 +360,7 @@ def main() -> None:
     ax_bin.spines["right"].set_visible(False)
     ax_bin.grid(True, alpha=0.25, lw=0.35)
 
-    clean_tag(ax_b, 0.020, 0.025, r"Track 57 · Lean #114",
+    clean_tag(ax_b, 0.020, 0.025, r"Sec. 4 · Lean #114",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=4.55, bold=True, bg=True)
 
     ax_b.set_xlim(-1.5, 52.0)
@@ -483,7 +483,7 @@ def main() -> None:
     ax_cin.spines["right"].set_visible(False)
     ax_cin.grid(True, alpha=0.25, lw=0.35)
 
-    clean_tag(ax_c, 0.022, 0.025, r"Track 57 · Lean #114",
+    clean_tag(ax_c, 0.022, 0.025, r"Sec. 4 · Lean #114",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=4.80, bold=True, bg=True)
 
     ax_c.set_xlim(0.292, 0.348)
@@ -612,7 +612,7 @@ def main() -> None:
     ax_din.spines["right"].set_visible(False)
     ax_din.grid(True, axis="y", alpha=0.25, lw=0.35)
 
-    clean_tag(ax_d, 0.022, 0.025, r"Track 58 · Lean #110, #113",
+    clean_tag(ax_d, 0.022, 0.025, r"Sec. 5 · Lean #110, #113, #118–#120",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=4.65, bold=True, bg=True)
 
     ax_d.set_xlim(-1.2, 42.0)

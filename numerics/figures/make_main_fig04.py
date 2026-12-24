@@ -282,7 +282,7 @@ def main() -> None:
             "color": PALETTE["amber"],
             "fill": "#FFFBF2",
             "title": "1. Foliated ADM FRG Bounce",
-            "tag": "Track 55 · Lean #112",
+            "tag": "Sec. 7 · Lean #112",
             "body": (
                 r"$b_4^{(3)} > 0 \Rightarrow c_{\mathrm{H}}^* > 0$" + "\n"
                 + r"$\rho_{\mathrm{crit}}^{\mathrm{FRG}} \sim (0.6\text{–}3.5)\,M_P^4$" + "\n"
@@ -308,7 +308,7 @@ def main() -> None:
             "color": PALETTE["slate"],
             "fill": "#F8FAFC",
             "title": "3. BBN & CMB Era",
-            "tag": "Track 51 · Lean #102",
+            "tag": "Sec. 7 · Lean #102",
             "body": (
                 r"Zero-scale covariant $\mathcal{R}_K$" + "\n"
                 + "Kretschmann floor " + r"$\Rightarrow$" + "\n"
@@ -321,7 +321,7 @@ def main() -> None:
             "color": PALETTE["teal"],
             "fill": "#F3FBF8",
             "title": r"4. Today ($z\!=\!0$): $J^-\!(p_0)$ & Halo",
-            "tag": "Tracks 49, 56 · Lean #107",
+            "tag": "Sec. 7 · Lean #107",
             "body": (
                 r"OS4 var. $\Rightarrow \Omega_\Lambda^* = 0.6893\ (+0.62\sigma)$" + "\n"
                 + r"Dynamical DESI DR2 $(w_0, w_a)$" + "\n"

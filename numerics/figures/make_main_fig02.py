@@ -204,7 +204,7 @@ def main() -> None:
         dict(
             x=19.6, w=17.6, roman="II",
             title=["Non-Perturbative", "4D AS"],
-            badge=["Track 57 · Lean #114, #117"],
+            badge=["Sec. 4 · Lean #114, #117"],
             accent=PALETTE["navy"], header_fill=PALETTE["ice"],
             bullets=[
                 ["Coupled 2-channel FP", r"($h_{\mathrm{NK}} \sim 10^{-12}$)"],
@@ -216,7 +216,7 @@ def main() -> None:
         dict(
             x=38.6, w=22.8, roman="III",
             title=["Constructive 4D", "Measure & OS GNS"],
-            badge=["Tracks 52, 58", "Lean #104–#105, #108, #110–#111, #113, #118–#119"],
+            badge=["Sec. 5 · Constructive Core", "Lean #104–#105, #108, #110–#111, #113, #118–#120"],
             accent=PALETTE["teal"], header_fill=PALETTE["mint"],
             bullets=[
                 ["Mathlib infinitePi + Matrix.exp", "+ FP withDensity measure"],
@@ -228,7 +228,7 @@ def main() -> None:
         dict(
             x=62.8, w=17.6, roman="IV",
             title=["Black Holes"],
-            badge=["Tracks 53, 54 · Lean #106, #109"],
+            badge=["Sec. 6 · Lean #106, #109"],
             accent=PALETTE["navy"], header_fill=PALETTE["ice"],
             bullets=[
                 [r"Hermitian $H_{\mathrm{hor}}$", "(GOE/GUE, UV MSS cap)"],
@@ -239,7 +239,7 @@ def main() -> None:
         dict(
             x=81.8, w=17.4, roman="V",
             title=["Bounce &", "Dark Energy"],
-            badge=["Tracks 55, 56 · Lean #112, #107"],
+            badge=["Sec. 7 · Lean #112, #107"],
             accent=PALETTE["navy"], header_fill=PALETTE["ice"],
             bullets=[
                 ["4D ADM FRG bounce", r"($b_4^{(3)} > 0$)"],
@@ -327,7 +327,7 @@ def main() -> None:
     ax.text(
         50.0, mt_y + 2.35,
         "Directly composes 13 core pillar theorems (#8, #10, #104–#114; #77 via #110)"
-        "  ·  119/119 verified (+#116–#119)  ·  0 sorry  ·  standard axioms",
+        "  ·  120/120 verified (+#116–#120)  ·  0 sorry  ·  standard axioms",
         fontsize=5.75, color="white", ha="center", va="center", zorder=6,
     )
 
@@ -346,7 +346,7 @@ def main() -> None:
     ax.text(p1_x + 3.7, leg_y + 5.8, "Machine-Checked in Lean 4",
             fontsize=6.25, fontweight="bold", color=PALETTE["teal"],
             ha="left", va="center", zorder=6)
-    ax.text(p1_x + 3.7, leg_y + 2.4, "119/119 theorems  ·  zero sorry",
+    ax.text(p1_x + 3.7, leg_y + 2.4, "120/120 theorems  ·  zero sorry",
             fontsize=5.85, color=PALETTE["ink"], ha="left", va="center", zorder=6)
 
     # Pill 2: Navy — Non-Perturbative Numerical Audits
@@ -359,7 +359,7 @@ def main() -> None:
     ax.text(p2_x + 3.7, leg_y + 5.8, "Non-Perturbative Numerical Audits",
             fontsize=6.25, fontweight="bold", color=PALETTE["navy"],
             ha="left", va="center", zorder=6)
-    ax.text(p2_x + 3.7, leg_y + 2.4, "57 tracks  ·  22 appendix figures",
+    ax.text(p2_x + 3.7, leg_y + 2.4, "22 appendix audits  ·  12 datasets",
             fontsize=5.85, color=PALETTE["ink"], ha="left", va="center", zorder=6)
 
     # Pill 3: Amber — Honest Remaining Frontiers

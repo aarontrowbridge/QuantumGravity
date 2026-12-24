@@ -117,7 +117,7 @@ def main() -> None:
         fontsize=4.9, color=PALETTE["slate"], fontweight="bold", ha="right", va="bottom",
     )
 
-    clean_tag(ax_a, 0.025, 0.56, r"Track 47 · Lean #99",
+    clean_tag(ax_a, 0.025, 0.56, r"Sec. 7 · Lean #99",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=5.00, bold=True, bg=True)
 
     ax_a.set_xlim(1.5, 19.7)
@@ -228,7 +228,7 @@ def main() -> None:
         fontsize=4.55, color=PALETTE["slate"], fontweight="semibold", ha="left", va="bottom",
     )
 
-    clean_tag(ax_b, 0.985, 0.032, r"Track 48 · Lean #100",
+    clean_tag(ax_b, 0.985, 0.032, r"Secs. 6–7 · Lean #100",
               color=PALETTE["navy"], ha="right", va="bottom", fontsize=5.00, bold=True, bg=True)
 
     ax_b.set_xlim(0.038, 72.0)
@@ -393,7 +393,7 @@ def main() -> None:
         zorder=9,
     )
 
-    clean_tag(ax_c, 0.025, 0.255, r"Track 51 · Lean #102",
+    clean_tag(ax_c, 0.025, 0.255, r"Sec. 7 · Lean #102",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=5.00, bold=True, bg=True)
 
     ax_c.set_xlim(0.85, 1.4e10)
@@ -489,7 +489,7 @@ def main() -> None:
         r"$SU(5)$", fontsize=4.25, color=PALETTE["plum"], fontweight="bold", ha="left", va="bottom",
     )
 
-    clean_tag(ax_d, 0.025, 0.035, r"Track 49 · Lean #101",
+    clean_tag(ax_d, 0.025, 0.035, r"Secs. 4, 6–7 · Lean #101",
               color=PALETTE["navy"], ha="left", va="bottom", fontsize=5.00, bold=True, bg=True)
 
     ax_d.set_xlim(-0.04, 2.04)

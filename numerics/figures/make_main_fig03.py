@@ -531,7 +531,7 @@ def draw_panel_b(ax) -> None:
     add_arrow(ax, (10.0, 36.1), (10.0, 29.8), color=PALETTE["teal"], lw=1.15, mutation_scale=8.5, zorder=6)
     ax.text(
         14.8, 33.0,
-        "Smooth finite core evolves unitarily (Track 53 · Lean #106)",
+        "Smooth finite core evolves unitarily (Sec. 6 · Lean #106)",
         fontsize=5.45, fontweight="semibold", color=PALETTE["teal"], ha="left", va="center", zorder=5
     )
 

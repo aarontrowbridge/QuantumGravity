@@ -123,8 +123,9 @@ def draw_pillar_card(
         ax.text(cx, b_y + b_h * 0.69, badge_lines[0],
                 fontsize=5.25, fontweight="semibold", color=accent,
                 ha="center", va="center", zorder=6)
+        fs_b2 = 4.55 if len(badge_lines[1]) > 42 else 5.15
         ax.text(cx, b_y + b_h * 0.28, badge_lines[1],
-                fontsize=5.15, fontweight="semibold", color=PALETTE["teal"],
+                fontsize=fs_b2, fontweight="semibold", color=PALETTE["teal"],
                 ha="center", va="center", zorder=6)
 
     # Bullet items distributed evenly in remaining vertical space
@@ -191,29 +192,31 @@ def main() -> None:
         dict(
             x=0.8, w=17.4, roman="I",
             title=["Unitarity &", "Duality"],
-            badge=["Lean #8, #10, #68"],
+            badge=["Lean #8, #10, #68, #116"],
             accent=PALETTE["teal"], header_fill=PALETTE["mint"],
             bullets=[
                 ["Zero complex ghosts", "(closed Herglotz cone)"],
                 ["Sub-Ohmic BQP duality", r"($a = 1 - \eta_2/2$)"],
                 [r"Dark $U(1)_D$ cliff rescue", r"($\eta_2^* \in (0, 2)$)"],
+                ["Everettian einselection", "& Zurek Born rule"],
             ],
         ),
         dict(
             x=19.6, w=17.6, roman="II",
             title=["Non-Perturbative", "4D AS"],
-            badge=["Track 57 · Lean #114"],
+            badge=["Track 57 · Lean #114, #117"],
             accent=PALETTE["navy"], header_fill=PALETTE["ice"],
             bullets=[
                 ["Coupled 2-channel FP", r"($h_{\mathrm{NK}} \sim 10^{-12}$)"],
                 [r"All-$n \geq 3$ irrelevance", r"($\theta_{n,m} < -2$)"],
                 ["4-regulator & Essential", "RG invariance"],
+                [r"$D=3+1$ Herglotz–Stelle", "pinch & Lorentzian (1,3)"],
             ],
         ),
         dict(
             x=38.6, w=22.8, roman="III",
             title=["Constructive 4D", "Measure & OS GNS"],
-            badge=["Tracks 52, 58", "Lean #104, #105, #108, #110, #111, #113"],
+            badge=["Tracks 52, 58", "Lean #104–#105, #108, #110–#111, #113, #118–#119"],
             accent=PALETTE["teal"], header_fill=PALETTE["mint"],
             bullets=[
                 ["Mathlib infinitePi + Matrix.exp", "+ FP withDensity measure"],
@@ -324,8 +327,8 @@ def main() -> None:
     ax.text(
         50.0, mt_y + 2.35,
         "Directly composes 13 core pillar theorems (#8, #10, #104–#114; #77 via #110)"
-        "   ·   115/115 verified   ·   0 sorry   ·   standard axioms",
-        fontsize=6.15, color="white", ha="center", va="center", zorder=6,
+        "  ·  119/119 verified (+#116–#119)  ·  0 sorry  ·  standard axioms",
+        fontsize=5.75, color="white", ha="center", va="center", zorder=6,
     )
 
     # ==================================================================
@@ -343,7 +346,7 @@ def main() -> None:
     ax.text(p1_x + 3.7, leg_y + 5.8, "Machine-Checked in Lean 4",
             fontsize=6.25, fontweight="bold", color=PALETTE["teal"],
             ha="left", va="center", zorder=6)
-    ax.text(p1_x + 3.7, leg_y + 2.4, "115/115 theorems  ·  zero sorry",
+    ax.text(p1_x + 3.7, leg_y + 2.4, "119/119 theorems  ·  zero sorry",
             fontsize=5.85, color=PALETTE["ink"], ha="left", va="center", zorder=6)
 
     # Pill 2: Navy — Non-Perturbative Numerical Audits

@@ -2,8 +2,8 @@ import QuantumGravity
 
 /-!
 Axiom audit for `QuantumGravity`: run `lake env lean Audit.lean`.
-Verifies all 115 / 115 theorems under `QGSpectralClosures` (28 re-exported from
-`CausalSpectralClosures` + 87 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
+Verifies all 119 / 119 theorems under `QGSpectralClosures` (28 re-exported from
+`CausalSpectralClosures` + 91 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
 Expected output for every theorem: strictly standard Lean/Mathlib axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx`.
 -/
@@ -123,3 +123,7 @@ Expected output for every theorem: strictly standard Lean/Mathlib axioms
 #print axioms QGSpectralClosures.faddeev_popov_withDensity_double_limit_commutativity_and_os_gns_hilbert_space
 #print axioms QGSpectralClosures.nonperturbative_as_coupled_contraction_all_n_irrelevance_and_similarity
 #print axioms QGSpectralClosures.quantum_gravity_unified_spectral_closure_master_theorem
+#print axioms QGSpectralClosures.everettian_stinespring_envariance_born_rule_and_uv_finite_einselection
+#print axioms QGSpectralClosures.spacetime_dimension_four_herglotz_stelle_pinch_and_lorentzian_signature
+#print axioms QGSpectralClosures.unconditional_sl4_matrix_exp_mayer_mgf_matching_factorization
+#print axioms QGSpectralClosures.gawedzki_kupiainen_hyperbolic_rg_stable_manifold_and_weak_alpha_gr_fixed_point

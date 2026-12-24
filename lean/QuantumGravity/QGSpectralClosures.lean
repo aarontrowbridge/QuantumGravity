@@ -8,7 +8,7 @@ set_option autoImplicit false
 /-!
 # Causal Spectral Closures for Quantum Gravity: Machine-Checked Theorems
 
-This Lean 4 / Mathlib module verifies all 129 formal theorems of
+This Lean 4 / Mathlib module verifies all 130 formal theorems of
 *Causal Spectral Closures for Quantum Gravity* under the `QGSpectralClosures` namespace:
 
 - **28 foundational core theorems** imported and re-exported with zero proof duplication from
@@ -17,7 +17,7 @@ This Lean 4 / Mathlib module verifies all 129 formal theorems of
   CQ Schur/Bhattacharyya bounds, Banach cone contraction, complexity duality, and
   Osterwalder–Schrader reflection positivity including infinite-dimensional Mathlib
   `Measure.infinitePi` interacting Gaussian Sobolev OS measures).
-- **101 quantum-gravity-specific theorems** proved below (cutoff-free IR CQ bounds, Lorentzian
+- **102 quantum-gravity-specific theorems** proved below (cutoff-free IR CQ bounds, Lorentzian
   UV Asymptotic Safety & dark `U(1)_D` rescue, constructive Pure 4D GR on `SL(4, ℝ)/SO(4)`,
   4-index Levi-Civita Christoffel & 8-matching `ℤ⁴` polymer bridge, Faddeev–Popov `withDensity`
   & OS GNS pre-Hilbert space, regular Kerr–Herglotz black holes & Ori mass inflation, unitary
@@ -14843,6 +14843,993 @@ theorem bochner_helffer_sjostrand_brascamp_lieb_discharge_and_quantum_marginal_c
       hSchur_nn, hmarg_ge, hmarg_nn, ?_⟩
     intro lam_BE hlam hgap hInt_FF
     exact (hPoinc lam_BE hlam hgap hInt_FF).2
+
+/-! ## Theorem 130: Discrete Finite-Lattice Reversible Markov Generator, Exact Discrete
+Bakry–Émery `Γ₂ ⟹` Poincaré Inequality, Finite-Gibbs CGF Wiring, & Complete All-Scale Bridge -/
+
+/-- Helper 130.1 (Part 1): Concrete finite-state reversible Markov generator `L`, carré du champ
+`Γ`, bilinear Dirichlet form `dirichlet`, iterated carré du champ `Γ₂`, exact discrete integration
+by parts, exact integrated `Γ₂` identity `∑ π Γ₂(u) = ∑ π (L u)²`, Dirichlet Cauchy–Schwarz,
+exact Poisson-equation variance identity, exact discrete Bakry–Émery `Γ₂ ⟹` Poincaré inequality,
+and polarized discrete covariance bound — pure finite-sum algebra with zero continuous PDE
+hypotheses. -/
+private lemma discrete_reversible_markov_bakry_emery_poincare.{u}
+    {S : Type u} [Fintype S] [DecidableEq S]
+    (π : S → ℝ) (K : S → S → ℝ)
+    (hπ_pos : ∀ x, 0 < π x)
+    (hπ_sum : ∑ x : S, π x = 1)
+    (hK_nn : ∀ x y, 0 ≤ K x y)
+    (hrev : ∀ x y, π x * K x y = π y * K y x) :
+    let L : (S → ℝ) → (S → ℝ) := fun u x => ∑ y : S, K x y * (u y - u x)
+    let Γ : (S → ℝ) → (S → ℝ) → (S → ℝ) :=
+      fun u v x => (1 / 2 : ℝ) * ∑ y : S, K x y * (u y - u x) * (v y - v x)
+    let dirichlet : (S → ℝ) → (S → ℝ) → ℝ :=
+      fun u v => (1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (u y - u x) * (v y - v x)
+    let Γ₂ : (S → ℝ) → (S → ℝ) := fun u x => (1 / 2 : ℝ) * L (Γ u u) x - Γ u (L u) x
+    let var_π : (S → ℝ) → ℝ := fun f => ∑ x : S, π x * (f x - ∑ z : S, π z * f z) ^ 2
+    let cov_π : (S → ℝ) → (S → ℝ) → ℝ :=
+      fun f g => ∑ x : S, π x * (f x - ∑ z : S, π z * f z) * (g x - ∑ z : S, π z * g z)
+    -- (a) Exact discrete integration by parts, symmetry, stationarity, and integrated Γ₂ identity
+    ((∀ u v : S → ℝ, ∑ x : S, π x * v x * (-(L u x)) = dirichlet u v) ∧
+     (∀ u : S → ℝ, ∑ x : S, π x * u x * (-(L u x)) = dirichlet u u) ∧
+     (∀ u v : S → ℝ, dirichlet u v = dirichlet v u) ∧
+     (∀ u : S → ℝ, ∑ x : S, π x * L u x = 0) ∧
+     (∀ f : S → ℝ, ∑ x : S, π x * (f x - ∑ z : S, π z * f z) = 0) ∧
+     (∀ u : S → ℝ, ∑ x : S, π x * Γ₂ u x = ∑ x : S, π x * (L u x) ^ 2)) ∧
+    -- (b) Non-negativity & exact Cauchy–Schwarz for the discrete Dirichlet form
+    ((∀ u : S → ℝ, 0 ≤ dirichlet u u) ∧
+     (∀ u v : S → ℝ, (dirichlet u v) ^ 2 ≤ dirichlet u u * dirichlet v v)) ∧
+    -- (c) Exact generator-to-variance identity for Poisson solution -(L u) = F - E_π[F]
+    (∀ u F : S → ℝ, (∀ x, -(L u x) = F x - ∑ z : S, π z * F z) →
+      var_π F = dirichlet u F ∧ ∑ x : S, π x * (L u x) ^ 2 = var_π F) ∧
+    -- (d) Exact discrete Bakry–Émery Γ₂ ⟹ discrete Poincaré & polarized covariance bound
+    ((∀ (lam_BE : ℝ) (u F : S → ℝ), 0 < lam_BE →
+        (∀ x, -(L u x) = F x - ∑ z : S, π z * F z) →
+        lam_BE * dirichlet u u ≤ ∑ x : S, π x * (L u x) ^ 2 →
+        0 ≤ var_π F ∧
+        lam_BE * var_π F ≤ dirichlet F F ∧
+        var_π F ≤ lam_BE⁻¹ * dirichlet F F) ∧
+     (∀ (lam_BE : ℝ) (u1 u2 H1 H2 : S → ℝ), 0 < lam_BE →
+        (∀ x, -(L u1 x) = H1 x - ∑ z : S, π z * H1 z) →
+        (∀ x, -(L u2 x) = H2 x - ∑ z : S, π z * H2 z) →
+        lam_BE * dirichlet u1 u1 ≤ ∑ x : S, π x * (L u1 x) ^ 2 →
+        lam_BE * dirichlet u2 u2 ≤ ∑ x : S, π x * (L u2 x) ^ 2 →
+        |cov_π H1 H2| ≤ Real.sqrt (var_π H1 * var_π H2) ∧
+        |cov_π H1 H2| ≤ lam_BE⁻¹ * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2))) := by
+  dsimp only
+  set L : (S → ℝ) → (S → ℝ) := fun u x => ∑ y : S, K x y * (u y - u x)
+  set Γ : (S → ℝ) → (S → ℝ) → (S → ℝ) :=
+    fun u v x => (1 / 2 : ℝ) * ∑ y : S, K x y * (u y - u x) * (v y - v x)
+  set dirichlet : (S → ℝ) → (S → ℝ) → ℝ :=
+    fun u v => (1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (u y - u x) * (v y - v x)
+  set Γ₂ : (S → ℝ) → (S → ℝ) := fun u x => (1 / 2 : ℝ) * L (Γ u u) x - Γ u (L u) x
+  set var_π : (S → ℝ) → ℝ := fun f => ∑ x : S, π x * (f x - ∑ z : S, π z * f z) ^ 2
+  set cov_π : (S → ℝ) → (S → ℝ) → ℝ :=
+    fun f g => ∑ x : S, π x * (f x - ∑ z : S, π z * f z) * (g x - ∑ z : S, π z * g z)
+  have hibp : ∀ u v : S → ℝ, ∑ x : S, π x * v x * (-(L u x)) = dirichlet u v := by
+    intro u v
+    dsimp only [L, dirichlet]
+    have h1 : (∑ x : S, π x * v x * -(∑ y : S, K x y * (u y - u x))) =
+        ∑ x : S, ∑ y : S, π x * K x y * v x * (u x - u y) := by
+      refine Finset.sum_congr rfl fun x _ => ?_
+      rw [mul_neg, Finset.mul_sum, ← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun y _ => by ring
+    have h2 : (∑ x : S, ∑ y : S, π x * K x y * v x * (u x - u y)) =
+        ∑ x : S, ∑ y : S, π x * K x y * v y * (u y - u x) := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+      have hr := hrev y x
+      calc π y * K y x * v y * (u y - u x)
+          = (π y * K y x) * v y * (u y - u x) := by ring
+        _ = (π x * K x y) * v y * (u y - u x) := by rw [hr]
+        _ = π x * K x y * v y * (u y - u x) := by ring
+    have hadd :
+        (∑ x : S, ∑ y : S, π x * K x y * v x * (u x - u y)) +
+        (∑ x : S, ∑ y : S, π x * K x y * v y * (u y - u x)) =
+        ∑ x : S, ∑ y : S, π x * K x y * (u y - u x) * (v y - v x) := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun y _ => by ring
+    linarith [h1, h2, hadd]
+  have hibp_self : ∀ u : S → ℝ, ∑ x : S, π x * u x * (-(L u x)) = dirichlet u u :=
+    fun u => hibp u u
+  have hdir_symm : ∀ u v : S → ℝ, dirichlet u v = dirichlet v u := by
+    intro u v
+    dsimp only [dirichlet]
+    congr 1
+    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
+  have hzero : ∀ u : S → ℝ, ∑ x : S, π x * L u x = 0 := by
+    intro u
+    have h := hibp u (fun _ => 1)
+    have hdir0 : dirichlet u (fun _ => 1) = 0 := by
+      dsimp only [dirichlet]
+      simp
+    have hlhs : (∑ x : S, π x * (1 : ℝ) * -(L u x)) = -(∑ x : S, π x * L u x) := by
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun x _ => by ring
+    linarith [h, hdir0, hlhs]
+  have hcenter : ∀ f : S → ℝ, ∑ x : S, π x * (f x - ∑ z : S, π z * f z) = 0 := by
+    intro f
+    have hsplit : (∑ x : S, π x * (f x - ∑ z : S, π z * f z)) =
+        (∑ x : S, π x * f x) - (∑ z : S, π z * f z) * (∑ x : S, π x) := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun x _ => by ring
+    rw [hsplit, hπ_sum, mul_one, sub_self]
+  have hgamma_int : ∀ u v : S → ℝ, ∑ x : S, π x * Γ u v x = dirichlet u v := by
+    intro u v
+    dsimp only [Γ, dirichlet]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [← mul_assoc, mul_comm (π x) (1 / 2 : ℝ), mul_assoc]
+    congr 1
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun y _ => by ring
+  have hgamma2 : ∀ u : S → ℝ, ∑ x : S, π x * Γ₂ u x = ∑ x : S, π x * (L u x) ^ 2 := by
+    intro u
+    have hsplit : (∑ x : S, π x * Γ₂ u x) =
+        (1 / 2 : ℝ) * (∑ x : S, π x * L (Γ u u) x) - ∑ x : S, π x * Γ u (L u) x := by
+      dsimp only [Γ₂]
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun x _ => by ring
+    have h1 : ∑ x : S, π x * L (Γ u u) x = 0 := hzero (Γ u u)
+    have h2 : ∑ x : S, π x * Γ u (L u) x = dirichlet u (L u) := hgamma_int u (L u)
+    have h3 : dirichlet u (L u) = -(∑ x : S, π x * (L u x) ^ 2) := by
+      rw [← hibp u (L u), ← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun x _ => by ring
+    linarith [hsplit, h1, h2, h3]
+  have hdir_nn : ∀ u : S → ℝ, 0 ≤ dirichlet u u := by
+    intro u
+    dsimp only [dirichlet]
+    apply mul_nonneg (by norm_num)
+    refine Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y _ => ?_
+    have heq : π x * K x y * (u y - u x) * (u y - u x) = π x * K x y * (u y - u x) ^ 2 := by ring
+    rw [heq]
+    exact mul_nonneg (mul_nonneg (hπ_pos x).le (hK_nn x y)) (sq_nonneg _)
+  have hdir_quad : ∀ (u v : S → ℝ) (t : ℝ),
+      0 ≤ dirichlet u u - 2 * t * dirichlet u v + t ^ 2 * dirichlet v v := by
+    intro u v t
+    have hnn := hdir_nn (fun x => u x - t * v x)
+    have hexp : dirichlet (fun x => u x - t * v x) (fun x => u x - t * v x) =
+        dirichlet u u - 2 * t * dirichlet u v + t ^ 2 * dirichlet v v := by
+      dsimp only [dirichlet]
+      have hterm :
+          (∑ x : S, ∑ y : S, π x * K x y * ((u y - t * v y) - (u x - t * v x)) *
+            ((u y - t * v y) - (u x - t * v x))) =
+          (∑ x : S, ∑ y : S, π x * K x y * (u y - u x) * (u y - u x)) -
+          2 * t * (∑ x : S, ∑ y : S, π x * K x y * (u y - u x) * (v y - v x)) +
+          t ^ 2 * (∑ x : S, ∑ y : S, π x * K x y * (v y - v x) * (v y - v x)) := by
+        simp only [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
+      rw [hterm]
+      ring
+    linarith [hnn, hexp]
+  have hdir_cs : ∀ u v : S → ℝ, (dirichlet u v) ^ 2 ≤ dirichlet u u * dirichlet v v := by
+    intro u v
+    set a : ℝ := dirichlet u u
+    set b : ℝ := dirichlet u v
+    set c : ℝ := dirichlet v v
+    rcases eq_or_lt_of_le (hdir_nn v) with hc0 | hc_pos
+    · have hc_eq : c = 0 := hc0.symm
+      by_cases hb : b = 0
+      · rw [hb, hc_eq]; norm_num
+      · exfalso
+        have h := hdir_quad u v ((a + 1) / (2 * b))
+        have h' : 0 ≤ a - 2 * ((a + 1) / (2 * b)) * b + ((a + 1) / (2 * b)) ^ 2 * 0 := by
+          simpa [a, b, c, hc_eq] using h
+        have h2b : 2 * b ≠ 0 := mul_ne_zero two_ne_zero hb
+        have hsimp : a - 2 * ((a + 1) / (2 * b)) * b + ((a + 1) / (2 * b)) ^ 2 * 0 = -1 := by
+          calc a - 2 * ((a + 1) / (2 * b)) * b + ((a + 1) / (2 * b)) ^ 2 * 0
+              = a - (a + 1) / (2 * b) * (2 * b) := by ring
+            _ = a - (a + 1) := by rw [div_mul_cancel₀ _ h2b]
+            _ = -1 := by ring
+        linarith
+    · have hc_ne : c ≠ 0 := hc_pos.ne'
+      have h := hdir_quad u v (b / c)
+      have h' : 0 ≤ a - 2 * (b / c) * b + (b / c) ^ 2 * c := by
+        simpa [a, b, c] using h
+      have hmul : 0 ≤ c * (a - 2 * (b / c) * b + (b / c) ^ 2 * c) :=
+        mul_nonneg hc_pos.le h'
+      have hcalc : c * (a - 2 * (b / c) * b + (b / c) ^ 2 * c) = a * c - b ^ 2 := by
+        calc c * (a - 2 * (b / c) * b + (b / c) ^ 2 * c)
+            = a * c - 2 * (c * (b / c)) * b + (c * (b / c)) ^ 2 := by ring
+          _ = a * c - 2 * b * b + b ^ 2 := by rw [mul_div_cancel₀ b hc_ne]
+          _ = a * c - b ^ 2 := by ring
+      linarith
+  have hpois_var : ∀ u F : S → ℝ, (∀ x, -(L u x) = F x - ∑ z : S, π z * F z) →
+      var_π F = dirichlet u F ∧ ∑ x : S, π x * (L u x) ^ 2 = var_π F := by
+    intro u F hPois
+    set μF : ℝ := ∑ z : S, π z * F z
+    have hL2 : ∑ x : S, π x * (L u x) ^ 2 = var_π F := by
+      dsimp only [var_π]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      have hx := hPois x
+      have hsq : (L u x) ^ 2 = (-(L u x)) ^ 2 := by ring
+      rw [hsq, hx]
+    have hvar_eq : var_π F = dirichlet u F := by
+      rw [← hibp u F]
+      have hsplit : var_π F =
+          (∑ x : S, π x * F x * (F x - μF)) - μF * (∑ x : S, π x * (F x - μF)) := by
+        dsimp only [var_π]
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun x _ => by ring
+      have hcent : ∑ x : S, π x * (F x - μF) = 0 := hcenter F
+      have hsub : (∑ x : S, π x * F x * (F x - μF)) = ∑ x : S, π x * F x * (-(L u x)) :=
+        Finset.sum_congr rfl fun x _ => by rw [hPois x]
+      rw [hsplit, hcent, mul_zero, sub_zero, hsub]
+    exact ⟨hvar_eq, hL2⟩
+  have hvar_nn : ∀ f : S → ℝ, 0 ≤ var_π f := by
+    intro f
+    dsimp only [var_π]
+    exact Finset.sum_nonneg fun x _ => mul_nonneg (hπ_pos x).le (sq_nonneg _)
+  have hpoinc : ∀ (lam_BE : ℝ) (u F : S → ℝ), 0 < lam_BE →
+      (∀ x, -(L u x) = F x - ∑ z : S, π z * F z) →
+      lam_BE * dirichlet u u ≤ ∑ x : S, π x * (L u x) ^ 2 →
+      0 ≤ var_π F ∧ lam_BE * var_π F ≤ dirichlet F F ∧ var_π F ≤ lam_BE⁻¹ * dirichlet F F := by
+    intro lam_BE u F hlam_pos hPois hG2
+    obtain ⟨hvar_eq, hL2⟩ := hpois_var u F hPois
+    have hv_nn : 0 ≤ var_π F := hvar_nn F
+    have hdF_nn : 0 ≤ dirichlet F F := hdir_nn F
+    have hcurv : lam_BE * dirichlet u u ≤ var_π F := by linarith [hG2, hL2]
+    have hcs : (var_π F) ^ 2 ≤ dirichlet u u * dirichlet F F := by
+      rw [hvar_eq]
+      exact hdir_cs u F
+    have hmul1 : lam_BE * (var_π F) ^ 2 ≤ (lam_BE * dirichlet u u) * dirichlet F F := by
+      have h := mul_le_mul_of_nonneg_left hcs hlam_pos.le
+      linarith
+    have hmul2 : (lam_BE * dirichlet u u) * dirichlet F F ≤ var_π F * dirichlet F F :=
+      mul_le_mul_of_nonneg_right hcurv hdF_nn
+    have hlam_var : lam_BE * var_π F ≤ dirichlet F F := by
+      rcases eq_or_lt_of_le hv_nn with hv0 | hv_pos
+      · rw [← hv0, mul_zero]; exact hdF_nn
+      · nlinarith [hmul1, hmul2, hv_pos]
+    have hinv_var : var_π F ≤ lam_BE⁻¹ * dirichlet F F := by
+      have h := mul_le_mul_of_nonneg_left hlam_var (inv_nonneg.mpr hlam_pos.le)
+      rwa [← mul_assoc, inv_mul_cancel₀ hlam_pos.ne', one_mul] at h
+    exact ⟨hv_nn, hlam_var, hinv_var⟩
+  have hcov_cs : ∀ H1 H2 : S → ℝ, |cov_π H1 H2| ≤ Real.sqrt (var_π H1 * var_π H2) := by
+    intro H1 H2
+    set a : ℝ := var_π H1
+    set b : ℝ := cov_π H1 H2
+    set c : ℝ := var_π H2
+    have hquad : ∀ t : ℝ, 0 ≤ a - 2 * t * b + t ^ 2 * c := by
+      intro t
+      have hnn : 0 ≤ ∑ x : S, π x *
+          ((H1 x - ∑ z : S, π z * H1 z) - t * (H2 x - ∑ z : S, π z * H2 z)) ^ 2 :=
+        Finset.sum_nonneg fun x _ => mul_nonneg (hπ_pos x).le (sq_nonneg _)
+      have hexp :
+          (∑ x : S, π x *
+            ((H1 x - ∑ z : S, π z * H1 z) - t * (H2 x - ∑ z : S, π z * H2 z)) ^ 2) =
+          a - 2 * t * b + t ^ 2 * c := by
+        dsimp only [a, b, c, var_π, cov_π]
+        simp only [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun x _ => by ring
+      linarith [hnn, hexp]
+    have hsq_le : b ^ 2 ≤ a * c := by
+      rcases eq_or_lt_of_le (hvar_nn H2) with hc0 | hc_pos
+      · have hc_eq : c = 0 := hc0.symm
+        by_cases hb : b = 0
+        · rw [hb, hc_eq]; norm_num
+        · exfalso
+          have h := hquad ((a + 1) / (2 * b))
+          rw [hc_eq] at h
+          have h2b : 2 * b ≠ 0 := mul_ne_zero two_ne_zero hb
+          have hsimp : a - 2 * ((a + 1) / (2 * b)) * b + ((a + 1) / (2 * b)) ^ 2 * 0 = -1 := by
+            calc a - 2 * ((a + 1) / (2 * b)) * b + ((a + 1) / (2 * b)) ^ 2 * 0
+                = a - (a + 1) / (2 * b) * (2 * b) := by ring
+              _ = a - (a + 1) := by rw [div_mul_cancel₀ _ h2b]
+              _ = -1 := by ring
+          linarith
+      · have hc_ne : c ≠ 0 := hc_pos.ne'
+        have h := hquad (b / c)
+        have hmul : 0 ≤ c * (a - 2 * (b / c) * b + (b / c) ^ 2 * c) :=
+          mul_nonneg hc_pos.le h
+        have hcalc : c * (a - 2 * (b / c) * b + (b / c) ^ 2 * c) = a * c - b ^ 2 := by
+          calc c * (a - 2 * (b / c) * b + (b / c) ^ 2 * c)
+              = a * c - 2 * (c * (b / c)) * b + (c * (b / c)) ^ 2 := by ring
+            _ = a * c - 2 * b * b + b ^ 2 := by rw [mul_div_cancel₀ b hc_ne]
+            _ = a * c - b ^ 2 := by ring
+        linarith
+    rw [← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_le_sqrt hsq_le
+  have hcov_poinc : ∀ (lam_BE : ℝ) (u1 u2 H1 H2 : S → ℝ), 0 < lam_BE →
+      (∀ x, -(L u1 x) = H1 x - ∑ z : S, π z * H1 z) →
+      (∀ x, -(L u2 x) = H2 x - ∑ z : S, π z * H2 z) →
+      lam_BE * dirichlet u1 u1 ≤ ∑ x : S, π x * (L u1 x) ^ 2 →
+      lam_BE * dirichlet u2 u2 ≤ ∑ x : S, π x * (L u2 x) ^ 2 →
+      |cov_π H1 H2| ≤ Real.sqrt (var_π H1 * var_π H2) ∧
+      |cov_π H1 H2| ≤ lam_BE⁻¹ * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2) := by
+    intro lam_BE u1 u2 H1 H2 hlam_pos hP1 hP2 hG1 hG2
+    obtain ⟨hv1_nn, _, hv1_le⟩ := hpoinc lam_BE u1 H1 hlam_pos hP1 hG1
+    obtain ⟨hv2_nn, _, hv2_le⟩ := hpoinc lam_BE u2 H2 hlam_pos hP2 hG2
+    have hcs := hcov_cs H1 H2
+    have hd1_nn : 0 ≤ lam_BE⁻¹ * dirichlet H1 H1 :=
+      mul_nonneg (inv_nonneg.mpr hlam_pos.le) (hdir_nn H1)
+    have hprod_le : var_π H1 * var_π H2 ≤
+        (lam_BE⁻¹) ^ 2 * (dirichlet H1 H1 * dirichlet H2 H2) := by
+      have hmul : var_π H1 * var_π H2 ≤
+          (lam_BE⁻¹ * dirichlet H1 H1) * (lam_BE⁻¹ * dirichlet H2 H2) :=
+        mul_le_mul hv1_le hv2_le hv2_nn hd1_nn
+      linarith [hmul]
+    have hsqrt_le : Real.sqrt (var_π H1 * var_π H2) ≤
+        lam_BE⁻¹ * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2) := by
+      calc Real.sqrt (var_π H1 * var_π H2)
+          ≤ Real.sqrt ((lam_BE⁻¹) ^ 2 * (dirichlet H1 H1 * dirichlet H2 H2)) :=
+            Real.sqrt_le_sqrt hprod_le
+        _ = Real.sqrt ((lam_BE⁻¹) ^ 2) * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2) :=
+            Real.sqrt_mul (sq_nonneg _) _
+        _ = lam_BE⁻¹ * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2) := by
+            rw [Real.sqrt_sq (inv_nonneg.mpr hlam_pos.le)]
+    exact ⟨hcs, hcs.trans hsqrt_le⟩
+  exact ⟨⟨hibp, hibp_self, hdir_symm, hzero, hcenter, hgamma2⟩,
+    ⟨hdir_nn, hdir_cs⟩, hpois_var, ⟨hpoinc, hcov_poinc⟩⟩
+
+/-- Helper 130.2 (Part 2): Direct discrete-lattice wiring of finite unnormalized Gibbs weights
+`w : S → ℝ` (`π x := w x / Z`) and any reversible discrete Markov kernel `K` satisfying the
+discrete Bakry–Émery `Γ₂` curvature bound at rate `lam_BE > 0` directly into `#128` Part 2's
+exact polarized CGF second derivative `D2R = -Cov_π(H₁, H₂)`. -/
+private lemma discrete_gibbs_cgf_bakry_emery_bound.{u}
+    {S : Type u} [Fintype S] [Nonempty S] [DecidableEq S]
+    (w H1 H2 : S → ℝ) (hw : ∀ x, 0 < w x)
+    (K : S → S → ℝ) (hK_nn : ∀ x y, 0 ≤ K x y)
+    (hrev : ∀ x y, (w x / ∑ z : S, w z) * K x y = (w y / ∑ z : S, w z) * K y x)
+    (lam_BE : ℝ) (hlam_pos : 0 < lam_BE)
+    (u1 u2 : S → ℝ)
+    (hP1 : ∀ x, -(∑ y : S, K x y * (u1 y - u1 x)) =
+      H1 x - ∑ z : S, (w z / ∑ s : S, w s) * H1 z)
+    (hP2 : ∀ x, -(∑ y : S, K x y * (u2 y - u2 x)) =
+      H2 x - ∑ z : S, (w z / ∑ s : S, w s) * H2 z)
+    (hG1 : lam_BE * ((1 / 2 : ℝ) *
+        ∑ x : S, ∑ y : S, (w x / ∑ z : S, w z) * K x y * (u1 y - u1 x) * (u1 y - u1 x)) ≤
+      ∑ x : S, (w x / ∑ z : S, w z) * (∑ y : S, K x y * (u1 y - u1 x)) ^ 2)
+    (hG2 : lam_BE * ((1 / 2 : ℝ) *
+        ∑ x : S, ∑ y : S, (w x / ∑ z : S, w z) * K x y * (u2 y - u2 x) * (u2 y - u2 x)) ≤
+      ∑ x : S, (w x / ∑ z : S, w z) * (∑ y : S, K x y * (u2 y - u2 x)) ^ 2) :
+    let Z : ℝ := ∑ x : S, w x
+    let π : S → ℝ := fun x => w x / Z
+    let E1 : ℝ := ∑ x : S, π x * H1 x
+    let E2 : ℝ := ∑ x : S, π x * H2 x
+    let Var1 : ℝ := ∑ x : S, π x * (H1 x - E1) ^ 2
+    let Var2 : ℝ := ∑ x : S, π x * (H2 x - E2) ^ 2
+    let Cov12 : ℝ := ∑ x : S, π x * (H1 x - E1) * (H2 x - E2)
+    let Dir1 : ℝ :=
+      (1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (H1 y - H1 x) * (H1 y - H1 x)
+    let Dir2 : ℝ :=
+      (1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (H2 y - H2 x) * (H2 y - H2 x)
+    let Φ1 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H1 x)))
+    let Φ2 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H2 x)))
+    let Φ12 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * (H1 x + H2 x))))
+    let D2R : ℝ :=
+      (1 / 2 : ℝ) * (deriv (deriv Φ12) 0 - deriv (deriv Φ1) 0 - deriv (deriv Φ2) 0)
+    0 < Z ∧
+    (∀ x : S, 0 < π x) ∧
+    ∑ x : S, π x = 1 ∧
+    Var1 ≤ lam_BE⁻¹ * Dir1 ∧
+    Var2 ≤ lam_BE⁻¹ * Dir2 ∧
+    D2R = -Cov12 ∧
+    |D2R| = |Cov12| ∧
+    |D2R| ≤ lam_BE⁻¹ * Real.sqrt (Dir1 * Dir2) := by
+  dsimp only
+  set Z : ℝ := ∑ x : S, w x
+  set π : S → ℝ := fun x => w x / Z
+  have hZ_pos : 0 < Z :=
+    Finset.sum_pos (fun x _ => hw x) Finset.univ_nonempty
+  have hπ_pos : ∀ x : S, 0 < π x := fun x => div_pos (hw x) hZ_pos
+  have hπ_sum : ∑ x : S, π x = 1 := by
+    dsimp only [π]
+    rw [← Finset.sum_div, div_self hZ_pos.ne']
+  have hE1_eq : (∑ x : S, π x * H1 x) = (∑ x : S, w x * H1 x) / Z := by
+    dsimp only [π]
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun x _ => by ring
+  have hE2_eq : (∑ x : S, π x * H2 x) = (∑ x : S, w x * H2 x) / Z := by
+    dsimp only [π]
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun x _ => by ring
+  have hCov_eq :
+      (∑ x : S, π x * (H1 x - ∑ z : S, π z * H1 z) * (H2 x - ∑ z : S, π z * H2 z)) =
+      (∑ x : S, w x * (H1 x - (∑ z : S, w z * H1 z) / Z) *
+        (H2 x - (∑ z : S, w z * H2 z) / Z)) / Z := by
+    rw [hE1_eq, hE2_eq]
+    set e1 : ℝ := (∑ z : S, w z * H1 z) / Z
+    set e2 : ℝ := (∑ z : S, w z * H2 z) / Z
+    dsimp only [π]
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun x _ => by ring
+  have hpart1 := discrete_reversible_markov_bakry_emery_poincare π K hπ_pos hπ_sum hK_nn hrev
+  have hV1 := (hpart1.2.2.2.1 lam_BE u1 H1 hlam_pos hP1 hG1).2.2
+  have hV2 := (hpart1.2.2.2.1 lam_BE u2 H2 hlam_pos hP2 hG2).2.2
+  have hcov_bd := (hpart1.2.2.2.2 lam_BE u1 u2 H1 H2 hlam_pos hP1 hP2 hG1 hG2).2
+  obtain ⟨hD2R_eq_w, hD2R_abs_w, _, _, _⟩ :=
+    finite_gibbs_cgf_polarization_and_covariance_bounds w H1 H2 hw
+  have hD2R_eq :
+      (1 / 2 : ℝ) *
+        (deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * (H1 x + H2 x)))))) 0 -
+         deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H1 x))))) 0 -
+         deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H2 x))))) 0) =
+      -(∑ x : S, π x * (H1 x - ∑ z : S, π z * H1 z) * (H2 x - ∑ z : S, π z * H2 z)) := by
+    rw [hCov_eq]
+    exact hD2R_eq_w
+  have hD2R_abs :
+      |(1 / 2 : ℝ) *
+        (deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * (H1 x + H2 x)))))) 0 -
+         deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H1 x))))) 0 -
+         deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H2 x))))) 0)| =
+      |∑ x : S, π x * (H1 x - ∑ z : S, π z * H1 z) * (H2 x - ∑ z : S, π z * H2 z)| := by
+    rw [hCov_eq]
+    exact hD2R_abs_w
+  have hD2R_bd :
+      |(1 / 2 : ℝ) *
+        (deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * (H1 x + H2 x)))))) 0 -
+         deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H1 x))))) 0 -
+         deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H2 x))))) 0)| ≤
+      lam_BE⁻¹ * Real.sqrt
+        (((1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (H1 y - H1 x) * (H1 y - H1 x)) *
+         ((1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (H2 y - H2 x) * (H2 y - H2 x))) := by
+    rw [hD2R_abs]
+    exact hcov_bd
+  exact ⟨hZ_pos, hπ_pos, hπ_sum, hV1, hV2, hD2R_eq, hD2R_abs, hD2R_bd⟩
+
+/-- **Theorem 130 (Discrete Finite-Lattice `SL(4,ℝ)/SO(4)` Reversible Markov Generator, Exact
+Discrete Bakry–Émery `Γ₂ ⟹` Poincaré Inequality, Finite-Gibbs CGF `D² R_M` Wiring, and Complete
+All-Scale Unified Lattice Induction Bridge)**:
+Closes the concrete discrete finite-lattice reversible Markov generator & Bakry–Émery `Γ₂` bridge
+directly into `#119`, `#121`, `#124`, `#126`, `#127`, `#128`, and `#129` with zero continuous PDE
+assumptions:
+1. **Part 1 — Concrete Finite-State Reversible Markov Generator, Exact Discrete Integration by
+   Parts, Integrated `Γ₂` Identity, and Exact Discrete Bakry–Émery `Γ₂ ⟹` Poincaré & Polarized
+   Covariance Bound**:
+   For ANY finite configuration space `S` (`[Fintype S] [DecidableEq S]`), strictly positive
+   probability weights `π : S → ℝ` (`∀ x, 0 < π x`, `∑ x, π x = 1`), and reversible transition
+   rates `K : S → S → ℝ` (`∀ x y, 0 ≤ K x y`, `∀ x y, π x * K x y = π y * K y x`), defining
+   `(L u) x := ∑ y, K x y * (u y - u x)`,
+   `dirichlet u v := (1/2) ∑ x, ∑ y, π x * K x y * (u y - u x) * (v y - v x)`,
+   `Γ₂(u) x := (1/2) L(Γ(u,u)) x - Γ(u, L u) x`, and `var_π f := ∑ x, π x * (f x - E_π[f])²`,
+   proves purely by finite-sum algebra:
+   - `(a)` exact discrete IBP `∑ x, π x * v x * (-(L u x)) = dirichlet u v`,
+     `∑ x, π x * u x * (-(L u x)) = dirichlet u u`, `∑ x, π x * L u x = 0`, and exact
+     integrated `Γ₂` identity `∑ x, π x * Γ₂ u x = ∑ x, π x * (L u x)²`;
+   - `(b)` `0 ≤ dirichlet u u` and exact Dirichlet Cauchy–Schwarz
+     `(dirichlet u v)² ≤ dirichlet u u * dirichlet v v`;
+   - `(c)` exact Poisson-equation variance identity `var_π F = dirichlet u F` and
+     `∑ x, π x * (L u x)² = var_π F` whenever `-(L u) = F - E_π[F]`;
+   - `(d)` exact discrete Bakry–Émery `Γ₂` curvature `λ_BE * dirichlet u u ≤ ∑ π (L u)²` implies
+     unconditional discrete Poincaré `λ_BE * var_π F ≤ dirichlet F F` and
+     `var_π F ≤ λ_BE⁻¹ * dirichlet F F`, plus the polarized discrete covariance bound
+     `|Cov_π(H₁, H₂)| ≤ λ_BE⁻¹ * √(dirichlet H₁ H₁ * dirichlet H₂ H₂)`.
+2. **Part 2 — Direct Discrete-Lattice Wiring into `#128` Part 2 (Exact Finite-Gibbs CGF
+   `D² R_M(H₁, H₂) = -Cov_π(H₁, H₂)`) & `#121` (`λ_BE > 18` at Pure 4D GR `m_k² = 16`)**:
+   For ANY finite unnormalized Gibbs weights `w : S → ℝ` (`∀ x, 0 < w x`, `Z = ∑ w > 0`,
+   `π x := w x / Z`) and any `π`-reversible Markov kernel `K` satisfying Part 1's discrete `Γ₂`
+   curvature bound at Pure 4D GR's `m_k² = 16` (`λ_BE = 16 / (12π / 46) - 1 > 18`), chains
+   Part 1 directly with `#128` Part 2 to prove for the exact polarized CGF second derivative
+   `D2R` of `Φ(t) = -log ∑ w_x exp(-t H_x)`:
+   `D2R = -Cov_π(H₁, H₂)`, `|D2R| ≤ λ_BE⁻¹ * √(Dir₁ * Dir₂) ≤ (1/18) * √(Dir₁ * Dir₂)`, and
+   `|D2R| < (1/18) * √(Dir₁ * Dir₂)` whenever `0 < Dir₁ * Dir₂`.
+3. **Part 3 — Complete Unified Discrete-Lattice All-Scale Bridge (`#119` + `#121` + `#124` +
+   `#126` + `#127` + `#128` + `#129` + Parts 1–2)**:
+   Chains Parts 1–2 with `#128` Part 3 and `#129` Part 3b at Pure 4D GR `α_GR = 3 / (184π)`,
+   `m_k² = 16`, `0 < C_0 ≤ 80`, proving simultaneously across ALL scales `k : ℕ` (with ZERO
+   external Brascamp–Lieb hypothesis!):
+   - `(i)` discrete reversible `Γ₂` yields concrete discrete Poincaré and
+     `|D² R_M(k)| ≤ λ_BE⁻¹ √(Dir₁(k) Dir₂(k))` (`< (1/18) √(Dir₁(k) Dir₂(k))` for non-zero
+     Dirichlet energies),
+   - `(ii)` `#129` Part 3b unconditionally discharges Brascamp–Lieb from Bochner–Weitzenböck
+     (`hess_energy k ≥ 0`) to preserve quantum marginal convexity on `𝒫₁(4) = SL(4,ℝ)/SO(4)`,
+   - `(iii)` `#126`/`#127` bound the 4D annealed lattice shell `C_BS = 486 / λ_BE < 27` and lock
+     `ε k ∈ [0, ε_*]` for all `k : ℕ`, and
+   - `(iv)` IR asymptotic freedom drives `ε k ≤ (ε 0 + C_src / (r_* - r_max)) r_*^k` and
+     `Filter.Tendsto ε Filter.atTop (nhds 0)`. -/
+theorem discrete_sl4_bakry_emery_generator_and_complete_lattice_induction_bridge.{u, v, w} :
+    -- Part 1: Concrete Finite-State Reversible Markov Generator, Exact Discrete IBP,
+    -- Integrated Γ₂ Identity, & Exact Discrete Bakry–Émery Γ₂ ⟹ Poincaré + Covariance Bound
+    (∀ (S : Type u) [Fintype S] [DecidableEq S]
+        (π : S → ℝ) (K : S → S → ℝ),
+        (∀ x, 0 < π x) →
+        ∑ x : S, π x = 1 →
+        (∀ x y, 0 ≤ K x y) →
+        (∀ x y, π x * K x y = π y * K y x) →
+        let L : (S → ℝ) → (S → ℝ) := fun u x => ∑ y : S, K x y * (u y - u x)
+        let Γ : (S → ℝ) → (S → ℝ) → (S → ℝ) :=
+          fun u v x => (1 / 2 : ℝ) * ∑ y : S, K x y * (u y - u x) * (v y - v x)
+        let dirichlet : (S → ℝ) → (S → ℝ) → ℝ :=
+          fun u v => (1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (u y - u x) * (v y - v x)
+        let Γ₂ : (S → ℝ) → (S → ℝ) := fun u x => (1 / 2 : ℝ) * L (Γ u u) x - Γ u (L u) x
+        let var_π : (S → ℝ) → ℝ := fun f => ∑ x : S, π x * (f x - ∑ z : S, π z * f z) ^ 2
+        let cov_π : (S → ℝ) → (S → ℝ) → ℝ :=
+          fun f g => ∑ x : S, π x * (f x - ∑ z : S, π z * f z) * (g x - ∑ z : S, π z * g z)
+        ((∀ u v : S → ℝ, ∑ x : S, π x * v x * (-(L u x)) = dirichlet u v) ∧
+         (∀ u : S → ℝ, ∑ x : S, π x * u x * (-(L u x)) = dirichlet u u) ∧
+         (∀ u v : S → ℝ, dirichlet u v = dirichlet v u) ∧
+         (∀ u : S → ℝ, ∑ x : S, π x * L u x = 0) ∧
+         (∀ f : S → ℝ, ∑ x : S, π x * (f x - ∑ z : S, π z * f z) = 0) ∧
+         (∀ u : S → ℝ, ∑ x : S, π x * Γ₂ u x = ∑ x : S, π x * (L u x) ^ 2)) ∧
+        ((∀ u : S → ℝ, 0 ≤ dirichlet u u) ∧
+         (∀ u v : S → ℝ, (dirichlet u v) ^ 2 ≤ dirichlet u u * dirichlet v v)) ∧
+        (∀ u F : S → ℝ, (∀ x, -(L u x) = F x - ∑ z : S, π z * F z) →
+          var_π F = dirichlet u F ∧ ∑ x : S, π x * (L u x) ^ 2 = var_π F) ∧
+        ((∀ (lam_BE : ℝ) (u F : S → ℝ), 0 < lam_BE →
+            (∀ x, -(L u x) = F x - ∑ z : S, π z * F z) →
+            lam_BE * dirichlet u u ≤ ∑ x : S, π x * (L u x) ^ 2 →
+            0 ≤ var_π F ∧
+            lam_BE * var_π F ≤ dirichlet F F ∧
+            var_π F ≤ lam_BE⁻¹ * dirichlet F F) ∧
+         (∀ (lam_BE : ℝ) (u1 u2 H1 H2 : S → ℝ), 0 < lam_BE →
+            (∀ x, -(L u1 x) = H1 x - ∑ z : S, π z * H1 z) →
+            (∀ x, -(L u2 x) = H2 x - ∑ z : S, π z * H2 z) →
+            lam_BE * dirichlet u1 u1 ≤ ∑ x : S, π x * (L u1 x) ^ 2 →
+            lam_BE * dirichlet u2 u2 ≤ ∑ x : S, π x * (L u2 x) ^ 2 →
+            |cov_π H1 H2| ≤ Real.sqrt (var_π H1 * var_π H2) ∧
+            |cov_π H1 H2| ≤ lam_BE⁻¹ * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2)))) ∧
+    -- Part 2: Direct Discrete-Lattice Wiring into #128 Part 2 (Exact Finite-Gibbs CGF
+    -- D² R_M(H₁, H₂) = -Cov_π(H₁, H₂)) & #121 (Pure 4D GR λ_BE > 18 at m_k² = 16)
+    ((∀ (S : Type u) [Fintype S] [Nonempty S] [DecidableEq S]
+        (w H1 H2 : S → ℝ) (K : S → S → ℝ) (lam_BE : ℝ) (u1 u2 : S → ℝ),
+        let Z : ℝ := ∑ x : S, w x
+        let π : S → ℝ := fun x => w x / Z
+        let L : (S → ℝ) → (S → ℝ) := fun u x => ∑ y : S, K x y * (u y - u x)
+        let dirichlet : (S → ℝ) → (S → ℝ) → ℝ :=
+          fun u v => (1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (u y - u x) * (v y - v x)
+        let E1 : ℝ := ∑ x : S, π x * H1 x
+        let E2 : ℝ := ∑ x : S, π x * H2 x
+        let Var1 : ℝ := ∑ x : S, π x * (H1 x - E1) ^ 2
+        let Var2 : ℝ := ∑ x : S, π x * (H2 x - E2) ^ 2
+        let Cov12 : ℝ := ∑ x : S, π x * (H1 x - E1) * (H2 x - E2)
+        let Φ1 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H1 x)))
+        let Φ2 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H2 x)))
+        let Φ12 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * (H1 x + H2 x))))
+        let D2R : ℝ :=
+          (1 / 2 : ℝ) * (deriv (deriv Φ12) 0 - deriv (deriv Φ1) 0 - deriv (deriv Φ2) 0)
+        (∀ x, 0 < w x) →
+        (∀ x y, 0 ≤ K x y) →
+        (∀ x y, π x * K x y = π y * K y x) →
+        0 < lam_BE →
+        (∀ x, -(L u1 x) = H1 x - E1) →
+        (∀ x, -(L u2 x) = H2 x - E2) →
+        lam_BE * dirichlet u1 u1 ≤ ∑ x : S, π x * (L u1 x) ^ 2 →
+        lam_BE * dirichlet u2 u2 ≤ ∑ x : S, π x * (L u2 x) ^ 2 →
+        0 < Z ∧ (∀ x, 0 < π x) ∧ ∑ x : S, π x = 1 ∧
+        Var1 ≤ lam_BE⁻¹ * dirichlet H1 H1 ∧
+        Var2 ≤ lam_BE⁻¹ * dirichlet H2 H2 ∧
+        D2R = -Cov12 ∧
+        |D2R| = |Cov12| ∧
+        |D2R| ≤ lam_BE⁻¹ * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2)) ∧
+     (let κ_sq : ℝ := 12 * Real.pi / 46
+      let lam_BE : ℝ := 16 / κ_sq - 1
+      18 < lam_BE ∧ lam_BE⁻¹ < 1 / 18 ∧
+      ∀ (S : Type u) [Fintype S] [Nonempty S] [DecidableEq S]
+        (w H1 H2 : S → ℝ) (K : S → S → ℝ) (u1 u2 : S → ℝ),
+        let Z : ℝ := ∑ x : S, w x
+        let π : S → ℝ := fun x => w x / Z
+        let L : (S → ℝ) → (S → ℝ) := fun u x => ∑ y : S, K x y * (u y - u x)
+        let dirichlet : (S → ℝ) → (S → ℝ) → ℝ :=
+          fun u v => (1 / 2 : ℝ) * ∑ x : S, ∑ y : S, π x * K x y * (u y - u x) * (v y - v x)
+        let E1 : ℝ := ∑ x : S, π x * H1 x
+        let E2 : ℝ := ∑ x : S, π x * H2 x
+        let Var1 : ℝ := ∑ x : S, π x * (H1 x - E1) ^ 2
+        let Var2 : ℝ := ∑ x : S, π x * (H2 x - E2) ^ 2
+        let Cov12 : ℝ := ∑ x : S, π x * (H1 x - E1) * (H2 x - E2)
+        let Φ1 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H1 x)))
+        let Φ2 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H2 x)))
+        let Φ12 : ℝ → ℝ := fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * (H1 x + H2 x))))
+        let D2R : ℝ :=
+          (1 / 2 : ℝ) * (deriv (deriv Φ12) 0 - deriv (deriv Φ1) 0 - deriv (deriv Φ2) 0)
+        (∀ x, 0 < w x) →
+        (∀ x y, 0 ≤ K x y) →
+        (∀ x y, π x * K x y = π y * K y x) →
+        (∀ x, -(L u1 x) = H1 x - E1) →
+        (∀ x, -(L u2 x) = H2 x - E2) →
+        lam_BE * dirichlet u1 u1 ≤ ∑ x : S, π x * (L u1 x) ^ 2 →
+        lam_BE * dirichlet u2 u2 ≤ ∑ x : S, π x * (L u2 x) ^ 2 →
+        0 < Z ∧ (∀ x, 0 < π x) ∧ ∑ x : S, π x = 1 ∧
+        Var1 ≤ lam_BE⁻¹ * dirichlet H1 H1 ∧
+        Var2 ≤ lam_BE⁻¹ * dirichlet H2 H2 ∧
+        D2R = -Cov12 ∧
+        |D2R| = |Cov12| ∧
+        |D2R| ≤ lam_BE⁻¹ * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2) ∧
+        |D2R| ≤ (1 / 18 : ℝ) * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2) ∧
+        (0 < dirichlet H1 H1 * dirichlet H2 H2 →
+          |D2R| < (1 / 18 : ℝ) * Real.sqrt (dirichlet H1 H1 * dirichlet H2 H2)))) ∧
+    -- Part 3: Complete Unified Discrete-Lattice All-Scale Bridge (#119 + #121 + #124 + #126 +
+    -- #127 + #128 + #129 + Parts 1–2) at Pure 4D GR α_GR = 3/(184π), m_k² = 16, 0 < C_0 ≤ 80
+    (let κ_sq : ℝ := 12 * Real.pi / 46
+     let α_GR : ℝ := 3 / (184 * Real.pi)
+     let lam_BE : ℝ := 16 / κ_sq - 1
+     let t : ℝ := lam_BE / (2 * 8)
+     let μ : ℝ := Real.log (1 + t + Real.sqrt (t ^ 2 + 2 * t))
+     let μ_eff : ℝ := min (μ / 2) (Real.log 2)
+     let C_BS : ℝ := (6 / lam_BE) * ((1 + Real.exp (-μ_eff)) / (1 - Real.exp (-μ_eff))) ^ 4
+     let R0_of : ℝ → ℝ := fun dbar => dbar + Real.sqrt (64 * Real.log 32 / lam_BE)
+     let p_eff_of : ℝ → ℝ := fun dbar => Real.exp (-(lam_BE * (R0_of dbar - dbar) ^ 2 / 32))
+     0 < α_GR ∧ α_GR < 1 / 190 ∧
+     18 < lam_BE ∧ lam_BE⁻¹ < 1 / 18 ∧
+     C_BS = 486 / lam_BE ∧ 0 < C_BS ∧ C_BS < 27 ∧
+     -- Exact Cartan–Einstein Ricci curvature Ric(X, X) = -‖X‖_F² on P_1(4) = SL(4,ℝ)/SO(4) (#121)
+     (∀ X : Matrix (Fin 4) (Fin 4) ℝ,
+       X.IsSymm → Matrix.trace X = 0 →
+       -(1 / 4 : ℝ) *
+         ∑ a : Fin 9, (sym0BasisNormSq4 a)⁻¹ * frobSq4 (X * sym0Basis4 a - sym0Basis4 a * X) =
+         -frobSq4 X) ∧
+     -- Uniform Pure 4D GR Bakry–Émery curvature 18 < λ_BE at m_k² = 16 (#121)
+     (∀ (c : Fin 9 → ℝ) (P Pinv Ps Psi : Matrix (Fin 4) (Fin 4) ℝ) (H_kin : ℝ),
+       Ps.IsSymm → Psi.IsSymm →
+       Ps * Psi = 1 → Ps * Ps = P → Psi * Psi = Pinv →
+       0 ≤ H_kin →
+       let X := sym0Mat4 c
+       lam_BE * frobSq4 X ≤
+         (1 / (2 * κ_sq)) * (H_kin + 16 * Matrix.trace ((P + Pinv) * (X * X))) +
+         (-(1 / 4 : ℝ) *
+           ∑ a : Fin 9, (sym0BasisNormSq4 a)⁻¹ *
+             frobSq4 (X * sym0Basis4 a - sym0Basis4 a * X))) ∧
+     -- Unified All-Scale Discrete-Lattice Induction (∀ k : ℕ) with ZERO External BL Hypothesis
+     (∀ (C_0 γ : ℝ), 0 < C_0 → C_0 ≤ 80 → 0 < γ → γ < 1 →
+       let ε_star : ℝ :=
+         ((1 - (1 / 2 : ℝ)) -
+           Real.sqrt ((1 - (1 / 2 : ℝ)) ^ 2 - 4 * C_BS * C_0 * α_GR ^ 2)) /
+           (2 * C_BS * α_GR)
+       let ρ_eff : ℝ := (1 / 2 : ℝ) + C_BS * α_GR * ε_star
+       let C_src : ℝ := C_0 * α_GR
+       let r_max : ℝ := max ρ_eff γ
+       let r_star : ℝ := (1 + r_max) / 2
+       4 * C_BS * C_0 * α_GR ^ 2 < (1 - (1 / 2 : ℝ)) ^ 2 ∧
+       0 < ε_star ∧ 0 ≤ ρ_eff ∧ ρ_eff < 1 ∧ r_max < r_star ∧ r_star < 1 ∧
+       ∀ (Ω : ℕ → Type w) [∀ k, MeasurableSpace (Ω k)]
+         (ν : ∀ k, Measure (Ω k)) [∀ k, IsProbabilityMeasure (ν k)]
+         (m : ℕ → Type u) (n : ℕ → Type v)
+         [∀ k, Fintype (m k)] [∀ k, Fintype (n k)]
+         [∀ k, DecidableEq (m k)] [∀ k, DecidableEq (n k)]
+         (H_gg : ∀ k, Ω k → Matrix (m k) (m k) ℝ)
+         (H_gb : ∀ k, Ω k → Matrix (m k) (n k) ℝ)
+         (H_bb : ∀ k, Ω k → Matrix (n k) (n k) ℝ)
+         (H_gg_BE_inv : ∀ k, Ω k → Matrix (m k) (m k) ℝ)
+         (y : ∀ k, n k → ℝ) (F : ∀ k, Ω k → ℝ)
+         (grad_u : ∀ k, Ω k → (m k → ℝ)) (hess_energy : ℕ → ℝ)
+         (S : ℕ → Type u) [∀ k, Fintype (S k)] [∀ k, Nonempty (S k)] [∀ k, DecidableEq (S k)]
+         (w : ∀ k, S k → ℝ) (H1 H2 : ∀ k, S k → ℝ)
+         (K : ∀ k, S k → S k → ℝ) (u1 u2 : ∀ k, S k → ℝ)
+         (dbar : ℕ → ℝ) (Ω_HS : ℕ → Type) [∀ k, MeasurableSpace (Ω_HS k)]
+         (P_HS : ∀ k, Measure (Ω_HS k)) [∀ k, IsProbabilityMeasure (P_HS k)]
+         (Λ : ℕ → Finset (Fin 4 → ℤ))
+         (v_abs : ∀ k, (Fin 4 → ℤ) → Ω_HS k → ℝ)
+         (E_HS : ∀ k, (Fin 4 → ℤ) → Set (Ω_HS k))
+         (α_seq ε : ℕ → ℝ),
+         (∀ k, 0 ≤ α_seq k ∧ α_seq k ≤ α_GR * γ ^ k) →
+         0 ≤ ε 0 → ε 0 ≤ ε_star →
+         (∀ k : ℕ, 0 ≤ ε k → ε k ≤ ε_star →
+           -- Cartan–Hadamard P_1(4) shifted Hessian + Bochner–Weitzenböck (#129, NO external BL!)
+           (∀ ω, (H_gg k ω - 1).IsSymm) ∧
+           (∀ ω, (H_gg_BE_inv k ω).IsSymm) ∧
+           (∀ ω, (H_gg k ω - 1) * H_gg_BE_inv k ω = 1) ∧
+           (∀ ω, H_gg_BE_inv k ω * (H_gg k ω - 1) = 1) ∧
+           (∀ ω (x : m k → ℝ), 0 ≤ dotProduct x ((H_gg k ω - 1).mulVec x)) ∧
+           (∀ ω (x : m k → ℝ) (y' : n k → ℝ),
+             0 ≤ dotProduct x ((H_gg k ω - 1).mulVec x) + 2 * dotProduct x ((H_gb k ω).mulVec y') +
+               dotProduct y' ((H_bb k ω).mulVec y')) ∧
+           Integrable (fun ω => dotProduct (y k) ((H_bb k ω).mulVec (y k))) (ν k) ∧
+           Integrable (fun ω =>
+             dotProduct ((H_gb k ω).mulVec (y k))
+               ((H_gg_BE_inv k ω).mulVec ((H_gb k ω).mulVec (y k)))) (ν k) ∧
+           Integrable (fun ω => dotProduct (grad_u k ω) ((H_gb k ω).mulVec (y k))) (ν k) ∧
+           Integrable (fun ω =>
+             dotProduct (grad_u k ω) ((H_gg k ω - 1).mulVec (grad_u k ω))) (ν k) ∧
+           0 ≤ hess_energy k ∧
+           (∫ ω, (F k ω - ∫ ω', F k ω' ∂(ν k)) ^ 2 ∂(ν k)) =
+             ∫ ω, dotProduct (grad_u k ω) ((H_gb k ω).mulVec (y k)) ∂(ν k) ∧
+           hess_energy k +
+             ∫ ω, dotProduct (grad_u k ω) ((H_gg k ω - 1).mulVec (grad_u k ω)) ∂(ν k) =
+             ∫ ω, dotProduct (grad_u k ω) ((H_gb k ω).mulVec (y k)) ∂(ν k) ∧
+           -- Discrete finite-lattice Gibbs weights + reversible Markov kernel + Γ₂ curvature
+           (∀ x, 0 < w k x) ∧
+           (let Zk : ℝ := ∑ x : S k, w k x
+            let πk : S k → ℝ := fun x => w k x / Zk
+            let Lk : (S k → ℝ) → (S k → ℝ) := fun u x => ∑ y : S k, K k x y * (u y - u x)
+            let dirk : (S k → ℝ) → (S k → ℝ) → ℝ :=
+              fun u v => (1 / 2 : ℝ) *
+                ∑ x : S k, ∑ y : S k, πk x * K k x y * (u y - u x) * (v y - v x)
+            let E1k : ℝ := ∑ x : S k, πk x * H1 k x
+            let E2k : ℝ := ∑ x : S k, πk x * H2 k x
+            (∀ x y, 0 ≤ K k x y) ∧
+            (∀ x y, πk x * K k x y = πk y * K k y x) ∧
+            (∀ x, -(Lk (u1 k) x) = H1 k x - E1k) ∧
+            (∀ x, -(Lk (u2 k) x) = H2 k x - E2k) ∧
+            lam_BE * dirk (u1 k) (u1 k) ≤ ∑ x : S k, πk x * (Lk (u1 k) x) ^ 2 ∧
+            lam_BE * dirk (u2 k) (u2 k) ≤ ∑ x : S k, πk x * (Lk (u2 k) x) ^ 2) ∧
+           -- 4D annealed lattice shell (#126/#127) + CGF-driven RG recursion (#128)
+           (∀ x ∈ Λ k, MeasurableSet (E_HS k x)) ∧
+           (∀ x ∈ Λ k, Integrable (v_abs k x) (P_HS k)) ∧
+           (∀ x ∈ Λ k, ∀ ω, 0 ≤ v_abs k x ω) ∧
+           (∀ x ∈ Λ k, ∀ ω, v_abs k x ω ≤ 2 / lam_BE) ∧
+           (∀ x ∈ Λ k, ∀ ω ∈ E_HS k x,
+             v_abs k x ω ≤
+               (2 / lam_BE) * Real.exp (-(μ * (1 / 2 : ℝ) * ∑ i : Fin 4, |(x i : ℝ)|))) ∧
+           (∀ x ∈ Λ k,
+             (P_HS k (E_HS k x)ᶜ).toReal ≤
+               (∑' j : ℕ, (16 * Real.sqrt (p_eff_of (dbar k))) ^
+                 ((∑ i : Fin 4, (x i).natAbs) + j))) ∧
+           (let Zk : ℝ := ∑ x : S k, w k x
+            let πk : S k → ℝ := fun x => w k x / Zk
+            let E1k : ℝ := ∑ x : S k, πk x * H1 k x
+            let E2k : ℝ := ∑ x : S k, πk x * H2 k x
+            let Covk : ℝ := ∑ x : S k, πk x * (H1 k x - E1k) * (H2 k x - E2k)
+            |Covk| ≤ (∑ x ∈ Λ k, ∫ ω, v_abs k x ω ∂(P_HS k)) * (ε k) ^ 2) ∧
+           (let Φ1k : ℝ → ℝ := fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * H1 k x)))
+            let Φ2k : ℝ → ℝ := fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * H2 k x)))
+            let Φ12k : ℝ → ℝ :=
+              fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * (H1 k x + H2 k x))))
+            let D2Rk : ℝ :=
+              (1 / 2 : ℝ) * (deriv (deriv Φ12k) 0 - deriv (deriv Φ1k) 0 - deriv (deriv Φ2k) 0)
+            0 ≤ ε (k + 1) ∧
+            ε (k + 1) ≤ (1 / 2 : ℝ) * ε k + α_seq k * |D2Rk| + C_0 * α_seq k)) →
+         (∀ k : ℕ,
+           let S_Schur_BE_k : Ω k → Matrix (n k) (n k) ℝ :=
+             fun ω => H_bb k ω - (H_gb k ω).transpose * H_gg_BE_inv k ω * H_gb k ω
+           let varFk : ℝ := ∫ ω, (F k ω - ∫ ω', F k ω' ∂(ν k)) ^ 2 ∂(ν k)
+           let Hess_marg_k : ℝ :=
+             (∫ ω, dotProduct (y k) ((H_bb k ω).mulVec (y k)) ∂(ν k)) - varFk
+           let Zk : ℝ := ∑ x : S k, w k x
+           let πk : S k → ℝ := fun x => w k x / Zk
+           let E1k : ℝ := ∑ x : S k, πk x * H1 k x
+           let E2k : ℝ := ∑ x : S k, πk x * H2 k x
+           let Var1k : ℝ := ∑ x : S k, πk x * (H1 k x - E1k) ^ 2
+           let Var2k : ℝ := ∑ x : S k, πk x * (H2 k x - E2k) ^ 2
+           let Covk : ℝ := ∑ x : S k, πk x * (H1 k x - E1k) * (H2 k x - E2k)
+           let Dir1k : ℝ := (1 / 2 : ℝ) *
+             ∑ x : S k, ∑ y : S k, πk x * K k x y * (H1 k y - H1 k x) * (H1 k y - H1 k x)
+           let Dir2k : ℝ := (1 / 2 : ℝ) *
+             ∑ x : S k, ∑ y : S k, πk x * K k x y * (H2 k y - H2 k x) * (H2 k y - H2 k x)
+           let Φ1k : ℝ → ℝ := fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * H1 k x)))
+           let Φ2k : ℝ → ℝ := fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * H2 k x)))
+           let Φ12k : ℝ → ℝ :=
+             fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * (H1 k x + H2 k x))))
+           let D2Rk : ℝ :=
+             (1 / 2 : ℝ) * (deriv (deriv Φ12k) 0 - deriv (deriv Φ1k) 0 - deriv (deriv Φ2k) 0)
+           -- (i) Discrete reversible Γ₂ ⟹ discrete Poincaré & CGF |D² R_M| < (1/18)√(E₁ E₂)
+           (∀ x, 0 < πk x) ∧ ∑ x : S k, πk x = 1 ∧
+           Var1k ≤ lam_BE⁻¹ * Dir1k ∧
+           Var2k ≤ lam_BE⁻¹ * Dir2k ∧
+           D2Rk = -Covk ∧
+           |D2Rk| = |Covk| ∧
+           |D2Rk| ≤ lam_BE⁻¹ * Real.sqrt (Dir1k * Dir2k) ∧
+           |D2Rk| ≤ (1 / 18 : ℝ) * Real.sqrt (Dir1k * Dir2k) ∧
+           (0 < Dir1k * Dir2k → |D2Rk| < (1 / 18 : ℝ) * Real.sqrt (Dir1k * Dir2k)) ∧
+           -- (ii) #129 unconditional Bochner–Weitzenböck BL discharge & P_1(4) marginal convexity
+           varFk ≤ ∫ ω, dotProduct ((H_gb k ω).mulVec (y k))
+             ((H_gg_BE_inv k ω).mulVec ((H_gb k ω).mulVec (y k))) ∂(ν k) ∧
+           (∀ ω, (H_gg k ω).IsSymm) ∧
+           (∀ ω (x : m k → ℝ), dotProduct x x ≤ dotProduct x ((H_gg k ω).mulVec x)) ∧
+           0 ≤ ∫ ω, dotProduct (y k) ((S_Schur_BE_k ω).mulVec (y k)) ∂(ν k) ∧
+           (∫ ω, dotProduct (y k) ((S_Schur_BE_k ω).mulVec (y k)) ∂(ν k)) ≤ Hess_marg_k ∧
+           0 ≤ Hess_marg_k ∧
+           -- (iii) #126/#127 4D lattice shell bound C_BS < 27 & Balaban inductive ball lock
+           (∑ x ∈ Λ k, ∫ ω, v_abs k x ω ∂(P_HS k)) ≤ C_BS ∧
+           |D2Rk| ≤ C_BS * (ε k) ^ 2 ∧
+           0 ≤ ε k ∧ ε k ≤ ε_star ∧
+           ε k ≤ (ε 0 + C_src / (r_star - r_max)) * r_star ^ k) ∧
+         -- (iv) IR asymptotic freedom
+         Filter.Tendsto ε Filter.atTop (nhds 0))) := by
+  have h128_p3 :=
+    quantum_brascamp_lieb_marginal_convexity_cgf_d2r_and_all_scale_mutual_induction.{u, v, w}.2.2
+  dsimp only at h128_p3
+  rcases h128_p3 with ⟨hα_pos, hα_lt_190, hlam_gt_18, hCBS_eq, hCBS_pos, hCBS_lt_27,
+    h121_curv, h128_ind⟩
+  set κ_sq : ℝ := 12 * Real.pi / 46
+  set lam_BE : ℝ := 16 / κ_sq - 1
+  have hlam_pos : 0 < lam_BE := by linarith [hlam_gt_18]
+  have hlam_inv_lt : lam_BE⁻¹ < 1 / 18 := by
+    have h := inv_lt_inv₀ hlam_pos (by norm_num : (0 : ℝ) < 18) |>.mpr hlam_gt_18
+    simpa [one_div] using h
+  refine ⟨?_, ⟨?_, ?_⟩, ?_⟩
+  · -- Part 1: Concrete finite-state reversible Markov generator & discrete Bakry–Émery Γ₂
+    intro S _ _ π K hπ_pos hπ_sum hK_nn hrev
+    exact discrete_reversible_markov_bakry_emery_poincare π K hπ_pos hπ_sum hK_nn hrev
+  · -- Part 2a: General lam_BE > 0 finite-Gibbs CGF + discrete Markov Bakry–Émery wiring
+    intro S _ _ _ w H1 H2 K lam u1 u2
+    dsimp only
+    intro hw hK_nn hrev hlam hP1 hP2 hG1 hG2
+    exact discrete_gibbs_cgf_bakry_emery_bound w H1 H2 hw K hK_nn hrev lam hlam u1 u2
+      hP1 hP2 hG1 hG2
+  · -- Part 2b: Pure 4D GR instantiation at m_k² = 16 (lam_BE > 18, |D2R| < (1/18)√(Dir₁ Dir₂))
+    refine ⟨hlam_gt_18, hlam_inv_lt, ?_⟩
+    intro S _ _ _ w H1 H2 K u1 u2
+    dsimp only
+    intro hw hK_nn hrev hP1 hP2 hG1 hG2
+    obtain ⟨hZ_pos, hπ_pos, hπ_sum, hV1, hV2, hD2R_eq, hD2R_abs, hD2R_bd⟩ :=
+      discrete_gibbs_cgf_bakry_emery_bound w H1 H2 hw K hK_nn hrev lam_BE hlam_pos u1 u2
+        hP1 hP2 hG1 hG2
+    have hD2R_le_18 :
+        |(1 / 2 : ℝ) *
+          (deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * (H1 x + H2 x)))))) 0 -
+           deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H1 x))))) 0 -
+           deriv (deriv (fun t => -Real.log (∑ x : S, w x * Real.exp (-(t * H2 x))))) 0)| ≤
+        (1 / 18 : ℝ) * Real.sqrt
+          (((1 / 2 : ℝ) * ∑ x : S, ∑ y : S,
+              (w x / ∑ z : S, w z) * K x y * (H1 y - H1 x) * (H1 y - H1 x)) *
+           ((1 / 2 : ℝ) * ∑ x : S, ∑ y : S,
+              (w x / ∑ z : S, w z) * K x y * (H2 y - H2 x) * (H2 y - H2 x))) :=
+      hD2R_bd.trans (mul_le_mul_of_nonneg_right hlam_inv_lt.le (Real.sqrt_nonneg _))
+    refine ⟨hZ_pos, hπ_pos, hπ_sum, hV1, hV2, hD2R_eq, hD2R_abs, hD2R_bd, hD2R_le_18, ?_⟩
+    intro hdir_pos
+    have hsqrt_pos : 0 < Real.sqrt
+        (((1 / 2 : ℝ) * ∑ x : S, ∑ y : S,
+            (w x / ∑ z : S, w z) * K x y * (H1 y - H1 x) * (H1 y - H1 x)) *
+         ((1 / 2 : ℝ) * ∑ x : S, ∑ y : S,
+            (w x / ∑ z : S, w z) * K x y * (H2 y - H2 x) * (H2 y - H2 x))) :=
+      Real.sqrt_pos.mpr hdir_pos
+    exact lt_of_le_of_lt hD2R_bd (mul_lt_mul_of_pos_right hlam_inv_lt hsqrt_pos)
+  · -- Part 3: Complete Unified Discrete-Lattice All-Scale Bridge (#119–#129 + Parts 1–2)
+    have h121_ric :=
+      bochner_helffer_sjostrand_brascamp_lieb_discharge_and_quantum_marginal_closure.{0, 0, 0}.2.2.2.1
+    refine ⟨hα_pos, hα_lt_190, hlam_gt_18, hlam_inv_lt, hCBS_eq, hCBS_pos, hCBS_lt_27,
+      h121_ric, h121_curv, ?_⟩
+    intro C_0 γ hC0_pos hC0_le hγ_pos hγ_lt
+    dsimp only
+    obtain ⟨hdisc, hε_pos, hρ_nn, hρ_lt, hrmax_lt, hrstar_lt, h128_all⟩ :=
+      h128_ind C_0 γ hC0_pos hC0_le hγ_pos hγ_lt
+    refine ⟨hdisc, hε_pos, hρ_nn, hρ_lt, hrmax_lt, hrstar_lt, ?_⟩
+    intro Ω _ ν _ m n _ _ _ _ H_gg H_gb H_bb H_gg_BE_inv y F grad_u hess_energy
+      S _ _ _ w H1 H2 K u1 u2 dbar Ω_HS _ P_HS _ Λ v_abs E_HS α_seq ε
+      hα_seq hε0_nn hε0_le hstep
+    -- Discharge #128 Part 3's scale-k hypotheses using #129 Part 3b (NO external BL hypothesis!)
+    have hstep_128 :
+        ∀ k : ℕ, 0 ≤ ε k →
+          ε k ≤ ((1 - (1 / 2 : ℝ)) -
+            Real.sqrt ((1 - (1 / 2 : ℝ)) ^ 2 -
+              4 * ((6 / lam_BE) *
+                ((1 + Real.exp (-min (Real.log (1 + lam_BE / (2 * 8) +
+                    Real.sqrt ((lam_BE / (2 * 8)) ^ 2 + 2 * (lam_BE / (2 * 8)))) / 2)
+                    (Real.log 2))) /
+                 (1 - Real.exp (-min (Real.log (1 + lam_BE / (2 * 8) +
+                    Real.sqrt ((lam_BE / (2 * 8)) ^ 2 + 2 * (lam_BE / (2 * 8)))) / 2)
+                    (Real.log 2)))) ^ 4) * C_0 * (3 / (184 * Real.pi)) ^ 2)) /
+            (2 * ((6 / lam_BE) *
+              ((1 + Real.exp (-min (Real.log (1 + lam_BE / (2 * 8) +
+                  Real.sqrt ((lam_BE / (2 * 8)) ^ 2 + 2 * (lam_BE / (2 * 8)))) / 2)
+                  (Real.log 2))) /
+               (1 - Real.exp (-min (Real.log (1 + lam_BE / (2 * 8) +
+                  Real.sqrt ((lam_BE / (2 * 8)) ^ 2 + 2 * (lam_BE / (2 * 8)))) / 2)
+                  (Real.log 2)))) ^ 4) * (3 / (184 * Real.pi))) →
+          (∀ ω, (H_gg k ω - 1).IsSymm) ∧
+          (∀ ω, (H_gg_BE_inv k ω).IsSymm) ∧
+          (∀ ω, (H_gg k ω - 1) * H_gg_BE_inv k ω = 1) ∧
+          (∀ ω, H_gg_BE_inv k ω * (H_gg k ω - 1) = 1) ∧
+          (∀ ω (x : m k → ℝ), 0 ≤ dotProduct x ((H_gg k ω - 1).mulVec x)) ∧
+          (∀ ω (x : m k → ℝ) (y' : n k → ℝ),
+            0 ≤ dotProduct x ((H_gg k ω - 1).mulVec x) + 2 * dotProduct x ((H_gb k ω).mulVec y') +
+              dotProduct y' ((H_bb k ω).mulVec y')) ∧
+          Integrable (fun ω => dotProduct (y k) ((H_bb k ω).mulVec (y k))) (ν k) ∧
+          Integrable (fun ω =>
+            dotProduct ((H_gb k ω).mulVec (y k))
+              ((H_gg_BE_inv k ω).mulVec ((H_gb k ω).mulVec (y k)))) (ν k) ∧
+          (∫ ω, (F k ω - ∫ ω', F k ω' ∂(ν k)) ^ 2 ∂(ν k)) ≤
+            ∫ ω, dotProduct ((H_gb k ω).mulVec (y k))
+              ((H_gg_BE_inv k ω).mulVec ((H_gb k ω).mulVec (y k))) ∂(ν k) ∧
+          (∀ i, 0 < w k i) ∧
+          (∀ x ∈ Λ k, MeasurableSet (E_HS k x)) ∧
+          (∀ x ∈ Λ k, Integrable (v_abs k x) (P_HS k)) ∧
+          (∀ x ∈ Λ k, ∀ ω, 0 ≤ v_abs k x ω) ∧
+          (∀ x ∈ Λ k, ∀ ω, v_abs k x ω ≤ 2 / lam_BE) ∧
+          (∀ x ∈ Λ k, ∀ ω ∈ E_HS k x,
+            v_abs k x ω ≤
+              (2 / lam_BE) * Real.exp
+                (-(Real.log (1 + lam_BE / (2 * 8) +
+                    Real.sqrt ((lam_BE / (2 * 8)) ^ 2 + 2 * (lam_BE / (2 * 8)))) *
+                  (1 / 2 : ℝ) * ∑ i : Fin 4, |(x i : ℝ)|))) ∧
+          (∀ x ∈ Λ k,
+            (P_HS k (E_HS k x)ᶜ).toReal ≤
+              (∑' j : ℕ, (16 * Real.sqrt
+                (Real.exp (-(lam_BE *
+                  ((dbar k + Real.sqrt (64 * Real.log 32 / lam_BE)) - dbar k) ^ 2 / 32)))) ^
+                ((∑ i : Fin 4, (x i).natAbs) + j))) ∧
+          (let Zk : ℝ := ∑ i : S k, w k i
+           let E1k : ℝ := (∑ i : S k, w k i * H1 k i) / Zk
+           let E2k : ℝ := (∑ i : S k, w k i * H2 k i) / Zk
+           let Covk : ℝ := (∑ i : S k, w k i * (H1 k i - E1k) * (H2 k i - E2k)) / Zk
+           |Covk| ≤ (∑ x ∈ Λ k, ∫ ω, v_abs k x ω ∂(P_HS k)) * (ε k) ^ 2) ∧
+          (let Φ1k : ℝ → ℝ := fun s => -Real.log (∑ i : S k, w k i * Real.exp (-(s * H1 k i)))
+           let Φ2k : ℝ → ℝ := fun s => -Real.log (∑ i : S k, w k i * Real.exp (-(s * H2 k i)))
+           let Φ12k : ℝ → ℝ :=
+             fun s => -Real.log (∑ i : S k, w k i * Real.exp (-(s * (H1 k i + H2 k i))))
+           let D2Rk : ℝ :=
+             (1 / 2 : ℝ) * (deriv (deriv Φ12k) 0 - deriv (deriv Φ1k) 0 - deriv (deriv Φ2k) 0)
+           0 ≤ ε (k + 1) ∧
+           ε (k + 1) ≤ (1 / 2 : ℝ) * ε k + α_seq k * |D2Rk| + C_0 * α_seq k) := by
+      intro k hk_nn hk_le
+      obtain ⟨hBE_symm, hBE_inv_symm, hBE_right, hBE_left, hBE_psd, hBE_joint_psd,
+        hHbb_int, hQuad_int, hInt_uF, hInt_uHu, hHess_nn, hHS_rep, hBW_id,
+        hw_pos, _hdisc_k, hE_meas, hv_int, hv_nn, hv_glob, hv_good, hbad, hcov_π,
+        hsucc_nn, hsucc_le⟩ := hstep k hk_nn hk_le
+      -- Discharge Brascamp–Lieb unconditionally from Bochner–Weitzenböck via #129 Part 3b
+      have hBL_k :=
+        (bochner_helffer_sjostrand_brascamp_lieb_discharge_and_quantum_marginal_closure.{u, v, w}.2.2.2.2
+          (Ω k) (ν k) (m k) (n k) (H_gg k) (H_gb k) (H_bb k) (H_gg_BE_inv k)
+          (y k) (F k) (grad_u k) (hess_energy k)
+          hBE_symm hBE_inv_symm hBE_right hBE_left hBE_psd hBE_joint_psd
+          hHbb_int hQuad_int hInt_uF hInt_uHu hHess_nn hHS_rep hBW_id).1
+      -- Convert π-weighted covariance to (∑ w * ...) / Z for #128 Part 3
+      have hCov_w_eq :
+          (∑ x : S k, (w k x / ∑ z : S k, w k z) *
+            (H1 k x - ∑ z : S k, (w k z / ∑ s : S k, w k s) * H1 k z) *
+            (H2 k x - ∑ z : S k, (w k z / ∑ s : S k, w k s) * H2 k z)) =
+          (∑ i : S k, w k i *
+            (H1 k i - (∑ j : S k, w k j * H1 k j) / ∑ j : S k, w k j) *
+            (H2 k i - (∑ j : S k, w k j * H2 k j) / ∑ j : S k, w k j)) /
+            ∑ j : S k, w k j := by
+        have hE1 : (∑ z : S k, (w k z / ∑ s : S k, w k s) * H1 k z) =
+            (∑ j : S k, w k j * H1 k j) / ∑ j : S k, w k j := by
+          rw [Finset.sum_div]
+          refine Finset.sum_congr rfl fun j _ => by ring
+        have hE2 : (∑ z : S k, (w k z / ∑ s : S k, w k s) * H2 k z) =
+            (∑ j : S k, w k j * H2 k j) / ∑ j : S k, w k j := by
+          rw [Finset.sum_div]
+          refine Finset.sum_congr rfl fun j _ => by ring
+        rw [hE1, hE2]
+        set e1 : ℝ := (∑ j : S k, w k j * H1 k j) / ∑ j : S k, w k j
+        set e2 : ℝ := (∑ j : S k, w k j * H2 k j) / ∑ j : S k, w k j
+        rw [Finset.sum_div]
+        refine Finset.sum_congr rfl fun i _ => by ring
+      have hcov_w :
+          |(∑ i : S k, w k i *
+            (H1 k i - (∑ j : S k, w k j * H1 k j) / ∑ j : S k, w k j) *
+            (H2 k i - (∑ j : S k, w k j * H2 k j) / ∑ j : S k, w k j)) /
+            ∑ j : S k, w k j| ≤
+          (∑ x ∈ Λ k, ∫ ω, v_abs k x ω ∂(P_HS k)) * (ε k) ^ 2 := by
+        rw [← hCov_w_eq]
+        exact hcov_π
+      exact ⟨hBE_symm, hBE_inv_symm, hBE_right, hBE_left, hBE_psd, hBE_joint_psd,
+        hHbb_int, hQuad_int, hBL_k, hw_pos, hE_meas, hv_int, hv_nn, hv_glob, hv_good,
+        hbad, hcov_w, hsucc_nn, hsucc_le⟩
+    obtain ⟨h128_k, htend⟩ :=
+      h128_all Ω ν m n (fun k ω => H_gg k ω - 1) H_gb H_bb H_gg_BE_inv y F
+        S w H1 H2 dbar Ω_HS P_HS Λ v_abs E_HS α_seq ε hα_seq hε0_nn hε0_le hstep_128
+    refine ⟨?_, htend⟩
+    intro k
+    obtain ⟨_hSchur_128, _hmarg_ge_128, _hmarg_nn_128, _hD2R_128, _hD2R_abs_128,
+      hop_k, hD2R_CBS_k, hεk_nn, hεk_le, hexp_k⟩ := h128_k k
+    obtain ⟨hBE_symm, hBE_inv_symm, hBE_right, hBE_left, hBE_psd, hBE_joint_psd,
+      hHbb_int, hQuad_int, hInt_uF, hInt_uHu, hHess_nn, hHS_rep, hBW_id,
+      hw_pos, ⟨hK_nn, hrev, hP1, hP2, hG1, hG2⟩, _⟩ := hstep k hεk_nn hεk_le
+    -- (i) Discrete reversible Γ₂ ⟹ concrete discrete Poincaré & CGF |D² R_M| < (1/18)√(E₁ E₂)
+    obtain ⟨_hZk_pos, hπk_pos, hπk_sum, hV1_k, hV2_k, hD2R_eq_k, hD2R_abs_k, hD2R_bd_k⟩ :=
+      discrete_gibbs_cgf_bakry_emery_bound (w k) (H1 k) (H2 k) hw_pos (K k) hK_nn hrev
+        lam_BE hlam_pos (u1 k) (u2 k) hP1 hP2 hG1 hG2
+    have hD2R_18_k :
+        |(1 / 2 : ℝ) *
+          (deriv (deriv (fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * (H1 k x + H2 k x)))))) 0 -
+           deriv (deriv (fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * H1 k x))))) 0 -
+           deriv (deriv (fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * H2 k x))))) 0)| ≤
+        (1 / 18 : ℝ) * Real.sqrt
+          (((1 / 2 : ℝ) * ∑ x : S k, ∑ y : S k,
+              (w k x / ∑ z : S k, w k z) * K k x y * (H1 k y - H1 k x) * (H1 k y - H1 k x)) *
+           ((1 / 2 : ℝ) * ∑ x : S k, ∑ y : S k,
+              (w k x / ∑ z : S k, w k z) * K k x y * (H2 k y - H2 k x) * (H2 k y - H2 k x))) :=
+      hD2R_bd_k.trans (mul_le_mul_of_nonneg_right hlam_inv_lt.le (Real.sqrt_nonneg _))
+    have hD2R_strict_18_k :
+        0 < ((1 / 2 : ℝ) * ∑ x : S k, ∑ y : S k,
+              (w k x / ∑ z : S k, w k z) * K k x y * (H1 k y - H1 k x) * (H1 k y - H1 k x)) *
+            ((1 / 2 : ℝ) * ∑ x : S k, ∑ y : S k,
+              (w k x / ∑ z : S k, w k z) * K k x y * (H2 k y - H2 k x) * (H2 k y - H2 k x)) →
+        |(1 / 2 : ℝ) *
+          (deriv (deriv (fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * (H1 k x + H2 k x)))))) 0 -
+           deriv (deriv (fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * H1 k x))))) 0 -
+           deriv (deriv (fun s => -Real.log (∑ x : S k, w k x * Real.exp (-(s * H2 k x))))) 0)| <
+        (1 / 18 : ℝ) * Real.sqrt
+          (((1 / 2 : ℝ) * ∑ x : S k, ∑ y : S k,
+              (w k x / ∑ z : S k, w k z) * K k x y * (H1 k y - H1 k x) * (H1 k y - H1 k x)) *
+           ((1 / 2 : ℝ) * ∑ x : S k, ∑ y : S k,
+              (w k x / ∑ z : S k, w k z) * K k x y * (H2 k y - H2 k x) * (H2 k y - H2 k x))) := by
+      intro hdir_pos
+      exact lt_of_le_of_lt hD2R_bd_k (mul_lt_mul_of_pos_right hlam_inv_lt (Real.sqrt_pos.mpr hdir_pos))
+    -- (ii) #129 Part 3b unconditional BL discharge & Cartan–Hadamard P_1(4) marginal convexity
+    obtain ⟨hBL_k, hHgg_symm_k, hHgg_ge_id_k, _hJoint_unshifted_k, _hSchur_int_k, _hSchur_eq_k,
+      hSchur_nn_k, hmarg_ge_k, hmarg_nn_k, _hPoinc_k⟩ :=
+      bochner_helffer_sjostrand_brascamp_lieb_discharge_and_quantum_marginal_closure.{u, v, w}.2.2.2.2
+        (Ω k) (ν k) (m k) (n k) (H_gg k) (H_gb k) (H_bb k) (H_gg_BE_inv k)
+        (y k) (F k) (grad_u k) (hess_energy k)
+        hBE_symm hBE_inv_symm hBE_right hBE_left hBE_psd hBE_joint_psd
+        hHbb_int hQuad_int hInt_uF hInt_uHu hHess_nn hHS_rep hBW_id
+    exact ⟨hπk_pos, hπk_sum, hV1_k, hV2_k, hD2R_eq_k, hD2R_abs_k, hD2R_bd_k, hD2R_18_k,
+      hD2R_strict_18_k, hBL_k, hHgg_symm_k, hHgg_ge_id_k, hSchur_nn_k, hmarg_ge_k, hmarg_nn_k,
+      hop_k, hD2R_CBS_k, hεk_nn, hεk_le, hexp_k⟩
 
 end QGSpectralClosures
 

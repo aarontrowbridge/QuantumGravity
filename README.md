@@ -11,7 +11,7 @@
 
 `127 / 127` Lean 4 proofs (`28` shared + `99` QG-specific) · `0` `sorry` · `61` pure-NumPy audits · `26` vector PDFs · [Read Monograph (v35, 71 pp.)](paper/qg_spectral_closures_v35.pdf)
 
-**Author:** Aaron Trowbridge (Independent Researcher, Brooklyn, NY) · Companion repos: [`CausalSpectralClosures`](https://github.com/aarontrowbridge/CausalSpectralClosures) · [`ImpurityComplexity`](https://github.com/aarontrowbridge/ImpurityComplexity) · [`YangMills`](https://github.com/aarontrowbridge/YangMills)
+**Author:** Aaron Trowbridge (Independent Researcher, Brooklyn, NY) · **Suite:** [`CausalSpectralClosures`](https://github.com/aarontrowbridge/CausalSpectralClosures) · [`ImpurityComplexity`](https://github.com/aarontrowbridge/ImpurityComplexity) ([arXiv:2612.39674](https://arxiv.org/abs/2612.39674)) · [`YangMills`](https://github.com/aarontrowbridge/YangMills)
 
 ---
 

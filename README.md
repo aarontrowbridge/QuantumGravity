@@ -7,7 +7,7 @@
 [![Code License](https://img.shields.io/badge/Code-PolyForm%20NC%201.0.0-6D3B8E.svg)](LICENSE-CODE)
 [![Paper License](https://img.shields.io/badge/Paper-CC%20BY--NC--SA%204.0-C87A14.svg)](LICENSE-PAPER)
 
-> **Manuscript:** [paper/qg_spectral_closures_v30.pdf](paper/qg_spectral_closures_v30.pdf) (68 pages, 26 vector figures: 4 main-body conceptual schematics + 22 quantitative appendix master figures)
+> **Manuscript:** [paper/qg_spectral_closures_v31.pdf](paper/qg_spectral_closures_v31.pdf) (68 pages, 26 vector figures: 4 main-body conceptual schematics + 22 quantitative appendix master figures)
 > **Author:** Aaron Trowbridge — Independent Researcher, Brooklyn, NY (December 2026)
 
 ---
@@ -58,7 +58,7 @@ Every formal claim in the manuscript is organized across Sections 2–7 and Appe
 
 ---
 
-## Frontier & Flagship Closures in v30 (Tracks 52–58, Lean #104–#119, Figs. Main 1–4 & 21–22)
+## Frontier & Flagship Closures in v31 (Tracks 52–58, Lean #104–#119, Figs. Main 1–4 & 21–22)
 
 Version 30 completes the flagship release with four new machine-checked structural closures (**#116–#119**) on top of the five frontier closures (**#104–#115**), bringing the suite to **119 / 119** Lean 4 theorems (zero `sorry`) across a 68-page manuscript:
 
@@ -115,12 +115,12 @@ QuantumGravity/
 ├── LICENSE                       # Dual noncommercial license summary
 ├── LICENSE-CODE                  # PolyForm Noncommercial License 1.0.0
 ├── LICENSE-PAPER                 # CC BY-NC-SA 4.0
-├── CITATION.cff                  # Citation metadata (v30.0.0)
+├── CITATION.cff                  # Citation metadata (v31.0.0)
 ├── pyproject.toml                # Python package & dependency metadata
 ├── Makefile                      # Reproducible build & verification targets
 ├── paper/
-│   ├── qg_spectral_closures.tex      # Main manuscript LaTeX source (v30)
-│   ├── qg_spectral_closures_v30.pdf  # Compiled 68-page manuscript PDF
+│   ├── qg_spectral_closures.tex      # Main manuscript LaTeX source (v31)
+│   ├── qg_spectral_closures_v31.pdf  # Compiled 68-page manuscript PDF
 │   └── figures/                      # All 26 publication vector PDFs (4 main + 22 appendix)
 ├── numerics/
 │   ├── README.md                     # Complete index of all 57 tracks & 26 figure scripts

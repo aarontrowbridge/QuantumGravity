@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 LAKE ?= lake
 PAPER_DIR := paper
 PAPER_TEX := qg_spectral_closures.tex
-PAPER_JOB := qg_spectral_closures_v30
+PAPER_JOB := qg_spectral_closures_v31
 
 .PHONY: help lean figures paper verify clean
 
@@ -11,7 +11,7 @@ help:
 	@echo "Available targets:"
 	@echo "  make lean     - Build and verify all 119 Lean 4 proofs (0 sorry)"
 	@echo "  make figures  - Regenerate all 26 publication vector PDFs (4 main + 22 appendix) into paper/figures/"
-	@echo "  make paper    - Compile paper/qg_spectral_closures_v30.pdf (3 pdflatex passes)"
+	@echo "  make paper    - Compile paper/qg_spectral_closures_v31.pdf (3 pdflatex passes)"
 	@echo "  make verify   - Run path hygiene, Python syntax checks, figure smoke tests, and Lean verification"
 	@echo "  make clean    - Remove LaTeX auxiliary files, Python caches, and preview PNGs"
 

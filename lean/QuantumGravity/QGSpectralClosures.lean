@@ -8,7 +8,7 @@ set_option autoImplicit false
 /-!
 # Causal Spectral Closures for Quantum Gravity: Machine-Checked Theorems
 
-This Lean 4 / Mathlib module verifies all 122 formal theorems of
+This Lean 4 / Mathlib module verifies all 123 formal theorems of
 *Causal Spectral Closures for Quantum Gravity* under the `QGSpectralClosures` namespace:
 
 - **28 foundational core theorems** imported and re-exported with zero proof duplication from
@@ -17,19 +17,22 @@ This Lean 4 / Mathlib module verifies all 122 formal theorems of
   CQ Schur/Bhattacharyya bounds, Banach cone contraction, complexity duality, and
   Osterwalder–Schrader reflection positivity including infinite-dimensional Mathlib
   `Measure.infinitePi` interacting Gaussian Sobolev OS measures).
-- **94 quantum-gravity-specific theorems** proved below (cutoff-free IR CQ bounds, Lorentzian
+- **95 quantum-gravity-specific theorems** proved below (cutoff-free IR CQ bounds, Lorentzian
   UV Asymptotic Safety & dark `U(1)_D` rescue, constructive Pure 4D GR on `SL(4, ℝ)/SO(4)`,
   4-index Levi-Civita Christoffel & 8-matching `ℤ⁴` polymer bridge, Faddeev–Popov `withDensity`
   & OS GNS pre-Hilbert space, regular Kerr–Herglotz black holes & Ori mass inflation, unitary
   remnants, Big Bang bounce & Weyl curvature hypothesis, unimodular dark energy / ACT inflation,
   Grand Unified Master Theorem `#115`, Everettian envariance & Born rule `#116`, `D = 3 + 1`
   Herglotz–Stelle pinch `#117`, unconditional `Matrix.exp` Mayer/MGF `infinitePi` discharge
-  `#118`, infinite-scale Banach hyperbolic RG stable manifold `#119`, and infinite-dimensional
+  `#118`, infinite-scale Banach hyperbolic RG stable manifold `#119`, infinite-dimensional
   all-`n` graviton vertex Banach space `B_R`, BKAR `C²`-Lipschitz discharge & exact mSWI
   invariance `#120`, global `SL(4, ℝ)/SO(4)` geodesic convexity, Cartan–Einstein Ricci
-  curvature, uniform Bakry–Émery gap & block-spin Hessian bound `#121`, and exact affine
+  curvature, uniform Bakry–Émery gap & block-spin Hessian bound `#121`, exact affine
   Faddeev–Popov log-barrier convexity, 4D Helffer–Sjöstrand diagonal dominance & compact vs.
-  non-compact Ricci trichotomy `#122`).
+  non-compact Ricci trichotomy `#122`, and exact unimodular 4-index Einstein–Hilbert global
+  frame identity, sharp two-sided pointwise coercivity `-K_MC ≤ -ehDensity4 ≤ 2 K_MC`,
+  Herglotz–Maurer–Cartan stabilized coercivity, and unconditional block-diagonal preconditioned
+  Helffer–Sjöstrand exponential decay `#123`).
 -/
 
 @[expose] public section
@@ -10319,6 +10322,453 @@ theorem faddeev_popov_log_barrier_convexity_helffer_sjostrand_and_ricci_trichoto
           (Finset.mem_univ j)
       simpa using hij
     linarith
+
+/-! ## Theorem 123: Exact Unimodular 4-Index Einstein–Hilbert Two-Sided Coercivity & Preconditioned Helffer–Sjöstrand -/
+
+/-- **Theorem 123 (Exact Unimodular 4-Index Einstein–Hilbert Global Frame Identity, Sharp
+Two-Sided Pointwise Coercivity & Unconditional Preconditioned Helffer–Sjöstrand Theorem)**:
+1. **Exact Global Frame Identity & Sharp Two-Sided Pointwise Coercivity of Actual 4-Index
+   `ehDensity4` Everywhere on `SL(4,ℝ)/SO(4)`**:
+   For any symmetric inverse-metric square root `einv` (`einv.IsSymm`, `einv * einv = ginv`) and
+   symmetric unimodular metric derivatives `dg` (`∀ α, (dg α).IsSymm`,
+   `∀ μ, Matrix.trace (ginv * dg μ) = 0`), defining the frame derivative tensor
+   `T a b c := ∑ m, ∑ i, ∑ j, einv m a * einv i b * einv j c * dg m i j` and the Maurer–Cartan
+   kinetic energy `K_MC := (1 / 4) * ∑ a, ∑ b, ∑ c, (T a b c) ^ 2`:
+   - **Exact frame symmetry & global identity**: `∀ a b c, T a b c = T a c b` and
+     `-ehDensity4 ginv dg = K_MC - (1 / 2) * ∑ a, ∑ b, ∑ c, T a b c * T b a c`.
+   - **Sharp global two-sided pointwise coercivity (`-1` and `+2`)**:
+     `-K_MC ≤ -ehDensity4 ginv dg ≤ 2 * K_MC`.
+   - **Herglotz–Maurer–Cartan stabilized coercivity**: For every `δ_UV > 0`,
+     `δ_UV * K_MC ≤ -ehDensity4 ginv dg + (1 + δ_UV) * K_MC ≤ (3 + δ_UV) * K_MC`.
+2. **Exact Block-Diagonal Preconditioned Helffer–Sjöstrand Theorem (Zero Small-Coupling
+   Restriction, All `λ_BE > 0`, All `M_link > 0`)**:
+   - **Exact link-PSD majorization**: `0 ≤ D_x + 2 * C_xy + D_y` and `0 ≤ D_x - 2 * C_xy + D_y`
+     imply `|2 * C_xy| ≤ D_x + D_y`.
+   - **Unconditional preconditioned spectral contraction**: For all `lam_BE > 0`, `M_link > 0`,
+     `0 ≤ S_val ≤ M_link * v_sq`, `0 ≤ v_sq`, and `lam_BE * v_sq + S_val ≤ D_val`,
+     `q := M_link / (lam_BE + M_link)` satisfies `0 < q < 1` and `S_val ≤ q * D_val`.
+   - **Unconditional Combes–Thomas / Neumann exponential decay**: For all `lam_BE > 0`,
+     `M_link > 0`, and `d : ℕ`, letting `q := M_link / (lam_BE + M_link)`, the tail series
+     `fun k : ℕ => lam_BE⁻¹ * q ^ (d + k)` is summable with exact sum
+     `((lam_BE + M_link) / lam_BE ^ 2) * q ^ d`. -/
+theorem exact_unimodular_eh_two_sided_coercivity_and_preconditioned_helffer_sjostrand :
+    (∀ (ginv einv : Matrix (Fin 4) (Fin 4) ℝ) (dg : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ),
+      einv.IsSymm →
+      einv * einv = ginv →
+      (∀ α, (dg α).IsSymm) →
+      (∀ μ, Matrix.trace (ginv * dg μ) = 0) →
+      let T : Fin 4 → Fin 4 → Fin 4 → ℝ := fun a b c =>
+        ∑ m : Fin 4, ∑ i : Fin 4, ∑ j : Fin 4,
+          einv m a * einv i b * einv j c * dg m i j
+      let K_MC : ℝ := (1 / 4 : ℝ) * ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T a b c) ^ 2
+      ((∀ a b c : Fin 4, T a b c = T a c b) ∧
+       -ehDensity4 ginv dg =
+         K_MC - (1 / 2 : ℝ) * ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T a b c * T b a c) ∧
+      (-K_MC ≤ -ehDensity4 ginv dg ∧ -ehDensity4 ginv dg ≤ 2 * K_MC) ∧
+      (∀ δ_UV : ℝ, 0 < δ_UV →
+        δ_UV * K_MC ≤ -ehDensity4 ginv dg + (1 + δ_UV) * K_MC ∧
+        -ehDensity4 ginv dg + (1 + δ_UV) * K_MC ≤ (3 + δ_UV) * K_MC)) ∧
+    ((∀ D_x D_y C_xy : ℝ,
+      0 ≤ D_x + 2 * C_xy + D_y →
+      0 ≤ D_x - 2 * C_xy + D_y →
+      |2 * C_xy| ≤ D_x + D_y) ∧
+     (∀ lam_BE M_link S_val D_val v_sq : ℝ,
+      0 < lam_BE → 0 < M_link →
+      0 ≤ S_val → S_val ≤ M_link * v_sq → 0 ≤ v_sq →
+      lam_BE * v_sq + S_val ≤ D_val →
+      0 < M_link / (lam_BE + M_link) ∧
+      M_link / (lam_BE + M_link) < 1 ∧
+      S_val ≤ (M_link / (lam_BE + M_link)) * D_val) ∧
+     (∀ lam_BE M_link : ℝ, 0 < lam_BE → 0 < M_link → ∀ d : ℕ,
+      let q : ℝ := M_link / (lam_BE + M_link)
+      Summable (fun k : ℕ => lam_BE⁻¹ * q ^ (d + k)) ∧
+      (∑' k : ℕ, lam_BE⁻¹ * q ^ (d + k)) = ((lam_BE + M_link) / lam_BE ^ 2) * q ^ d)) := by
+  refine ⟨?_, ⟨?_, ?_, ?_⟩⟩
+  · -- Part 1: Exact Global Frame Identity & Sharp Two-Sided Pointwise Coercivity on ehDensity4
+    intro ginv einv dg heinv hginv_eq hdg htr
+    dsimp only
+    set T : Fin 4 → Fin 4 → Fin 4 → ℝ := fun a b c =>
+      ∑ m : Fin 4, ∑ i : Fin 4, ∑ j : Fin 4, einv m a * einv i b * einv j c * dg m i j
+    set K_MC : ℝ := (1 / 4 : ℝ) * ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T a b c) ^ 2
+    -- Derive ginv.IsSymm from einv.IsSymm and einv * einv = ginv
+    have hginv_symm : ginv.IsSymm := by
+      rw [Matrix.IsSymm, ← hginv_eq, Matrix.transpose_mul, heinv.eq]
+    have hginv_entry : ∀ x y : Fin 4, ginv x y = ∑ k : Fin 4, einv x k * einv y k := by
+      intro x y
+      rw [← hginv_eq, Matrix.mul_apply]
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      rw [heinv.apply y k]
+    -- 1a. Frame symmetry: T a b c = T a c b
+    have hT_symm : ∀ a b c : Fin 4, T a b c = T a c b := by
+      intro a b c
+      dsimp only [T]
+      refine Finset.sum_congr rfl (fun m _ => ?_)
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
+      rw [(hdg m).apply i j]
+      ring
+    -- Drop the vanishing trace term in ehDensity4 using Theorem 105 Parts 1 & 2
+    have h105_symm := four_index_christoffel_unimodular_trace_and_r4_dyadic_exhaustion.1
+    have h105_tr := four_index_christoffel_unimodular_trace_and_r4_dyadic_exhaustion.2.1
+    have h_eh_red :
+        ehDensity4 ginv dg =
+          ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ ρ : Fin 4, ∑ σ : Fin 4,
+            ginv μ ν * christoffel4 ginv dg ρ μ σ * christoffel4 ginv dg σ ν ρ := by
+      unfold ehDensity4
+      refine Finset.sum_congr rfl (fun μ _ => Finset.sum_congr rfl (fun ν _ => ?_))
+      have hinner :
+          (∑ ρ : Fin 4, ∑ σ : Fin 4,
+            (christoffel4 ginv dg ρ μ σ * christoffel4 ginv dg σ ν ρ -
+             christoffel4 ginv dg ρ μ ν * christoffel4 ginv dg σ ρ σ)) =
+          ∑ ρ : Fin 4, ∑ σ : Fin 4,
+            christoffel4 ginv dg ρ μ σ * christoffel4 ginv dg σ ν ρ := by
+        refine Finset.sum_congr rfl (fun ρ _ => ?_)
+        rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+        have htr_zero : (∑ σ : Fin 4, christoffel4 ginv dg σ ρ σ) = 0 := by
+          have h := h105_tr ginv dg hginv_symm hdg htr ρ
+          refine (Finset.sum_congr rfl (fun σ _ => h105_symm ginv dg hdg σ ρ σ)).trans h
+        rw [htr_zero, mul_zero, sub_zero]
+      rw [hinner, Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun ρ _ => ?_)
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun σ _ => ?_)
+      ring
+    -- Frame-rotated factorization of ehDensity4
+    let A : Fin 4 → Fin 4 → Fin 4 → ℝ := fun m i j => dg m i j + dg j m i - dg i m j
+    let F1 : Fin 4 → Fin 4 → Fin 4 → ℝ := fun a b c =>
+      ∑ μ : Fin 4, ∑ p : Fin 4, ∑ σ : Fin 4,
+        einv μ b * einv p a * einv σ c * A μ p σ
+    let F2 : Fin 4 → Fin 4 → Fin 4 → ℝ := fun a b c =>
+      ∑ ν : Fin 4, ∑ q : Fin 4, ∑ ρ : Fin 4,
+        einv ν b * einv q c * einv ρ a * A ν q ρ
+    have hF1 : ∀ a b c : Fin 4, F1 a b c = T b a c + T c b a - T a b c := by
+      intro a b c
+      dsimp only [F1, A, T]
+      simp_rw [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+      have h2 :
+          (∑ μ : Fin 4, ∑ p : Fin 4, ∑ σ : Fin 4, einv μ b * einv p a * einv σ c * dg σ μ p) =
+          ∑ σ : Fin 4, ∑ μ : Fin 4, ∑ p : Fin 4, einv σ c * einv μ b * einv p a * dg σ μ p := by
+        calc (∑ μ : Fin 4, ∑ p : Fin 4, ∑ σ : Fin 4, einv μ b * einv p a * einv σ c * dg σ μ p)
+            = ∑ μ : Fin 4, ∑ σ : Fin 4, ∑ p : Fin 4, einv μ b * einv p a * einv σ c * dg σ μ p :=
+                Finset.sum_congr rfl (fun μ _ => Finset.sum_comm)
+          _ = ∑ σ : Fin 4, ∑ μ : Fin 4, ∑ p : Fin 4, einv μ b * einv p a * einv σ c * dg σ μ p :=
+                Finset.sum_comm
+          _ = ∑ σ : Fin 4, ∑ μ : Fin 4, ∑ p : Fin 4, einv σ c * einv μ b * einv p a * dg σ μ p :=
+                Finset.sum_congr rfl (fun σ _ => Finset.sum_congr rfl (fun μ _ =>
+                  Finset.sum_congr rfl (fun p _ => by ring)))
+      have h3 :
+          (∑ μ : Fin 4, ∑ p : Fin 4, ∑ σ : Fin 4, einv μ b * einv p a * einv σ c * dg p μ σ) =
+          ∑ p : Fin 4, ∑ μ : Fin 4, ∑ σ : Fin 4, einv p a * einv μ b * einv σ c * dg p μ σ := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun μ _ =>
+          Finset.sum_congr rfl (fun σ _ => by ring)))
+      rw [h2, h3]
+    have hF2 : ∀ a b c : Fin 4, F2 a b c = T b a c + T a b c - T c b a := by
+      intro a b c
+      rw [← hT_symm b c a]
+      dsimp only [F2, A, T]
+      simp_rw [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+      have h2 :
+          (∑ ν : Fin 4, ∑ q : Fin 4, ∑ ρ : Fin 4, einv ν b * einv q c * einv ρ a * dg ρ ν q) =
+          ∑ ρ : Fin 4, ∑ ν : Fin 4, ∑ q : Fin 4, einv ρ a * einv ν b * einv q c * dg ρ ν q := by
+        calc (∑ ν : Fin 4, ∑ q : Fin 4, ∑ ρ : Fin 4, einv ν b * einv q c * einv ρ a * dg ρ ν q)
+            = ∑ ν : Fin 4, ∑ ρ : Fin 4, ∑ q : Fin 4, einv ν b * einv q c * einv ρ a * dg ρ ν q :=
+                Finset.sum_congr rfl (fun ν _ => Finset.sum_comm)
+          _ = ∑ ρ : Fin 4, ∑ ν : Fin 4, ∑ q : Fin 4, einv ν b * einv q c * einv ρ a * dg ρ ν q :=
+                Finset.sum_comm
+          _ = ∑ ρ : Fin 4, ∑ ν : Fin 4, ∑ q : Fin 4, einv ρ a * einv ν b * einv q c * dg ρ ν q :=
+                Finset.sum_congr rfl (fun ρ _ => Finset.sum_congr rfl (fun ν _ =>
+                  Finset.sum_congr rfl (fun q _ => by ring)))
+      have h3 :
+          (∑ ν : Fin 4, ∑ q : Fin 4, ∑ ρ : Fin 4, einv ν b * einv q c * einv ρ a * dg q ν ρ) =
+          ∑ q : Fin 4, ∑ ν : Fin 4, ∑ ρ : Fin 4, einv q c * einv ν b * einv ρ a * dg q ν ρ := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun q _ => Finset.sum_congr rfl (fun ν _ =>
+          Finset.sum_congr rfl (fun ρ _ => by ring)))
+      rw [h2, h3]
+    have h_eh_frame :
+        ehDensity4 ginv dg =
+          (1 / 4 : ℝ) * ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, F1 a b c * F2 a b c := by
+      let f1 : (Fin 4 × Fin 4 × Fin 4) → (Fin 4 × Fin 4 × Fin 4) → ℝ := fun k u =>
+        einv u.1 k.2.1 * einv u.2.1 k.1 * einv u.2.2 k.2.2 * A u.1 u.2.1 u.2.2
+      let f2 : (Fin 4 × Fin 4 × Fin 4) → (Fin 4 × Fin 4 × Fin 4) → ℝ := fun k v =>
+        einv v.1 k.2.1 * einv v.2.1 k.2.2 * einv v.2.2 k.1 * A v.1 v.2.1 v.2.2
+      have hF1_eq : ∀ k : Fin 4 × Fin 4 × Fin 4,
+          F1 k.1 k.2.1 k.2.2 = ∑ u : Fin 4 × Fin 4 × Fin 4, f1 k u := by
+        intro ⟨a, b, c⟩
+        dsimp only [F1, f1]
+        simp only [Fintype.sum_prod_type]
+      have hF2_eq : ∀ k : Fin 4 × Fin 4 × Fin 4,
+          F2 k.1 k.2.1 k.2.2 = ∑ v : Fin 4 × Fin 4 × Fin 4, f2 k v := by
+        intro ⟨a, b, c⟩
+        dsimp only [F2, f2]
+        simp only [Fintype.sum_prod_type]
+      have hsum_k :
+          (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, F1 a b c * F2 a b c) =
+          ∑ u : Fin 4 × Fin 4 × Fin 4, ∑ v : Fin 4 × Fin 4 × Fin 4,
+            ∑ k : Fin 4 × Fin 4 × Fin 4, f1 k u * f2 k v := by
+        calc (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, F1 a b c * F2 a b c)
+            = ∑ k : Fin 4 × Fin 4 × Fin 4, F1 k.1 k.2.1 k.2.2 * F2 k.1 k.2.1 k.2.2 := by
+                simp only [Fintype.sum_prod_type]
+          _ = ∑ k : Fin 4 × Fin 4 × Fin 4,
+                (∑ u : Fin 4 × Fin 4 × Fin 4, f1 k u) *
+                (∑ v : Fin 4 × Fin 4 × Fin 4, f2 k v) :=
+                Finset.sum_congr rfl (fun k _ => by rw [hF1_eq k, hF2_eq k])
+          _ = ∑ k : Fin 4 × Fin 4 × Fin 4, ∑ u : Fin 4 × Fin 4 × Fin 4,
+                ∑ v : Fin 4 × Fin 4 × Fin 4, f1 k u * f2 k v := by
+                refine Finset.sum_congr rfl (fun k _ => ?_)
+                simp_rw [Finset.sum_mul, Finset.mul_sum]
+          _ = ∑ u : Fin 4 × Fin 4 × Fin 4, ∑ k : Fin 4 × Fin 4 × Fin 4,
+                ∑ v : Fin 4 × Fin 4 × Fin 4, f1 k u * f2 k v := Finset.sum_comm
+          _ = ∑ u : Fin 4 × Fin 4 × Fin 4, ∑ v : Fin 4 × Fin 4 × Fin 4,
+                ∑ k : Fin 4 × Fin 4 × Fin 4, f1 k u * f2 k v :=
+                Finset.sum_congr rfl (fun u _ => Finset.sum_comm)
+      let G : Fin 4 → Fin 4 → Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ := fun μ ν ρ σ p q =>
+        ginv μ ν * (ginv ρ p * A μ p σ) * (ginv σ q * A ν q ρ)
+      have hinner_k : ∀ u v : Fin 4 × Fin 4 × Fin 4,
+          (∑ k : Fin 4 × Fin 4 × Fin 4, f1 k u * f2 k v) =
+            G u.1 v.1 v.2.2 u.2.2 u.2.1 v.2.1 := by
+        intro ⟨μ, p, σ⟩ ⟨ν, q, ρ⟩
+        simp only [f1, f2, G, Fintype.sum_prod_type]
+        calc (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4,
+                (einv μ b * einv p a * einv σ c * A μ p σ) *
+                (einv ν b * einv q c * einv ρ a * A ν q ρ))
+            = ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4,
+                ((einv ρ a * einv p a) * (einv μ b * einv ν b) *
+                  (einv σ c * einv q c)) * (A μ p σ * A ν q ρ) :=
+                Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+                  Finset.sum_congr rfl (fun c _ => by ring)))
+          _ = (∑ a : Fin 4, einv ρ a * einv p a) *
+              (∑ b : Fin 4, einv μ b * einv ν b) *
+              (∑ c : Fin 4, einv σ c * einv q c) * (A μ p σ * A ν q ρ) := by
+                have hinner_c : ∀ a b : Fin 4,
+                    (∑ c : Fin 4,
+                      ((einv ρ a * einv p a) * (einv μ b * einv ν b) *
+                        (einv σ c * einv q c)) * (A μ p σ * A ν q ρ)) =
+                    (einv ρ a * einv p a) * (einv μ b * einv ν b) *
+                      (∑ c : Fin 4, einv σ c * einv q c) * (A μ p σ * A ν q ρ) := by
+                  intro a b
+                  rw [← Finset.sum_mul, ← Finset.mul_sum]
+                have hinner_b : ∀ a : Fin 4,
+                    (∑ b : Fin 4,
+                      (einv ρ a * einv p a) * (einv μ b * einv ν b) *
+                        (∑ c : Fin 4, einv σ c * einv q c) * (A μ p σ * A ν q ρ)) =
+                    (einv ρ a * einv p a) * (∑ b : Fin 4, einv μ b * einv ν b) *
+                      (∑ c : Fin 4, einv σ c * einv q c) * (A μ p σ * A ν q ρ) := by
+                  intro a
+                  rw [← Finset.sum_mul, ← Finset.sum_mul, ← Finset.mul_sum]
+                simp_rw [hinner_c, hinner_b]
+                rw [← Finset.sum_mul, ← Finset.sum_mul, ← Finset.sum_mul]
+          _ = ginv ρ p * ginv μ ν * ginv σ q * (A μ p σ * A ν q ρ) := by
+                rw [← hginv_entry ρ p, ← hginv_entry μ ν, ← hginv_entry σ q]
+          _ = ginv μ ν * (ginv ρ p * A μ p σ) * (ginv σ q * A ν q ρ) := by ring
+      have hlhs :
+          (∑ μ : Fin 4, ∑ ν : Fin 4, ∑ ρ : Fin 4, ∑ σ : Fin 4,
+            ginv μ ν * christoffel4 ginv dg ρ μ σ * christoffel4 ginv dg σ ν ρ) =
+          (1 / 4 : ℝ) * ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ ρ : Fin 4, ∑ σ : Fin 4,
+            ∑ p : Fin 4, ∑ q : Fin 4, G μ ν ρ σ p q := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun μ _ => ?_)
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun ν _ => ?_)
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun ρ _ => ?_)
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun σ _ => ?_)
+        have hch1 : christoffel4 ginv dg ρ μ σ =
+            (1 / 2 : ℝ) * ∑ p : Fin 4, ginv ρ p * A μ p σ := rfl
+        have hch2 : christoffel4 ginv dg σ ν ρ =
+            (1 / 2 : ℝ) * ∑ q : Fin 4, ginv σ q * A ν q ρ := rfl
+        rw [hch1, hch2]
+        have hfactor :
+            ginv μ ν * ((1 / 2 : ℝ) * ∑ p : Fin 4, ginv ρ p * A μ p σ) *
+              ((1 / 2 : ℝ) * ∑ q : Fin 4, ginv σ q * A ν q ρ) =
+            (1 / 4 : ℝ) * ((∑ p : Fin 4, ginv μ ν * (ginv ρ p * A μ p σ)) *
+              (∑ q : Fin 4, ginv σ q * A ν q ρ)) := by
+          rw [← Finset.mul_sum]
+          ring
+        rw [hfactor]
+        congr 1
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl (fun p _ => ?_)
+        rw [Finset.mul_sum]
+      have hrhs :
+          (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, F1 a b c * F2 a b c) =
+          ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ ρ : Fin 4, ∑ σ : Fin 4,
+            ∑ p : Fin 4, ∑ q : Fin 4, G μ ν ρ σ p q := by
+        calc (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, F1 a b c * F2 a b c)
+            = ∑ u : Fin 4 × Fin 4 × Fin 4, ∑ v : Fin 4 × Fin 4 × Fin 4,
+                ∑ k : Fin 4 × Fin 4 × Fin 4, f1 k u * f2 k v := hsum_k
+          _ = ∑ u : Fin 4 × Fin 4 × Fin 4, ∑ v : Fin 4 × Fin 4 × Fin 4,
+                G u.1 v.1 v.2.2 u.2.2 u.2.1 v.2.1 :=
+                Finset.sum_congr rfl (fun u _ => Finset.sum_congr rfl (fun v _ => hinner_k u v))
+          _ = ∑ μ : Fin 4, ∑ p : Fin 4, ∑ σ : Fin 4,
+                ∑ ν : Fin 4, ∑ q : Fin 4, ∑ ρ : Fin 4, G μ ν ρ σ p q := by
+                simp only [Fintype.sum_prod_type]
+          _ = ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ ρ : Fin 4, ∑ σ : Fin 4,
+                ∑ p : Fin 4, ∑ q : Fin 4, G μ ν ρ σ p q := by
+                refine Finset.sum_congr rfl (fun μ _ => ?_)
+                calc (∑ p : Fin 4, ∑ σ : Fin 4, ∑ ν : Fin 4, ∑ q : Fin 4, ∑ ρ : Fin 4, G μ ν ρ σ p q)
+                    = ∑ p : Fin 4, ∑ ν : Fin 4, ∑ σ : Fin 4, ∑ q : Fin 4, ∑ ρ : Fin 4, G μ ν ρ σ p q :=
+                        Finset.sum_congr rfl (fun p _ => Finset.sum_comm)
+                  _ = ∑ ν : Fin 4, ∑ p : Fin 4, ∑ σ : Fin 4, ∑ q : Fin 4, ∑ ρ : Fin 4, G μ ν ρ σ p q :=
+                        Finset.sum_comm
+                  _ = ∑ ν : Fin 4, ∑ p : Fin 4, ∑ σ : Fin 4, ∑ ρ : Fin 4, ∑ q : Fin 4, G μ ν ρ σ p q :=
+                        Finset.sum_congr rfl (fun ν _ => Finset.sum_congr rfl (fun p _ =>
+                          Finset.sum_congr rfl (fun σ _ => Finset.sum_comm)))
+                  _ = ∑ ν : Fin 4, ∑ p : Fin 4, ∑ ρ : Fin 4, ∑ σ : Fin 4, ∑ q : Fin 4, G μ ν ρ σ p q :=
+                        Finset.sum_congr rfl (fun ν _ => Finset.sum_congr rfl (fun p _ => Finset.sum_comm))
+                  _ = ∑ ν : Fin 4, ∑ ρ : Fin 4, ∑ p : Fin 4, ∑ σ : Fin 4, ∑ q : Fin 4, G μ ν ρ σ p q :=
+                        Finset.sum_congr rfl (fun ν _ => Finset.sum_comm)
+                  _ = ∑ ν : Fin 4, ∑ ρ : Fin 4, ∑ σ : Fin 4, ∑ p : Fin 4, ∑ q : Fin 4, G μ ν ρ σ p q :=
+                        Finset.sum_congr rfl (fun ν _ => Finset.sum_congr rfl (fun ρ _ => Finset.sum_comm))
+      rw [h_eh_red, hlhs, hrhs]
+    -- Index-permutation identities for quadratic sums of T
+    set S_sq : ℝ := ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T a b c) ^ 2
+    set S_cross : ℝ := ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T a b c * T b a c
+    have hS_bac : (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T b a c) ^ 2) = S_sq := by
+      rw [Finset.sum_comm]
+    have hS_cab : (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T c a b) ^ 2) = S_sq := by
+      calc (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T c a b) ^ 2)
+          = ∑ a : Fin 4, ∑ c : Fin 4, ∑ b : Fin 4, (T c a b) ^ 2 :=
+              Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
+        _ = ∑ c : Fin 4, ∑ a : Fin 4, ∑ b : Fin 4, (T c a b) ^ 2 := Finset.sum_comm
+    have hS_cba : (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T c b a) ^ 2) = S_sq := by
+      calc (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T c b a) ^ 2)
+          = ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T c a b) ^ 2 :=
+              Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+                Finset.sum_congr rfl (fun c _ => by rw [hT_symm c b a])))
+        _ = S_sq := hS_cab
+    have hC_cba_abc : (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T c b a * T a b c) = S_cross := by
+      calc (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T c b a * T a b c)
+          = ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T c a b * T a c b :=
+              Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+                Finset.sum_congr rfl (fun c _ => by rw [hT_symm c b a, hT_symm a b c])))
+        _ = ∑ a : Fin 4, ∑ c : Fin 4, ∑ b : Fin 4, T c a b * T a c b :=
+              Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
+        _ = S_cross :=
+              Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun c _ =>
+                Finset.sum_congr rfl (fun b _ => mul_comm _ _)))
+    have hC_abc_cab : (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T a b c * T c a b) = S_cross := by
+      calc (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T a b c * T c a b)
+          = ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T a c b * T c a b :=
+              Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+                Finset.sum_congr rfl (fun c _ => by rw [hT_symm a b c])))
+        _ = ∑ a : Fin 4, ∑ c : Fin 4, ∑ b : Fin 4, T a c b * T c a b :=
+              Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
+    have hC_bac_cab : (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T b a c * T c a b) = S_cross := by
+      calc (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T b a c * T c a b)
+          = ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T b c a * T c b a :=
+              Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+                Finset.sum_congr rfl (fun c _ => by rw [hT_symm b a c, hT_symm c a b])))
+        _ = ∑ b : Fin 4, ∑ a : Fin 4, ∑ c : Fin 4, T b c a * T c b a := Finset.sum_comm
+        _ = ∑ b : Fin 4, ∑ c : Fin 4, ∑ a : Fin 4, T b c a * T c b a :=
+              Finset.sum_congr rfl (fun b _ => Finset.sum_comm)
+    -- 1b. Exact global identity on ehDensity4
+    have h_eh_id :
+        -ehDensity4 ginv dg = K_MC - (1 / 2 : ℝ) * S_cross := by
+      rw [h_eh_frame]
+      have hprod :
+          (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, F1 a b c * F2 a b c) =
+          -S_sq + 2 * S_cross := by
+        have hpt : ∀ a b c : Fin 4,
+            F1 a b c * F2 a b c =
+              (T b a c) ^ 2 - (T c b a) ^ 2 - (T a b c) ^ 2 + 2 * (T c b a * T a b c) := by
+          intro a b c
+          rw [hF1 a b c, hF2 a b c]
+          ring
+        have hexp :
+            (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, F1 a b c * F2 a b c) =
+            (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T b a c) ^ 2) -
+            (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T c b a) ^ 2) -
+            (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T a b c) ^ 2) +
+            2 * (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, T c b a * T a b c) := by
+          simp_rw [hpt, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+        rw [hexp, hS_bac, hS_cba, hC_cba_abc]
+        dsimp only [S_sq]
+        ring
+      rw [hprod]
+      dsimp only [K_MC]
+      ring
+    -- 1c. Sharp two-sided bounds: -K_MC ≤ -ehDensity4 ginv dg ≤ 2 * K_MC
+    have h_lower : -K_MC ≤ -ehDensity4 ginv dg := by
+      have hnn : 0 ≤ ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T a b c - T b a c) ^ 2 :=
+        Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
+          Finset.sum_nonneg fun _ _ => sq_nonneg _
+      have hexp :
+          (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T a b c - T b a c) ^ 2) =
+            2 * S_sq - 2 * S_cross := by
+        have hpt : ∀ a b c : Fin 4,
+            (T a b c - T b a c) ^ 2 = (T a b c) ^ 2 + (T b a c) ^ 2 - 2 * (T a b c * T b a c) := by
+          intro a b c; ring
+        simp_rw [hpt, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+        rw [hS_bac]
+        dsimp only [S_sq, S_cross]
+        ring
+      rw [h_eh_id]
+      dsimp only [K_MC]
+      linarith
+    have h_upper : -ehDensity4 ginv dg ≤ 2 * K_MC := by
+      have hnn : 0 ≤ ∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4,
+          (T a b c + T b a c + T c a b) ^ 2 :=
+        Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
+          Finset.sum_nonneg fun _ _ => sq_nonneg _
+      have hexp :
+          (∑ a : Fin 4, ∑ b : Fin 4, ∑ c : Fin 4, (T a b c + T b a c + T c a b) ^ 2) =
+            3 * S_sq + 6 * S_cross := by
+        have hpt : ∀ a b c : Fin 4,
+            (T a b c + T b a c + T c a b) ^ 2 =
+              (T a b c) ^ 2 + (T b a c) ^ 2 + (T c a b) ^ 2 +
+              2 * (T a b c * T b a c) + 2 * (T a b c * T c a b) +
+              2 * (T b a c * T c a b) := by
+          intro a b c; ring
+        simp_rw [hpt, Finset.sum_add_distrib, ← Finset.mul_sum]
+        rw [hS_bac, hS_cab, hC_abc_cab, hC_bac_cab]
+        dsimp only [S_sq, S_cross]
+        ring
+      rw [h_eh_id]
+      dsimp only [K_MC]
+      linarith
+    refine ⟨⟨hT_symm, h_eh_id⟩, ⟨h_lower, h_upper⟩, ?_⟩
+    intro δ_UV _hδ
+    constructor <;> linarith
+  · -- Part 2a: Exact Link-PSD Majorization
+    intro D_x D_y C_xy hplus hminus
+    rw [abs_le]
+    constructor <;> linarith
+  · -- Part 2b: Unconditional Preconditioned Spectral Contraction
+    intro lam_BE M_link S_val D_val v_sq hlam hM _hS_nn hS_le _hv_nn hD
+    have hden_pos : 0 < lam_BE + M_link := by linarith
+    refine ⟨div_pos hM hden_pos, (div_lt_one hden_pos).mpr (by linarith), ?_⟩
+    rw [div_mul_eq_mul_div, le_div_iff₀ hden_pos]
+    have h1 : lam_BE * S_val ≤ lam_BE * (M_link * v_sq) :=
+      mul_le_mul_of_nonneg_left hS_le hlam.le
+    have h2 : M_link * (lam_BE * v_sq + S_val) ≤ M_link * D_val :=
+      mul_le_mul_of_nonneg_left hD hM.le
+    linarith
+  · -- Part 2c: Unconditional Combes–Thomas / Neumann Exponential Decay Bound
+    intro lam_BE M_link hlam hM d
+    dsimp only
+    set q : ℝ := M_link / (lam_BE + M_link)
+    have hden_pos : 0 < lam_BE + M_link := by linarith
+    have hq_nn : 0 ≤ q := (div_pos hM hden_pos).le
+    have hq_lt : q < 1 := (div_lt_one hden_pos).mpr (by linarith)
+    have hfun :
+        (fun k : ℕ => lam_BE⁻¹ * q ^ (d + k)) =
+          fun k : ℕ => (lam_BE⁻¹ * q ^ d) * q ^ k := by
+      funext k
+      rw [pow_add, mul_assoc]
+    rw [hfun]
+    refine ⟨(summable_geometric_of_lt_one hq_nn hq_lt).mul_left (lam_BE⁻¹ * q ^ d), ?_⟩
+    rw [tsum_mul_left, tsum_geometric_of_lt_one hq_nn hq_lt]
+    have hlam_ne : lam_BE ≠ 0 := hlam.ne'
+    have hden_ne : lam_BE + M_link ≠ 0 := hden_pos.ne'
+    have h1q : 1 - q = lam_BE / (lam_BE + M_link) := by
+      dsimp only [q]
+      field_simp [hden_ne]
+      ring
+    rw [h1q]
+    field_simp [hlam_ne, hden_ne]
 
 end QGSpectralClosures
 

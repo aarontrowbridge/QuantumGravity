@@ -216,7 +216,7 @@ def main() -> None:
         dict(
             x=38.6, w=22.8, roman="III",
             title=["Constructive 4D", "Measure & OS GNS"],
-            badge=["Sec. 5 · Constructive Core", "Lean #104–#105, #108, #110–#111, #113, #118–#122"],
+            badge=["Sec. 5 · Constructive Core", "Lean #104–#105, #108, #110–#111, #113, #118–#123"],
             accent=PALETTE["teal"], header_fill=PALETTE["mint"],
             bullets=[
                 ["Mathlib infinitePi + Matrix.exp", "+ FP withDensity measure"],
@@ -327,7 +327,7 @@ def main() -> None:
     ax.text(
         50.0, mt_y + 2.35,
         "Directly composes 13 core pillar theorems (#8, #10, #104–#114; #77 via #110)"
-        "  ·  122/122 verified (+#116–#122)  ·  0 sorry  ·  standard axioms",
+        "  ·  123/123 verified (+#116–#123)  ·  0 sorry  ·  standard axioms",
         fontsize=5.75, color="white", ha="center", va="center", zorder=6,
     )
 
@@ -346,7 +346,7 @@ def main() -> None:
     ax.text(p1_x + 3.7, leg_y + 5.8, "Machine-Checked in Lean 4",
             fontsize=6.25, fontweight="bold", color=PALETTE["teal"],
             ha="left", va="center", zorder=6)
-    ax.text(p1_x + 3.7, leg_y + 2.4, "122/122 theorems  ·  zero sorry",
+    ax.text(p1_x + 3.7, leg_y + 2.4, "123/123 theorems  ·  zero sorry",
             fontsize=5.85, color=PALETTE["ink"], ha="left", va="center", zorder=6)
 
     # Pill 2: Navy — Non-Perturbative Numerical Audits

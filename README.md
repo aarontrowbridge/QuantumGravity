@@ -22,7 +22,9 @@ Finite derivative expansions fail identically in **open quantum impurity dynamic
 
 Under this closure, localized four-dimensional matter interacting with an asymptotically safe graviton continuum of UV anomalous dimension $\eta_h$ maps onto a real-time quantum impurity coupled to a sectorial bath of exponent $a$:
 
-$$0 < \eta_h < 2 \;\iff\; 0 < a \equiv 1 - \frac{\eta_h}{2} < 1$$
+$$
+0 < \eta_h < 2 \;\iff\; 0 < a \equiv 1 - \frac{\eta_h}{2} < 1
+$$
 
 This isomorphism places local 4D graviton–matter dynamics inside **BQP** with polylogarithmic pseudomode compression $M(a, T, \varepsilon) = \mathcal{O}(a^{-1} \ln(T/\varepsilon))$, equates the self-consistent DMFT loop to the 4D Lorentzian spectral-FRG Wetterich equation under the same Banach contraction bound, and exposes a sharp **Herglotz cliff** as $\eta_2^* \to 2^-$ ($a \to 0^+$): the bare Standard Model is driven directly into this cliff, destroying both UV unitarity and BQP compressibility at once—while adding a single **dark $U(1)_D$ gauge boson** ($N_v: 12 \to 13$) simultaneously cures UV unitarity, restores BQP simulability, preserves constructive QFT convergence, maintains Sen's black-hole logarithmic entropy, keeps the Big Bang bounce BKL-free, and supplies $100\%$ of dark matter at $m_{A'} = 3.44\,\mathrm{meV}$.
 

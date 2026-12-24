@@ -2,8 +2,8 @@ import QuantumGravity
 
 /-!
 Axiom audit for `QuantumGravity`: run `lake env lean Audit.lean`.
-Verifies all 130 / 130 theorems under `QGSpectralClosures` (28 re-exported from
-`CausalSpectralClosures` + 102 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
+Verifies all 132 / 132 theorems under `QGSpectralClosures` (28 re-exported from
+`CausalSpectralClosures` + 104 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
 Expected output for every theorem: strictly standard Lean/Mathlib axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx`.
 -/
@@ -138,3 +138,5 @@ Expected output for every theorem: strictly standard Lean/Mathlib axioms
 #print axioms QGSpectralClosures.quantum_brascamp_lieb_marginal_convexity_cgf_d2r_and_all_scale_mutual_induction
 #print axioms QGSpectralClosures.bochner_helffer_sjostrand_brascamp_lieb_discharge_and_quantum_marginal_closure
 #print axioms QGSpectralClosures.discrete_sl4_bakry_emery_generator_and_complete_lattice_induction_bridge
+#print axioms QGSpectralClosures.qg_newton_kantorovich_sl4_background_locality_and_all_order_bk_polymer_banach
+#print axioms QGSpectralClosures.qg_completed_os_hilbert_space_cauchy_continuum_uniqueness_and_ir_af_graviton

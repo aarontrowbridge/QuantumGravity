@@ -19,7 +19,7 @@
 
 ## Core Closure: Gravity–Impurity Duality
 
-Finite derivative expansions exit the positive **Herglotz–Nevanlinna cone** $\rho(\mu^2) \ge 0$, manufacturing complex ghosts in ultraviolet gravity and breaking complete positivity in open quantum baths. Closing the nonlocal gravitational kernel strictly inside this cone via positive-weight causal pseudomodes establishes an exact isomorphism between localized 4D graviton–matter dynamics and real-time sectorial quantum impurity baths:
+Finite derivative expansions exit the positive **Herglotz–Nevanlinna cone** $\rho(\mu^2) \ge 0$, manufacturing complex ghosts in ultraviolet gravity and breaking complete positivity in open quantum baths. Closing the nonlocal gravitational kernel strictly inside this cone via positive-weight causal pseudomodes establishes an exact isomorphism between localized 4D matter coupled to an asymptotically safe graviton continuum (with UV graviton anomalous dimension $\eta_h$, so $`G(p^2) \sim (p^2)^{-1 + \eta_h/2}`$) and a real-time quantum impurity coupled to a sectorial bath of exponent $a$:
 
 $$
 0 < \eta_h < 2 \quad \iff \quad 0 < a \equiv 1 - \frac{\eta_h}{2} < 1.

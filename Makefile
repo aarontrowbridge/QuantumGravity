@@ -1,0 +1,48 @@
+PYTHON ?= python3
+PDFLATEX ?= pdflatex
+LAKE ?= lake
+PAPER_DIR := paper
+PAPER_TEX := qg_spectral_closures.tex
+PAPER_JOB := qg_spectral_closures_v24
+
+.PHONY: help lean figures paper verify clean
+
+help:
+	@echo "Available targets:"
+	@echo "  make lean     - Build and verify all 98 Lean 4 proofs (0 sorry)"
+	@echo "  make figures  - Regenerate all 18 publication vector PDFs into paper/figures/"
+	@echo "  make paper    - Compile paper/qg_spectral_closures_v24.pdf (3 pdflatex passes)"
+	@echo "  make verify   - Run path hygiene, Python syntax checks, figure smoke tests, and Lean verification"
+	@echo "  make clean    - Remove LaTeX auxiliary files, Python caches, and preview PNGs"
+
+lean:
+	@if [ ! -d lean ]; then \
+		echo "Error: lean/ directory not found."; exit 1; \
+	fi
+	cd lean && $(LAKE) build && $(LAKE) env lean Audit.lean
+
+figures:
+	$(PYTHON) numerics/run_all_figures.py
+
+paper:
+	cd $(PAPER_DIR) && \
+		$(PDFLATEX) -interaction=nonstopmode -jobname=$(PAPER_JOB) $(PAPER_TEX) > /dev/null && \
+		$(PDFLATEX) -interaction=nonstopmode -jobname=$(PAPER_JOB) $(PAPER_TEX) > /dev/null && \
+		$(PDFLATEX) -interaction=nonstopmode -jobname=$(PAPER_JOB) $(PAPER_TEX)
+	rm -f $(PAPER_DIR)/$(PAPER_JOB).aux $(PAPER_DIR)/$(PAPER_JOB).log $(PAPER_DIR)/$(PAPER_JOB).out $(PAPER_DIR)/$(PAPER_JOB).toc
+
+verify:
+	@echo "==> Checking for hardcoded machine paths..."
+	@! grep -rn --exclude-dir=__pycache__ --exclude-dir=preview "/home/" numerics/ paper/$(PAPER_TEX)
+	@echo "==> Checking Python syntax across numerics/..."
+	$(PYTHON) -c "import pathlib, py_compile; [py_compile.compile(str(p), doraise=True) for p in sorted(pathlib.Path('numerics').rglob('*.py'))]; print('All Python scripts compiled cleanly.')"
+	@echo "==> Running figure smoke tests (fig01, fig16, fig17, fig18)..."
+	$(PYTHON) numerics/run_all_figures.py --only 1 16 17 18
+	@if [ -d lean ]; then \
+		echo "==> Verifying Lean 4 proofs..."; \
+		cd lean && $(LAKE) build && $(LAKE) env lean Audit.lean; \
+	fi
+
+clean:
+	rm -f $(PAPER_DIR)/*.aux $(PAPER_DIR)/*.log $(PAPER_DIR)/*.out $(PAPER_DIR)/*.toc $(PAPER_DIR)/*.fls $(PAPER_DIR)/*.fdb_latexmk $(PAPER_DIR)/*.synctex.gz
+	rm -rf numerics/preview numerics/__pycache__ numerics/tracks/__pycache__ numerics/figures/__pycache__

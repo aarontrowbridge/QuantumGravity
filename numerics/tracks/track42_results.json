@@ -1,0 +1,320 @@
+{
+  "track": 42,
+  "title": "Big Bang Singularity Resolution, BKL Anisotropic Shear Taming, and BGV Geodesic Completeness",
+  "units": "Unreduced Planck units: M_Pl = G_N^{-1/2} = 1, G_N = 1, l_Pl = 1, t_Pl = 1",
+  "bianchi1_identity_checks": {
+    "dS4_K_err": 0.0,
+    "dS4_C2": 0.0,
+    "Kasner_K_err": 1.3322676295501878e-15,
+    "Kasner_C2_err": 1.7763568394002505e-15,
+    "Kasner_Ric2": 2.7733391199176196e-32,
+    "Milne_K": 4.930380657631324e-32,
+    "Milne_C2": 4.930380657631324e-32,
+    "Generic_C2_identity_rel_err": 5.658078560124501e-16,
+    "Bounce_K_rel_err": 1.3636149109330026e-16,
+    "Bounce_C2_rel_err": 3.3449092892945986e-16,
+    "max_check_err": 1.7763568394002505e-15
+  },
+  "benchmarks": {
+    "SM_plus_U1D": {
+      "parameters": {
+        "g_star": 1.815,
+        "eta_2_star": 1.418,
+        "M_star_MPl": 0.7422696190252055,
+        "Z_0": 0.6455,
+        "alpha_C": 0.5491866769945779,
+        "S_dS_min_nats": 1.7309050433001616,
+        "lambda_star": 0.15,
+        "H_UV_fp_MPl": 0.16597653257732306,
+        "K_UV_fp_MPl4": 0.01821369214306855,
+        "ell_core_lPl": 1.1134044285378082,
+        "H_UV_core_MPl": 0.8981462390204986,
+        "K_UV_core_MPl4": 15.61706666666667,
+        "rho_crit_MPl4": 0.5509641873278237,
+        "t_B_tPl": 0.23272820321344947,
+        "K_bounce_max_MPl4": 1022.6456811253533
+      },
+      "scenario_a_bkl_nogo": {
+        "rho_r0": 0.039788735772973836,
+        "Sigma0": 0.1,
+        "K_UV": 15.61706666666667,
+        "Omega_sigma_at_a10": 9.999413265570804e-05,
+        "Omega_sigma_at_a1": 0.013013874760137333,
+        "Omega_sigma_at_a1e_3": 1.0,
+        "one_minus_Omega_sigma_at_a1e_3_AS": 8.555992052357221e-21,
+        "one_minus_Omega_sigma_at_a1e_3_GR": 9.99900009999e-05,
+        "K_at_a1e_3": 2.1333333333333345e+33,
+        "C2_at_a1e_3": 2.1333333333333336e+33,
+        "G_eff_at_a1e_3": 8.555992052357223e-17,
+        "slope_1mOm_AS": 7.999999999987295,
+        "slope_1mOm_GR": 1.9968378833249583,
+        "slope_K_AS": -11.999999999999948,
+        "min_Omega_minus_lower_bound": 4.131655808009126e-09,
+        "max_self_consistency_err": 6.606319514540914e-16,
+        "proper_time_a1_to_a1e_3": 1.2901916964960638
+      },
+      "scenario_b_herglotz_weyl_ds4": {
+        "H_UV": 0.8981462390204986,
+        "K_UV_dS4": 15.617066666666664,
+        "alpha_C": 0.5491866769945779,
+        "rk4_convergence_rel_err": 4.2668658160409467e-10,
+        "sigma_0": 1.484539238050411,
+        "Omega_sigma_t0_herg": 0.4642961087023115,
+        "Omega_sigma_t2_herg": 8.64969944142794e-06,
+        "Omega_sigma_t2_nohair": 1.1564932957997764e-05,
+        "Omega_sigma_t2_gr": 0.19264271569142272,
+        "weyl_damping_extra_suppression_at_t2": 1.3370329265554877,
+        "C2_t0_herg": 184.71282672379994,
+        "C2_t2_herg": 0.0002720516921450742,
+        "C2_t2_nohair": 0.0003640022092866168,
+        "C2_t5_herg": 2.5739521908236275e-11,
+        "C2_t5_nohair": 3.441465476250916e-11,
+        "K_max_herg": 257.1268645874337,
+        "K_final_herg": 15.617066666666663,
+        "bgv_H_avg": 0.8981462390204986,
+        "bgv_past_null_affine_length": 1.1134044285378082,
+        "bgv_past_timelike_proper_time_gamma2": 0.6115998937245651,
+        "bgv_past_complete": false,
+        "honest_bgv_verdict": "Past-eternal UV-AS dS_4 keeps K <= 257.127 M_Pl^4 < inf and drives Omega_sigma -> 0 exponentially faster than cosmic no-hair, BUT because H_avg = H_UV = 0.8981 M_Pl > 0, the BGV theorem still implies past geodesic incompleteness (null affine length = 1/H_UV = 1.1134 t_Pl < inf)."
+      },
+      "scenario_c_unimodular_herglotz_bounce": {
+        "a_min": 1.0,
+        "rho_crit": 0.5509641873278237,
+        "t_B": 0.23272820321344947,
+        "H_max_iso": 1.074214455094252,
+        "H_dot_bounce_iso": 9.231493564267527,
+        "K_max_iso_exact": 1022.6456811253533,
+        "K_max_iso_num": 1022.6456811253533,
+        "max_friedmann_err_iso": 8.854028621385623e-15,
+        "max_K_formula_err_iso": 5.684341886080801e-13,
+        "bgv_integral_iso": 0.0,
+        "bgv_H_avg_iso": 0.0,
+        "bgv_evaded": true,
+        "globally_geodesically_complete": true,
+        "geodesic_completeness": [
+          {
+            "T_over_tB": 10.0,
+            "past_null_affine": 5.0729801838842805,
+            "null_lower_bound_T": 2.327282032134495,
+            "past_timelike_proper_p5": 0.9138172246677494,
+            "timelike_lower_bound": 0.4564175575187562
+          },
+          {
+            "T_over_tB": 100.0,
+            "past_null_affine": 155.34390809142747,
+            "null_lower_bound_T": 23.27282032134495,
+            "past_timelike_proper_p5": 17.65243276056352,
+            "timelike_lower_bound": 4.564175575187562
+          },
+          {
+            "T_over_tB": 999.9999999999999,
+            "past_null_affine": 4906.5410493454665,
+            "null_lower_bound_T": 232.72820321344946,
+            "past_timelike_proper_p5": 220.8511722518424,
+            "timelike_lower_bound": 45.641755751875614
+          }
+        ],
+        "Sigma_crit_bare_Omega0p5": 2.6312772893027914,
+        "Sigma_crit_bare_Omega0p1": 1.1767429773064844,
+        "Omega_sigma_herg_global_ceiling": 0.0724502932057958,
+        "Sigma_crit_herg_Omega0p5": null,
+        "Sigma_crit_herg_Omega0p1": null,
+        "demo_Sigma0": 1.3156386446513957,
+        "demo_bounce_bare": {
+          "sigma_B": 1.3156386446513957,
+          "Omega_sigma_bounce": 0.12499999999999999,
+          "H_dot_bounce": 9.808461912034247,
+          "K_bounce": 1462.0637472339033,
+          "C2_bounce": 15.978838767583653,
+          "C2_over_K_bounce": 0.010928961748633887
+        },
+        "demo_bounce_herg": {
+          "sigma_B": 0.7969439974112836,
+          "Omega_sigma_bounce": 0.045866159546724045,
+          "H_dot_bounce": 9.443200142604153,
+          "K_bounce": 1170.8898764883932,
+          "C2_bounce": 2.151344414928082,
+          "C2_over_K_bounce": 0.001837358455416971
+        },
+        "dyn_bare_summary": {
+          "max_friedmann_constraint_err": 2.538413923502958e-12,
+          "bgv_integral": 0.0,
+          "K_max": 1462.3550136884014,
+          "C2_max": 46.160054767603576,
+          "a_min_achieved": 1.0
+        },
+        "dyn_herg_summary": {
+          "max_friedmann_constraint_err": 2.1733725930062064e-12,
+          "bgv_integral": 0.0,
+          "K_max": 1170.906827218887,
+          "C2_max": 11.451285237669262,
+          "a_min_achieved": 1.0
+        },
+        "honest_bounce_caveat": "The symmetric bounce a(t) = a_min (1 + (t/t_B)^2)^{1/4} strictly evades BGV (H_avg = 0), is globally null- and timelike-geodesically complete, caps K(t) <= 3/t_B^4, and preserves a ghost-free spin-2 Herglotz propagator (0 < eta_2* < 2). Honestly, localized effective NEC violation (H_dot > 0 on |t| < t_B) requires a non-perturbative unimodular/limiting-curvature UV completion in the spin-0 sector, which remains a Tier-II covariant closure rather than a derivation from perturbative 1-loop FRG alone."
+      }
+    },
+    "Pure_4D_GR": {
+      "parameters": {
+        "g_star": 0.816,
+        "eta_2_star": 0.1755,
+        "M_star_MPl": 1.107018606925119,
+        "Z_0": 0.956125,
+        "alpha_C": 0.04588835141848607,
+        "S_dS_min_nats": 3.8499909970463153,
+        "lambda_star": 0.193,
+        "H_UV_fp_MPl": 0.28078438218862134,
+        "K_UV_fp_MPl4": 0.14917739971805727,
+        "ell_core_lPl": 1.6605279103876787,
+        "H_UV_core_MPl": 0.6022181221672648,
+        "K_UV_core_MPl4": 3.1566506666666667,
+        "rho_crit_MPl4": 1.2254901960784315,
+        "t_B_tPl": 0.15604712843580296,
+        "K_bounce_max_MPl4": 5059.38967119793
+      },
+      "scenario_a_bkl_nogo": {
+        "rho_r0": 0.039788735772973836,
+        "Sigma0": 0.1,
+        "K_UV": 3.1566506666666667,
+        "Omega_sigma_at_a10": 9.999919043123765e-05,
+        "Omega_sigma_at_a1": 0.015649459667303554,
+        "Omega_sigma_at_a1e_3": 1.0,
+        "one_minus_Omega_sigma_at_a1e_3_AS": 3.8466608896548156e-21,
+        "one_minus_Omega_sigma_at_a1e_3_GR": 9.99900009999e-05,
+        "K_at_a1e_3": 2.1333333333333345e+33,
+        "C2_at_a1e_3": 2.1333333333333336e+33,
+        "G_eff_at_a1e_3": 3.846660889654816e-17,
+        "slope_1mOm_AS": 7.99999999999429,
+        "slope_1mOm_GR": 1.9968378833249583,
+        "slope_K_AS": -11.999999999999977,
+        "min_Omega_minus_lower_bound": 9.18943133761986e-09,
+        "max_self_consistency_err": 8.794868671960965e-16,
+        "proper_time_a1_to_a1e_3": 1.4627846876423138
+      },
+      "scenario_b_herglotz_weyl_ds4": {
+        "H_UV": 0.6022181221672648,
+        "K_UV_dS4": 3.1566506666666663,
+        "alpha_C": 0.04588835141848607,
+        "rk4_convergence_rel_err": 8.884453044649554e-11,
+        "sigma_0": 2.214037213850238,
+        "Omega_sigma_t0_herg": 0.35065448666920374,
+        "Omega_sigma_t2_herg": 0.0008465283992137834,
+        "Omega_sigma_t2_nohair": 0.0009192166731430283,
+        "Omega_sigma_t2_gr": 0.05709112920110146,
+        "weyl_damping_extra_suppression_at_t2": 1.0858663146998428,
+        "C2_t0_herg": 380.90035261961606,
+        "C2_t2_herg": 0.006026726311347112,
+        "C2_t2_nohair": 0.006550499077936439,
+        "C2_t5_herg": 1.0567068369008249e-07,
+        "C2_t5_nohair": 1.1473204675723196e-07,
+        "K_max_herg": 575.5760130604069,
+        "K_final_herg": 3.1566506666734275,
+        "bgv_H_avg": 0.6022181221672648,
+        "bgv_past_null_affine_length": 1.6605279103876787,
+        "bgv_past_timelike_proper_time_gamma2": 0.9121381840141408,
+        "bgv_past_complete": false,
+        "honest_bgv_verdict": "Past-eternal UV-AS dS_4 keeps K <= 575.576 M_Pl^4 < inf and drives Omega_sigma -> 0 exponentially faster than cosmic no-hair, BUT because H_avg = H_UV = 0.6022 M_Pl > 0, the BGV theorem still implies past geodesic incompleteness (null affine length = 1/H_UV = 1.6605 t_Pl < inf)."
+      },
+      "scenario_c_unimodular_herglotz_bounce": {
+        "a_min": 1.0,
+        "rho_crit": 1.2254901960784315,
+        "t_B": 0.15604712843580296,
+        "H_max_iso": 1.6020801055807241,
+        "H_dot_bounce_iso": 20.53328531758035,
+        "K_max_iso_exact": 5059.38967119793,
+        "K_max_iso_num": 5059.38967119793,
+        "max_friedmann_err_iso": 1.9484414082171497e-14,
+        "max_K_formula_err_iso": 2.7284841053187847e-12,
+        "bgv_integral_iso": 0.0,
+        "bgv_H_avg_iso": 0.0,
+        "bgv_evaded": true,
+        "globally_geodesically_complete": true,
+        "geodesic_completeness": [
+          {
+            "T_over_tB": 10.0,
+            "past_null_affine": 3.4014957335481424,
+            "null_lower_bound_T": 1.5604712843580295,
+            "past_timelike_proper_p5": 0.6127257111755866,
+            "timelike_lower_bound": 0.3060335972824149
+          },
+          {
+            "T_over_tB": 100.0,
+            "past_null_affine": 104.16000485952989,
+            "null_lower_bound_T": 15.604712843580296,
+            "past_timelike_proper_p5": 11.83617371748282,
+            "timelike_lower_bound": 3.0603359728241495
+          },
+          {
+            "T_over_tB": 1000.0,
+            "past_null_affine": 3289.8962426162198,
+            "null_lower_bound_T": 156.04712843580296,
+            "past_timelike_proper_p5": 148.0834328015353,
+            "timelike_lower_bound": 30.603359728241497
+          }
+        ],
+        "Sigma_crit_bare_Omega0p5": 3.9242787857369743,
+        "Sigma_crit_bare_Omega0p1": 1.7549908255136413,
+        "Omega_sigma_herg_global_ceiling": 0.8670770368304185,
+        "Sigma_crit_herg_Omega0p5": 6.031288269728353,
+        "Sigma_crit_herg_Omega0p1": 1.8658821150081555,
+        "demo_Sigma0": 1.9621393928684872,
+        "demo_bounce_bare": {
+          "sigma_B": 1.9621393928684872,
+          "Omega_sigma_bounce": 0.125,
+          "H_dot_bounce": 21.81661564992912,
+          "K_bounce": 7233.346170540787,
+          "C2_bounce": 79.05296361246768,
+          "C2_over_K_bounce": 0.010928961748633888
+        },
+        "demo_bounce_herg": {
+          "sigma_B": 1.8343660361126224,
+          "Omega_sigma_bounce": 0.10925021503378385,
+          "H_dot_bounce": 21.654918235728193,
+          "K_bounce": 6928.962047468403,
+          "C2_bounce": 60.38689934749682,
+          "C2_over_K_bounce": 0.008715143615133533
+        },
+        "dyn_bare_summary": {
+          "max_friedmann_constraint_err": 5.60440582830779e-12,
+          "bgv_integral": -2.220446049250313e-16,
+          "K_max": 7234.787168648586,
+          "C2_max": 228.3701076761483,
+          "a_min_achieved": 1.0
+        },
+        "dyn_herg_summary": {
+          "max_friedmann_constraint_err": 5.437428285404167e-12,
+          "bgv_integral": 0.0,
+          "K_max": 6929.936183035169,
+          "C2_max": 187.62246291434963,
+          "a_min_achieved": 1.0
+        },
+        "honest_bounce_caveat": "The symmetric bounce a(t) = a_min (1 + (t/t_B)^2)^{1/4} strictly evades BGV (H_avg = 0), is globally null- and timelike-geodesically complete, caps K(t) <= 3/t_B^4, and preserves a ghost-free spin-2 Herglotz propagator (0 < eta_2* < 2). Honestly, localized effective NEC violation (H_dot > 0 on |t| < t_B) requires a non-perturbative unimodular/limiting-curvature UV completion in the spin-0 sector, which remains a Tier-II covariant closure rather than a derivation from perturbative 1-loop FRG alone."
+      }
+    }
+  },
+  "lean4_ready_algebraic_inequalities": [
+    {
+      "id": "T42_1_bkl_isotropic_G_nogo",
+      "statement": "For G_eff <= G_N (G_eff > 0), rho_r0 > 0, Sigma_0 > 0, a > 0: Omega_sigma = (Sigma_0^2 a^{-6}) / (8 pi G_eff rho_r0 a^{-4} + Sigma_0^2 a^{-6}) >= Sigma_0^2 / (Sigma_0^2 + 8 pi G_N rho_r0 a^2) -> 1 as a -> 0^+."
+    },
+    {
+      "id": "T42_2_weyl_stiffness_positivity",
+      "statement": "For 0 < eta_2* < 2, alpha_C = eta_2* / (4 - eta_2*) in (0, 1), so for all sigma != 0, M_* > 0: gamma_W(sigma) = alpha_C M_* (sigma^2/M_*^2) / (1 + sigma^2/M_*^2)^{eta_2*/2} > 0, and sigma_eff^2 = sigma^2 / (1 + alpha_C sigma^2 / M_*^2) < min(sigma^2, M_*^2 / alpha_C)."
+    },
+    {
+      "id": "T42_3_bgv_ds4_incompleteness",
+      "statement": "For H(t) = H_UV > 0 on (-inf, 0]: past null affine integral int_{-inf}^0 exp(H_UV t) dt = 1 / H_UV < infinity (finite past affine length)."
+    },
+    {
+      "id": "T42_4_bounce_kretschmann_ceiling",
+      "statement": "For a(t) = a_min (1 + (t/t_B)^2)^{1/4} (a_min > 0, t_B > 0) and tau = t/t_B: K(t) = (3 / (2 t_B^4)) (tau^4 - 2 tau^2 + 2) / (1 + tau^2)^4 <= 3 / t_B^4 for all tau in R, since 2(1+s)^4 - (s^2 - 2s + 2) = s(2s^3 + 8s^2 + 11s + 10) >= 0 for s = tau^2 >= 0."
+    },
+    {
+      "id": "T42_5_bounce_bgv_evasion_completeness",
+      "statement": "For a(t) = a_min (1 + (t/t_B)^2)^{1/4}: (i) H(-t) = -H(t) => int_{-T}^{+T} H(t) dt = 0; (ii) a(t)/a_min >= 1 => int_{-T}^0 (a(t)/a_min) dt >= T -> +inf (null complete); (iii) 1/sqrt(1 + (p_0/a(t))^2) >= 1/sqrt(1 + (p_0/a_min)^2) > 0 => past/future timelike complete."
+    },
+    {
+      "id": "T42_6_bounce_bkl_shear_threshold",
+      "statement": "At the bounce (H = 0, sigma_dot = 0): C^2(0) = (16/3) sigma_B^4 and K(0) = 12 H_dot_B^2 + 16 H_dot_B sigma_B^2 + 12 sigma_B^4, so C^2(0)/K(0) < 4/9 strictly for all H_dot_B > 0, sigma_B >= 0. With Herglotz Weyl stiffness, Omega_sigma^Herg(0) < M_*^2 / (8 pi alpha_C rho_crit) = 1 / (8 pi alpha_C) globally for ALL initial anisotropies Sigma_0 when rho_crit = M_Pl^4 / g_*!"
+    }
+  ]
+}

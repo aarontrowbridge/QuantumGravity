@@ -1,0 +1,102 @@
+# Numerical Audits & Publication Figure Generators
+
+This directory contains all **45 numerical track scripts** (`tracks/track1`–`track46`, omitting unused index `track3`), **11 cached high-precision JSON result bundles** (`tracks/track36_results.json`–`track46_results.json`), the unified Nature/PRX plotting style module (`qg_pub_style.py`), and all **18 master figure generators** (`figures/make_fig01.py`–`make_fig18.py`).
+
+All scripts use portable `pathlib.Path(__file__).resolve()` paths and can be executed from **any working directory**.
+
+## Running Scripts
+
+```bash
+# Regenerate all 18 vector master PDFs into paper/figures/
+python3 numerics/run_all_figures.py
+
+# Regenerate specific figures (e.g., Figs. 1, 16, 17, 18)
+python3 numerics/run_all_figures.py --only 1 16 17 18
+
+# Run any individual figure generator directly
+python3 numerics/figures/make_fig01.py
+
+# Run any individual numerical audit track
+python3 numerics/tracks/track36_bh_mass_inflation_ori.py
+```
+
+- Vector master PDFs are written to `paper/figures/figXX_*.pdf`.
+- Diagnostic preview PNGs are written to `numerics/preview/` (gitignored; created automatically).
+- Cached JSON outputs for Tracks 36–46 are written to and read from `numerics/tracks/trackXX_results.json`.
+
+---
+
+## Master Figure Generators (`numerics/figures/`)
+
+| Script | Output PDF (`paper/figures/`) | Topic |
+| :--- | :--- | :--- |
+| `make_fig01.py` | `fig01_ir_cq_master.pdf` | Infrared cutoff-free CQ gravity bounds & $0.84\,\mu\mathrm{m}$ Osmium falsification blueprint |
+| `make_fig02.py` | `fig02_uv_herglotz_landscape.pdf` | 4D Herglotz spectral-FRG fixed point & Standard Model + dark $U(1)_D$ matter landscape |
+| `make_fig03.py` | `fig03_uv_multiloop_gauge.pdf` | Multi-loop Cutkosky Dalitz cuts ($L \le 4$), Goroff–Sagnotti $C^3$, gauge stability & mSTI |
+| `make_fig04.py` | `fig04_uv_bootstrap_sm_cdt.pdf` | 4-graviton UV positivity bootstrap, 4-scheme FRG audit, SM + $U(1)_D$ RG & 4D CDT |
+| `make_fig05.py` | `fig05_constructive_os_lve.pdf` | Constructive continuum limit, OS reflection positivity, LVE resummation & non-triviality |
+| `make_fig06.py` | `fig06_constructive_bkar_unimodular.pdf` | Multi-scale BKAR disk, exponential unimodular gravity, Kotecký–Preiss & OS4 cluster decay |
+| `make_fig07.py` | `fig07_constructive_ir_largenv_fp.pdf` | Constructive IR–UV duality, large-$N_v$ contraction & phase-cell Faddeev–Popov ghost audit |
+| `make_fig08.py` | `fig08_curved_ds4_master.pdf` | Curved $\mathrm{dS}_4$ principal-series positivity, quasinormal modes & inhomogeneous backreaction |
+| `make_fig09.py` | `fig09_curved_bh_page_unimodular.pdf` | Regular black-hole singularity resolution, covariant Wald thermodynamics & Page curve |
+| `make_fig10.py` | `fig10_empirical_cmb_gw_shortrange.pdf` | Empirical confrontation: 2025 ACT DR6 CMB, gravitational waves & Eöt-Wash short-range bounds |
+| `make_fig11.py` | `fig11_empirical_master_map.pdf` | Asymptotically safe $\mathrm{dS}_4$ horizon entropy floor & 46-decade empirical landscape map |
+| `make_fig12.py` | `fig12_levelb_bphz_microstates.pdf` | Level-B 4D phase-cell BPHZ Zimmermann-forest subtraction & Sen–Cardy BH microstates |
+| `make_fig13.py` | `fig13_lambda_origin_desi_dr2.pdf` | Origin of $\Lambda_{\mathrm{obs}} \sim 10^{-122}\,M_{\mathrm{Pl}}^2$ via Unimodular Herglotz CKN & DESI DR2 |
+| `make_fig14.py` | `fig14_qg_complexity_impurity_bridge.pdf` | Gravity–Impurity BQP complexity cliff, Python's Lunch collapse & early-FTQC blueprint |
+| `make_fig15.py` | `fig15_pure_gr_levelc_bridge.pdf` | Pure 4D GR ($N_v = 0$) constructive Level-(C) breakthrough on $SL(4,\mathbb{R})/SO(4)$ |
+| `make_fig16.py` | `fig16_bh_dynamics_kerr_unitarity.pdf` | Ori mass inflation taming, 50-digit Kerr–Herglotz ring regularity, echoes & unitary S-matrix |
+| `make_fig17.py` | `fig17_de_microscopic_perturbations_omega.pdf` | Microscopic Bianchi dark energy, 18-point RSD / Planck ISW perturbations & $\Omega_\Lambda$ fixed point |
+| `make_fig18.py` | `fig18_bigbang_inflation_dm_weyl.pdf` | Nonsingular BKL-free bounce, ACT DR6 reheating, trans-Planckian WKB, $U(1)_D$ DM & Weyl hypothesis |
+
+---
+
+## Numerical Track Scripts (`numerics/tracks/`)
+
+| Track | Script | Scope |
+| :---: | :--- | :--- |
+| 1 | `track1_cutoff_free_cq.py` | 3D Fourier Cauchy–Schwarz cutoff-free classical–quantum gravity bounds |
+| 2 | `track2_scale_invariant_frg.py` | Scale-invariant 4D Herglotz spectral-FRG integrating-factor fixed-point solver |
+| 4 | `track4_ds_qnm_and_inflation.py` | Curved $\mathrm{dS}_4$ quasinormal modes and Starobinsky-like inflation benchmarks |
+| 5 | `track5_spin2_sm_herglotz_landscape.py` | Spin-2 graviton anomalous dimension landscape across SM, $U(1)_D$, $SU(5)$, $SO(10)$ |
+| 6 | `track6_ds4_kl_and_collider.py` | $\mathrm{dS}_4$ Källén–Lehmann principal series and collider dark-sector reach |
+| 7 | `track7_cq_experimental_blueprint.py` | Sub-micron Osmium CQ falsification blueprint & Fuchs 2024 lock-in analysis |
+| 8 | `track8_york_dewitt_starobinsky_act2025.py` | York–DeWitt conformal factor and 2025 ACT DR6 Starobinsky confrontation |
+| 9 | `track9_ds4_entropy_and_master_data.py` | $\mathrm{dS}_4$ horizon entropy floor and 46-decade master empirical synthesis |
+| 10 | `track10_bayesian_cmb_and_eotwash.py` | Bayesian CMB likelihoods and Eöt-Wash 2020 short-range Yukawa constraints |
+| 11 | `track11_regular_bh_and_singularity_nogo.py` | Regular black-hole cores and linear/exponential-sum singularity no-go audits |
+| 12 | `track12_kappa_sensitivity_and_msti.py` | Regulator sensitivity ($\kappa$) and modified Slavnov–Taylor identity (mSTI) restoration |
+| 13 | `track13_parameter_free_vertex_and_gauge.py` | Zero-parameter 't Hooft–Veltman + Reuter spin-2 vertex and gauge stability ($\alpha \in [0, 4]$) |
+| 14 | `track14_dynamical_ds4_backreaction.py` | Dynamical $\mathrm{dS}_4$ backreaction and Herglotz memory relaxation |
+| 15 | `track15_pbh_remnants_and_et_reach.py` | Primordial black-hole cold remnants and Einstein Telescope SGWB reach |
+| 16 | `track16_two_loop_goroff_sagnotti_and_msti.py` | Two-loop Goroff–Sagnotti $C^3$ sunset, recursive Dalitz cuts ($L \le 4$) & optical-theorem mSTI |
+| 17 | `track17_inhomogeneous_ds4_and_sgwb.py` | Inhomogeneous $\mathrm{dS}_4$ perturbations, IR graviton loop resummation & SGWB |
+| 18 | `track18_efthedron_positivity_and_schemes.py` | 4-graviton EFThedron Hankel positivity bounds & 4-scheme FRG robustness audit |
+| 19 | `track19_covariant_wald_nonlocal_action.py` | Covariant diffeomorphism-invariant Wald entropy & singularity-resolution trichotomy |
+| 20 | `track20_covariant_regular_bh_action.py` | Exact covariant variational regular black hole, cold remnant & logarithmic entropy |
+| 21 | `track21_finite_t_crossing_bootstrap.py` | Finite-$t$ smeared positivity & crossing-symmetric 4-graviton bootstrap island |
+| 22 | `track22_sm_unification_and_cdt.py` | 2-loop SM + dark $U(1)_D$ RG unification ($M_H$) & 4D CDT spectral dimension |
+| 23 | `track23_page_curve_and_unimodular_cc.py` | Unitary cold-remnant Page curve & unimodular cosmological-constant stability |
+| 24 | `track24_constructive_os_banach_continuum.py` | Lanford–Kantorovich Banach fixed-point certificate & OS reflection positivity |
+| 25 | `track25_constructive_lve_and_continuum_banach.py` | Infinite-dimensional continuum Banach contraction & Rivasseau LVE non-triviality |
+| 26 | `track26_multiscale_bkar_cluster_expansion.py` | Multi-scale Herglotz slice decomposition, BKAR tree expansion & OS4 cluster decay |
+| 27 | `track27_exponential_unimodular_herglotz_kp.py` | Exponential unimodular gravity ($\det e^{\kappa h} = 1$) & Kotecký–Preiss convergence |
+| 28 | `track28_large_nv_ir_freedom_rg_contraction.py` | Large-$N_v$ Gawedzki–Kupiainen weak-coupling limit & RG contraction |
+| 29 | `track29_phase_cell_bphz_fp_ghost.py` | 4D phase-cell localization & exponential-unimodular Faddeev–Popov ghost bounds |
+| 30 | `track30_bphz_forest_fp_shooting.py` | Level-B 4D phase-cell BPHZ Zimmermann-forest subtraction & FP shooting |
+| 31 | `track31_sen_cardy_bh_microstates.py` | Microscopic 4D black-hole logarithmic entropy (Sen 1-loop + Carlip Cardy) |
+| 32 | `track32_unimodular_lambda_desi_dr2.py` | Unimodular Herglotz CKN origin of $\Lambda_{\mathrm{obs}}$ & 2025 DESI DR2 confrontation |
+| 33 | `track33_qg_bqp_complexity_cliff.py` | Gravity–Impurity BQP complexity cliff, Python's Lunch & early-FTQC resource compilation |
+| 34 | `track34_pure_gr_levelc_sdiff_os.py` | Pure 4D GR ($N_v = 0$) Level-(C) $SL(4,\mathbb{R})/SO(4)$ Monte Carlo & Gribov convexity |
+| 35 | `track35_sobolev_varadhan_continuum_bridge.py` | Continuum-limit Sobolev $H^s$ tightness, CAT(0) Karcher averaging & Varadhan bridge |
+| 36 | `track36_bh_mass_inflation_ori.py` | Inner-horizon Ori mass inflation ODEs & Herglotz core stabilization (+ `track36_results.json`) |
+| 37 | `track37_kerr_herglotz_eht_echoes.py` | 50-digit covariant Kerr–Herglotz ring regularity, EHT shadows & GW echoes (+ `track37_results.json`) |
+| 38 | `track38_bh_unitary_smatrix_islands.py` | Explicit 10-/12-qubit unitary BH evaporation S-matrix & pair-production suppression (+ `track38_results.json`) |
+| 39 | `track39_de_microscopic_bianchi_kernel.py` | Microscopic Unimodular Bianchi-exchange dark-energy kernel $Q(z)$ (+ `track39_results.json`) |
+| 40 | `track40_de_perturbations_cmb_fs8.py` | Linear perturbation cosmology: 18-point RSD $f\sigma_8(z)$, Sorkin CMB & Planck ISW (+ `track40_results.json`) |
+| 41 | `track41_unimodular_omega_lambda_fixedpoint.py` | Self-consistent Unimodular $(\Lambda, V_4)$ Banach fixed point for $\Omega_{\Lambda,0}$ (+ `track41_results.json`) |
+| 42 | `track42_bigbang_bkl_bgv_herglotz.py` | Nonsingular Herglotz bounce, BGV evasion & BKL shear ceiling (+ `track42_results.json`) |
+| 43 | `track43_uv_to_starobinsky_reheating.py` | UV fixed point $\to$ Starobinsky plateau attractor & Boltzmann reheating (+ `track43_results.json`) |
+| 44 | `track44_transplanckian_bogoliubov_fnl.py` | Trans-Planckian Herglotz dispersion, exact Bogoliubov $\lvert\beta_k\rvert^2$ & $f_{\mathrm{NL}}$ (+ `track44_results.json`) |
+| 45 | `track45_dark_matter_u1d_remnants_relic.py` | Built-in dark matter relic abundance ($3.44\,\mathrm{meV}$ dark $U(1)_D$ + cold remnants) (+ `track45_results.json`) |
+| 46 | `track46_weyl_curvature_hypothesis_entropy.py` | Penrose's Weyl Curvature Hypothesis on $S^4$ & 122-decade entropy arrow (+ `track46_results.json`) |

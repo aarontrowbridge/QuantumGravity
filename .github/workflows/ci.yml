@@ -1,0 +1,73 @@
+name: Verify QuantumGravity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-hygiene-and-figures:
+    name: Python Path Hygiene & Figure Smoke Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install numerical dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy matplotlib
+
+      - name: Check portable path hygiene
+        run: |
+          ! grep -rn --exclude-dir=__pycache__ --exclude-dir=preview "/home/" numerics/ paper/qg_spectral_closures.tex
+
+      - name: Syntax-check all Python scripts
+        run: |
+          python -c "import pathlib, py_compile; files = sorted(pathlib.Path('numerics').rglob('*.py')); [py_compile.compile(str(p), doraise=True) for p in files]; print(f'py_compile passed for {len(files)} files.')"
+
+      - name: Run master figure smoke tests (Figs 1, 16, 17, 18)
+        run: |
+          python numerics/run_all_figures.py --only 1 16 17 18
+          test -s paper/figures/fig01_ir_cq_master.pdf
+          test -s paper/figures/fig16_bh_dynamics_kerr_unitarity.pdf
+          test -s paper/figures/fig17_de_microscopic_perturbations_omega.pdf
+          test -s paper/figures/fig18_bigbang_inflation_dm_weyl.pdf
+
+  lean4-verification:
+    name: Lean 4 Machine-Checked Proofs (98/98)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        if: hashFiles('lean/lean-toolchain') != ''
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Configure git credentials for private CausalSpectralClosures dependency
+        if: hashFiles('lean/lean-toolchain') != ''
+        env:
+          # While aarontrowbridge/CausalSpectralClosures is private, provide a fine-grained PAT
+          # with Contents:read on CausalSpectralClosures as repository secret CAUSAL_SPECTRAL_CLOSURES_TOKEN
+          # (falls back to GITHUB_TOKEN once CausalSpectralClosures is public).
+          DEP_TOKEN: ${{ secrets.CAUSAL_SPECTRAL_CLOSURES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global url."https://x-access-token:${DEP_TOKEN}@github.com/".insteadOf "https://github.com/"
+
+      - name: Build and verify Lean 4 proofs
+        if: hashFiles('lean/lean-toolchain') != ''
+        working-directory: lean
+        run: |
+          lake exe cache get || true
+          lake build
+          lake env lean Audit.lean
+          ! grep -rn "\bsorry\b" --include="*.lean" --exclude-dir=.lake .

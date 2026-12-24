@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Causal Spectral Closures for Quantum Gravity"
+message: "If you use the manuscript, Lean 4 proofs, or numerical scripts in this repository, please cite this work."
+type: software
+authors:
+  - family-names: Trowbridge
+    given-names: Aaron
+    city: Brooklyn
+    region: NY
+    country: US
+date-released: "2026-12-24"
+version: "24.0.0"
+repository-code: "https://github.com/aarontrowbridge/QuantumGravity"
+license:
+  - PolyForm-Noncommercial-1.0.0
+  - CC-BY-NC-SA-4.0
+keywords:
+  - quantum gravity
+  - asymptotic safety
+  - Herglotz-Nevanlinna functions
+  - causal spectral closures
+  - constructive quantum field theory
+  - Osterwalder-Schrader reflection positivity
+  - regular black holes
+  - cosmology
+  - dark energy
+  - quantum complexity
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Causal Spectral Closures for Quantum Gravity"
+  authors:
+    - family-names: Trowbridge
+      given-names: Aaron
+  year: 2026
+  month: 12
+  url: "https://github.com/aarontrowbridge/QuantumGravity"

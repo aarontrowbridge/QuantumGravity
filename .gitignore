@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Numerics generated preview PNGs (vector PDFs live in paper/figures/)
+numerics/preview/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Lean 4 / Lake build artifacts
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/

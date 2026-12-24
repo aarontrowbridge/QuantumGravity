@@ -56,13 +56,14 @@ CausalSpectralClosures @ 13e7690   (28 shared core theorems)
             ├── QuantumGravity/QGSpectralClosures.lean
             └── Audit.lean         (#print axioms -> [propext, Classical.choice, Quot.sound])
         └── QuantumGravity/qg_goal/ (outside lean/, anti-cheat locked Frontier-1 target)
-            ├── QGContinuumTarget.lean      (subgoal_2: 0 sorry; subgoal_1: 1 open sorry)
-            ├── SubGoal1Bridge.lean         (984 lines, 0 sorry: bare SL4 Schur OS RP & Balaban atomic bridge)
-            └── SubGoal1AnalyticBounds.lean (489 lines, 0 sorry: Pure 4D GR brackets & all-scale NK/BK/IR-AF certificate)
+            ├── QGContinuumTarget.lean          (subgoal_2: 0 sorry; subgoal_1: 1 open sorry)
+            ├── SubGoal1Bridge.lean             (984 lines, 0 sorry: bare SL4 Schur OS RP & Balaban atomic bridge)
+            ├── SubGoal1AnalyticBounds.lean     (489 lines, 0 sorry: Pure 4D GR brackets & all-scale NK/BK/IR-AF cert)
+            └── SubGoal1LiteralMeasureOSRP.lean (875 lines, 0 sorry: literal S_4 x Z_L^4 hypercubic, measure CS & RG tower)
 ```
 
 - **Tier I (Exact Theorems):** `132 / 132` Lean 4 (`v4.37.1`) proofs, `0` `sorry`, strictly standard axioms (`v35` arXiv snapshot documents `#1–#127`; `#128–#132` extend the discrete/quantum constructive bridge in `lean/`).
-- **Locked Frontier-1 Target ([`qg_goal/`](qg_goal/)):** `QGContinuumTarget.lean` states unconditional 4D unimodular quantum gravity existence directly on `qgBareAction4D` and Mathlib `SchwartzMap (Fin 4 → ℝ) ℝ`. The OS-to-complete-Hilbert-space exit (`subgoal_2_qg_os_to_hilbert_reconstruction`), the bare `SL(4,ℝ)/SO(4)` Schur OS RP & Balaban atomic bridge ([`SubGoal1Bridge.lean`](qg_goal/SubGoal1Bridge.lean), `984` lines), and the Pure 4D GR analytic bounds ([`SubGoal1AnalyticBounds.lean`](qg_goal/SubGoal1AnalyticBounds.lean), `489` lines) are all **proved with `0` `sorry`**; **1** open `sorry` leaf remains (`subgoal_1_bare_sl4_multiscale_balaban_continuum_construction`, since IR asymptotic freedom on $`SL(4,\mathbb{R})/SO(4)`$ leaves no strong-coupling wall).
+- **Locked Frontier-1 Target ([`qg_goal/`](qg_goal/)):** `QGContinuumTarget.lean` states unconditional 4D unimodular quantum gravity existence directly on `qgBareAction4D` and Mathlib `SchwartzMap (Fin 4 → ℝ) ℝ`. The OS-to-complete-Hilbert-space exit (`subgoal_2_qg_os_to_hilbert_reconstruction`), [`SubGoal1Bridge.lean`](qg_goal/SubGoal1Bridge.lean) (`984` lines), [`SubGoal1AnalyticBounds.lean`](qg_goal/SubGoal1AnalyticBounds.lean) (`489` lines), and [`SubGoal1LiteralMeasureOSRP.lean`](qg_goal/SubGoal1LiteralMeasureOSRP.lean) (`875` lines) are all **proved with `0` `sorry`**; **1** open `sorry` leaf remains (`subgoal_1_bare_sl4_multiscale_balaban_continuum_construction`, since IR asymptotic freedom on $`SL(4,\mathbb{R})/SO(4)`$ leaves no strong-coupling wall).
 - **Tier II (Numerical Closures):** `61` pure-NumPy scripts (`numerics/tracks/`) + `26` vector PDF generators (`numerics/figures/`).
 - **Tier III (Empirical Verdict):** 12 published 2016–2025 datasets + 5 decisive 2026–2040 gates.
 - **Honest Open Frontiers (Sec. 8):** (1) closing `subgoal_1` in [`qg_goal/QGContinuumTarget.lean`](qg_goal/QGContinuumTarget.lean) (unbroken literal bare-lattice Balaban RG on `qgBareAction4D`); (2) exascale 3+1D AMR relativity & $L \gtrsim 32^4$ dynamical-fermion CDT/EDT lattices; (3) the 2026–2040 experimental verdict.
@@ -84,7 +85,7 @@ make paper     # Compile 71-page monograph PDF (pdflatex x 3)
 
 - `paper/` — `qg_spectral_closures.tex`, compiled `qg_spectral_closures_v35.pdf`, and `figures/` (`26` vector PDFs)
 - `lean/` — `QuantumGravity/QGSpectralClosures.lean`, `Audit.lean`, `lakefile.lean`, `lake-manifest.json`
-- `qg_goal/` — immutable Frontier-1 North Star (`QGContinuumTarget.lean`, `SubGoal1Bridge.lean`, `SubGoal1AnalyticBounds.lean`, `README.md`; kept outside `lean/`)
+- `qg_goal/` — immutable Frontier-1 North Star (`QGContinuumTarget.lean`, `SubGoal1Bridge.lean`, `SubGoal1AnalyticBounds.lean`, `SubGoal1LiteralMeasureOSRP.lean`, `README.md`; kept outside `lean/`)
 - `numerics/` — `tracks/` (`61` audit scripts + JSONs), `figures/` (`26` figure scripts), `run_all_figures.py`
 
 ---

@@ -12,6 +12,7 @@ It lives cleanly outside `lean/` so that the verified library (`make verify` / `
 | **OS → Complete Hilbert Space Exit (`subgoal_2`)** | `qg_goal/QGContinuumTarget.lean` | **PROVED (`0 sorry`)** via `#132` + `#5` | Strictly `[propext, Classical.choice, Quot.sound]` |
 | **Zero-`sorry` `subgoal_1` Bridge (`984` lines)** | `qg_goal/SubGoal1Bridge.lean` | **PROVED (`0 sorry`)** — reflection-symmetrized bare `SL(4,ℝ)/SO(4)` Schur OS RP & Balaban atomic decomposition | Strictly `[propext, Classical.choice, Quot.sound]` |
 | **Zero-`sorry` Analytic Bounds (`489` lines)** | `qg_goal/SubGoal1AnalyticBounds.lean` | **PROVED (`0 sorry`)** — Pure 4D GR `α_GR` brackets, `λ_BE > 18`, `C_BS < 27`, midpoint coercivity, all-scale `#131–#132` NK/BK/IR-AF certificate | Strictly `[propext, Classical.choice, Quot.sound]` |
+| **Zero-`sorry` Literal Measure & RG Tower (`875` lines)** | `qg_goal/SubGoal1LiteralMeasureOSRP.lean` | **PROVED (`0 sorry`)** — literal `S_4 ⋉ ℤ_L^4` hypercubic invariance, `MeasureTheory.integral` Cauchy–Schwarz & `Θ`-invariance, `k`-scale `qgCoarsePow` RG tower | Strictly `[propext, Classical.choice, Quot.sound]` |
 | **Single Open Frontier-1 Leaf (`subgoal_1`)** | `qg_goal/QGContinuumTarget.lean` | **1 `sorry`** (multiscale Balaban RG on `qgBareAction4D`) | `sorryAx` (isolated to `subgoal_1` only) |
 | **Immutable Final Target** | `constructive_4d_unimodular_quantum_gravity_existence` | Compiles cleanly; depends **only** on `subgoal_1` | `[propext, Classical.choice, Quot.sound, sorryAx]` |
 
@@ -58,6 +59,7 @@ To also verify the standalone zero-`sorry` bare `SL(4,ℝ)/SO(4)` OS RP and Bala
 cd repos/QuantumGravity/lean
 lake env lean -DwarningAsError=true ../qg_goal/SubGoal1Bridge.lean
 lake env lean -DwarningAsError=true ../qg_goal/SubGoal1AnalyticBounds.lean
+lake env lean -DwarningAsError=true ../qg_goal/SubGoal1LiteralMeasureOSRP.lean
 ```
 
 *(Note: because `qgBareAction4D` uses a one-sided forward difference `g(x)⁻¹(g(x + e_μ) - g(x))`, `SubGoal1Bridge.lean` proves exact `Θ`-invariance and `M`-channel Schur OS RP for the reflection-symmetrized bare action `qgBareAction4D_symm`, while proving translation invariance, positivity, and spatial Maurer–Cartan `Θ`-equivariance for raw `qgBareAction4D`.)*

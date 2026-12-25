@@ -961,7 +961,7 @@ def compute_microstates_laplace_and_specific_heat() -> dict:
             beta = beta_ratio * beta_min
             # Exact real-axis quadrature over stable phase [M_crit, M_turn]
             integrand = np.exp(S_quad - beta * M_quad)
-            _trapz = getattr(np, "trapezoid", np.trapz)
+            _trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
             Z_real = float(_trapz(integrand, M_quad))
             # Find cold saddle r_- in (r_crit, r_turn) where T_H(r_-) = 1/beta
             r_lo, r_hi = r_crit, r_turn

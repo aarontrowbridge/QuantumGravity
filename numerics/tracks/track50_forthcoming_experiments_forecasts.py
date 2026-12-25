@@ -70,7 +70,8 @@ import matplotlib.pyplot as plt
 
 OUT_DIR = str(pathlib.Path(__file__).resolve().parent)
 os.makedirs(OUT_DIR, exist_ok=True)
-_trapz = getattr(np, "trapezoid", np.trapz)
+# np.trapz no longer exists in current NumPy (checked with 2.4.6); hasattr avoids evaluating it.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 # =============================================================================
 # Fundamental Physical Constants (SI & Natural Units)

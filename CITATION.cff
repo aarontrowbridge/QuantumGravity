@@ -1,37 +1,26 @@
 cff-version: 1.2.0
-title: "Causal Spectral Closures for Quantum Gravity"
-message: "If you use the manuscript, Lean 4 proofs, or numerical scripts in this repository, please cite this work."
+title: "QuantumGravity: an exploratory project on positivity and gravity"
+message: "If you use this repository, please cite it."
 type: software
+abstract: >-
+  An exploratory project on what positivity of spectral weights implies for gravity:
+  a short paper on a positivity criterion for matter-dressed graviton exchange, a long
+  exploratory manuscript, numerical scripts and Lean 4 files. It is not a theory of
+  quantum gravity and has not been peer reviewed. docs/STATUS_OF_IDEAS.md says where
+  each idea stands, docs/WHAT_IS_PROVED.md what the Lean theorems state.
 authors:
   - family-names: Trowbridge
     given-names: Aaron
     city: Brooklyn
     region: NY
     country: US
-date-released: "2026-12-24"
-version: "35.0.0"
 repository-code: "https://github.com/aarontrowbridge/QuantumGravity"
 license:
   - PolyForm-Noncommercial-1.0.0
   - CC-BY-NC-SA-4.0
 keywords:
   - quantum gravity
-  - asymptotic safety
+  - spectral positivity
   - Herglotz-Nevanlinna functions
-  - causal spectral closures
-  - constructive quantum field theory
-  - Osterwalder-Schrader reflection positivity
-  - regular black holes
-  - cosmology
-  - dark energy
-  - quantum complexity
+  - lattice sigma model
   - Lean 4
-preferred-citation:
-  type: article
-  title: "Causal Spectral Closures for Quantum Gravity"
-  authors:
-    - family-names: Trowbridge
-      given-names: Aaron
-  year: 2026
-  month: 12
-  url: "https://github.com/aarontrowbridge/QuantumGravity"

@@ -1,11 +1,9 @@
 import QuantumGravity
 
 /-!
-Axiom audit for `QuantumGravity`: run `lake env lean Audit.lean`.
-Verifies all 132 / 132 theorems under `QGSpectralClosures` (28 re-exported from
-`CausalSpectralClosures` + 104 QG-specific theorems in `QuantumGravity.QGSpectralClosures`).
-Expected output for every theorem: strictly standard Lean/Mathlib axioms
-(`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx`.
+Axiom audit: run `lake env lean Audit.lean`. Every theorem should list only `propext`, `Classical.choice` and
+`Quot.sound`. This shows that the proofs are complete. It says nothing about what the statements mean; see
+`docs/WHAT_IS_PROVED.md`.
 -/
 
 #print axioms QGSpectralClosures.cq_spectral_schur_tradeoff

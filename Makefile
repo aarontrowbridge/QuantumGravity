@@ -9,10 +9,10 @@ PAPER_JOB := qg_spectral_closures_v35
 
 help:
 	@echo "Available targets:"
-	@echo "  make lean     - Build and verify all 132 Lean 4 proofs (0 sorry)"
-	@echo "  make figures  - Regenerate all 26 publication vector PDFs (4 main + 22 appendix) into paper/figures/"
-	@echo "  make paper    - Compile paper/qg_spectral_closures_v35.pdf (3 pdflatex passes)"
-	@echo "  make verify   - Run path hygiene, Python syntax checks, figure smoke tests, and Lean verification"
+	@echo "  make lean     - Build the Lean library and list the axioms used"
+	@echo "  make figures  - Regenerate all figures into paper/figures/"
+	@echo "  make paper    - Compile the old monograph (overwrites paper/qg_spectral_closures_v35.pdf)"
+	@echo "  make verify   - Run path check, Python syntax check, figure smoke tests and the Lean build"
 	@echo "  make clean    - Remove LaTeX auxiliary files, Python caches, and preview PNGs"
 
 lean:
@@ -39,7 +39,7 @@ verify:
 	@echo "==> Running figure smoke tests (main01-04 + fig01, fig19, fig20, fig21, fig22)..."
 	$(PYTHON) numerics/run_all_figures.py --main --only 1 19 20 21 22
 	@if [ -d lean ]; then \
-		echo "==> Verifying Lean 4 proofs (132/132)..."; \
+		echo "==> Building the Lean library..."; \
 		cd lean && $(LAKE) build && $(LAKE) env lean -DwarningAsError=true Audit.lean; \
 	fi
 

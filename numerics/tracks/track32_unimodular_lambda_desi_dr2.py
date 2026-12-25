@@ -47,6 +47,9 @@ from __future__ import annotations
 import math
 import numpy as np
 
+# np.trapz no longer exists in current NumPy (checked with 2.4.6); hasattr avoids evaluating it.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 
 # =============================================================================
 # Fundamental Constants & Planck 2018 + DESI DR2 Cosmic Parameters
@@ -281,7 +284,7 @@ def simulate_wald_vs_sorkin(n_ens: int = 500, n_steps: int = 320, seed: int = 20
     u_pre = np.linspace(-25.0, N_grid[0], 400)
     a_pre = np.exp(u_pre)
     E_pre = E_lcdm(a_pre)
-    V4_hub_0 = (np.pi / 6.0) / (E_pre[0] ** 4) + np.trapz((4.0 * np.pi / 3.0) / (E_pre ** 4), u_pre)
+    V4_hub_0 = (np.pi / 6.0) / (E_pre[0] ** 4) + _trapz((4.0 * np.pi / 3.0) / (E_pre ** 4), u_pre)
 
     V4_ref = np.zeros(n_steps)
     V4_ref[0] = V4_hub_0

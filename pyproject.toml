@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "quantum-gravity-spectral-closures"
 version = "24.0.0"
-description = "Causal Spectral Closures for Quantum Gravity: numerical audits, figure generators, and Lean 4 formal verification companion."
+description = "Exploratory numerical scripts and figure generators on positivity and gravity; see docs/STATUS_OF_IDEAS.md."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE-CODE" }

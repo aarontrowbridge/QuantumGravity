@@ -1,0 +1,171 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,enumitem,xcolor}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{22,68,128}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,pdftitle={Spectral Closures and a Positivity Criterion for Matter-Dressed Gravity},pdfauthor={Aaron Trowbridge}}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
+\newcommand{\GN}{G_{\mathrm N}}\newcommand{\dd}{\mathrm d}
+\title{\textbf{Spectral Closures and a Positivity Criterion\\ for Matter-Dressed Gravity}}
+\author{Aaron Trowbridge\\[2pt]\small Independent Researcher, Brooklyn, NY}
+\date{Draft of December 25, 2026. Not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+At leading order in a large number of matter fields on flat space, the graviton is dressed only by the two-point function of the matter stress tensor, whose spectral densities are positive. We show that the resulting spin-two exchange is free of ghosts and tachyons if and only if the ultraviolet Weyl-squared coefficient vanishes and the total spin-two spectral weight, in suitable units, is at most $1/\GN$. If this fails, the exchange is a positive spectral exchange times exactly one Lee--Wick factor: there is one complex pair of poles, or one ghost, or one or two tachyons. Matter with a conformal ultraviolet limit in four dimensions always fails, so no ultraviolet-complete four-dimensional field theory passes. That dressed propagators of this kind are sick is known from work of Tomboulis, of Hartle and Horowitz, and of Caron-Huot and Li; what we add is the sharp form of the condition and the count of the defect. Replacing the spectrum by finitely many positive modes of the same total weight preserves the property, and truncated derivative expansions never have it. The brane of Randall and Sundrum passes, exactly at the critical weight. Graviton loops are not included, and no theory of quantum gravity is proposed.
+\end{abstract}
+
+\section{Introduction}
+Integrating out $N$ matter fields at fixed $N\GN$ dresses the graviton propagator with the two-point function of the stress tensor. The resummed propagator has been known for a long time to be sick for conformal matter. Tomboulis found a pair of complex conjugate poles \cite{Tomboulis}, Hartle and Horowitz found that flat space is unstable \cite{HartleHorowitz}, and Caron-Huot and Li showed that no choice of the renormalized Weyl-squared coefficient helps \cite{CaronHuotLi}. Such poles sit near the scale where gravity becomes strong and are usually read as a sign that the approximation fails there.
+
+We ask the opposite question: for which matter spectra is the dressed exchange healthy? The answer is a sharp criterion (Theorem~\ref{thm:health}) and, when it fails, a count of what goes wrong (Theorem~\ref{thm:one}). It has three uses. It gives a sum rule for Newton's constant in the spin-two channel. It shows what kind of approximation keeps the theory healthy, namely positive closures of the spectrum. And it bounds the running of the coupling that one would measure between static sources.
+
+The physics of positivity in this setting has a history. Sum rules for the induced Newton constant are due to Adler and Zee \cite{Adler,Zee} and involve the trace of the stress tensor. Khuri used analyticity and positivity of the correlator to constrain the sign of the induced constant \cite{Khuri}. Dvali, Folkerts and Germani showed that a positive spectral density makes the exchange stronger at short distance \cite{Dvali}, which gives the lower bound $\eta>0$ below; see also \cite{BeckerReuter,Matsui}. The closest work is Section 4.1 of \cite{CaronHuotLi}: for every sign and choice of the Weyl-squared term the propagator dressed by conformal matter has a spacelike, complex or wrong-sign pole, and the Standard Model count of $283$ and the resulting scale are given there. We did not find the condition in if-and-only-if form or the count of Theorem~\ref{thm:one}, but our search was limited, and both are short consequences of known theorems on Stieltjes and generalized Nevanlinna functions. In the healthy case $1/(pF)$ is also the response of a unique Krein string, by the extension theorem of Kwa\'snicki and Mucha \cite{KM}.
+
+Two restrictions should be kept in mind. First, graviton loops are of relative order $1/N$ and are left out. In nature they are not small. Second, the healthy class contains no matter theory with a conformal ultraviolet limit in four dimensions (Section~\ref{sec:cft}), so it applies to spectra that are cut off or are not those of a local four-dimensional field theory.
+
+This paper grew out of a longer exploratory manuscript that covered many more topics. Only the statements made here are claimed.
+
+We write $p\ge0$ for the squared Euclidean momentum, $\mu>0$ for a squared mass, and $K=1/\GN>0$. Units are $\hbar=c=1$.
+
+\section{The criterion}\label{sec:health}
+The exchange of spin two between conserved sources is $8\pi$ times the source factor times
+\begin{equation}\label{eq:A}
+A(p)=\frac1{pF(p)},\qquad F(p)=K-c\,p-\int_{(0,\infty)}\frac{p}{p+\mu}\,\dd\sigma(\mu),\qquad \int\frac{\dd\sigma(\mu)}{1+\mu}<\infty .
+\end{equation}
+The measure $\sigma\ge0$ is the spin-two spectral density of the stress tensor divided by $\mu^2$. The real constant $c$ is the coefficient of the Weyl-squared term in this unsubtracted form, that is, in the ultraviolet. For a gapped spectrum with matter the coefficient seen at low energy is $c+\int\dd\sigma/\mu$, which is strictly positive in a healthy theory. The cosmological constant is tuned to zero. For massless free fields $\dd\sigma=\frac{N_{\rm eff}}{120\pi}\dd\mu$, where $N_{\rm eff}=N_0+3N_{\rm W}+12N_1$ for conformally coupled scalars, Weyl fermions and vectors \cite{HanWillenbrock,Aydemir}. This reproduces the relative correction $N_{\rm eff}\GN/45\pi r^2$ to Newton's potential \cite{DuffLiu}.
+
+\begin{definition}\label{def:healthy}
+The exchange is \emph{healthy} if
+\begin{equation}
+A(p)=\frac{\GN}{p}+a_\infty+\int_{(0,\infty)}\frac{\dd\rho(\mu)}{p+\mu},\qquad a_\infty\ge0,\quad\rho\ge0,\quad\int\frac{\dd\rho}{1+\mu}<\infty .
+\end{equation}
+\end{definition}
+This is a statement about the exchange. It does not guarantee that a scattering amplitude built from it is unitary at high energy.
+
+\begin{theorem}\label{thm:health}
+The exchange \eqref{eq:A} is healthy if and only if $c=0$ and $\sigma_{\rm tot}:=\sigma((0,\infty))\le1/\GN$.
+\end{theorem}
+\begin{proof}
+A function on $(0,\infty)$ that is not identically zero is a Stieltjes function, $a_0/p+a_\infty+\int\dd\rho/(p+\mu)$ with nonnegative data, if and only if its reciprocal is a complete Bernstein function \cite[Theorem 7.3]{SSV}, that is, of the form
+\begin{equation}\label{eq:cbf}
+\alpha+\beta p+\int_{(0,\infty)}\frac{p}{p+\mu}\,\dd\tau(\mu),\qquad\alpha,\beta\ge0,\quad\tau\ge0,\quad\int\frac{\dd\tau}{1+\mu}<\infty .
+\end{equation}
+Let $c=0$ and $\sigma_{\rm tot}\le K$. Then $1/A=pF=(K-\sigma_{\rm tot})\,p+\int\frac{p}{p+\mu}\,\mu\,\dd\sigma$ has the form \eqref{eq:cbf}, so $A$ is a Stieltjes function. Its pole has strength $\lim_{p\to0}pA=1/F(0)=\GN$.
+
+Conversely, let $pF$ have the form \eqref{eq:cbf}. Since $pF\to0$ as $p\to0$, $\alpha=0$, and $F(p)=\beta+\int\dd\tau/(p+\mu)$ has the finite limit $\beta\ge0$ as $p\to\infty$. In \eqref{eq:A} the integral is $o(p)$, so $F$ is unbounded if $c\ne0$. If $c=0$, monotone convergence gives $\beta=K-\sigma_{\rm tot}$, hence $\sigma_{\rm tot}\le K$.
+\end{proof}
+If $c=0$ and $\sigma_{\rm tot}>K$, or if $c>0$, $F$ has a zero at positive $p$, a tachyon. If $c<0$ there need not be such a zero, and the failure shows up as a ghost or a complex pair.
+
+\begin{theorem}\label{thm:one}
+Let $K>0$, $c\in\mathbb R$ and $\sigma\ge0$ as in \eqref{eq:A}, and put $z=-p$. Either the exchange is healthy, or there are a point $\beta\in\mathbb C$ with $\operatorname{Im}\beta\ge0$ and a Nevanlinna function $A_0$ such that
+\begin{equation}
+A(-z)=\frac{A_0(z)}{(z-\beta)(z-\bar\beta)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+With $z=-p$ one has $-F/p=c+\int\frac{\dd\sigma(\mu)}{\mu-z}+\frac Kz=:Q(z)$. The first two terms form a Nevanlinna function, analytic at $z=0$ up to an integrable singularity, and $K/z$ is the negative of one with a simple pole at $0$. So $Q$ is a generalized Nevanlinna function with exactly one negative square, and its generalized pole of nonpositive type is $z=0$. The same holds for $-1/Q$, with $0$ as generalized zero of nonpositive type. By the factorization theorem \cite{DLLS}, $-1/Q=z^2A_0$ or $-1/Q=\frac{z^2}{(z-\beta)(z-\bar\beta)}A_0$ with $A_0$ a Nevanlinna function, the first case being $\beta=\infty$. Since $A=\frac1{pF}=\frac1{z^2}\bigl(-\frac1Q\bigr)$, in the second case the claim follows. In the first case $A=A_0$, and $-1/A=zF=Kz+cz^2+\int\frac{z^2}{\mu-z}\dd\sigma$ is a Nevanlinna function. Its growth along the imaginary axis then forces $\lim_{y\to\infty}F(iy)$ to exist and to be nonnegative, so $c=0$ and $\sigma_{\rm tot}\le K$, and the exchange is healthy by Theorem~\ref{thm:health}.
+\end{proof}
+In words: whatever the matter is, there is at most one unit of sickness. Either $\beta$ is not real and the exchange has one complex pair of poles, or $\beta$ is real and there is one pole with a residue of the wrong sign (or a double pole). In the second case there can be one more pole at spacelike momentum with the normal sign, since $F$ is a convex function of $p>0$ and has at most two zeros there. Factors of this form were proposed by Lee and Wick \cite{LW} for the photon. In $20\,000$ random spectra of up to five modes we found one such defect in every case that violates Theorem~\ref{thm:health}, and none otherwise.
+
+\begin{corollary}[Sum rule]\label{cor:sum}
+In a healthy theory $G(p)=pA(p)=1/F(p)$ does not decrease with $p$, and its limit $G_\infty\le\infty$ satisfies $1/G_\infty=1/\GN-\sigma_{\rm tot}$.
+\end{corollary}
+For $N_{\rm eff}$ massless degrees of freedom up to a scale $\Lambda$ the criterion reads $N_{\rm eff}\Lambda^2\le120\pi/\GN$. For the Standard Model $N_{\rm eff}=283$ and $\Lambda\le1.15\,\GN^{-1/2}$. The scaling with $N_{\rm eff}$ is that of the known species bound. The number differs from the scale $0.46\,\GN^{-1/2}$ at which tree-level partial waves of graviton exchange reach their unitarity bound \cite{HanWillenbrock}, which is a different and stronger condition.
+
+\section{Closures}
+\begin{corollary}[Closure]\label{cor:closure}
+Let $c=0$ and $\sigma_{\rm tot}<\infty$. If $\sigma$ is replaced by $\sum_{k=1}^nw_k\delta_{\mu_k}$ with $w_k\ge0$, $\mu_k>0$ and $\sum_kw_k=\sigma_{\rm tot}$, the closed theory is healthy if and only if the original one is. If $F$ is replaced by a polynomial in $p$ of positive degree, the result is never healthy.
+\end{corollary}
+\begin{proof}
+The first statement is Theorem~\ref{thm:health}. In the second case $pF$ is a polynomial of degree at least two, and \eqref{eq:cbf} grows at most linearly.
+\end{proof}
+A truncated derivative expansion is an effective theory, and a pole at or beyond its range of validity is not a physical instability. The point is that positive closures need no such excuse. They also converge fast. For a spectrum supported in $[0,\Lambda^2]$, $n$-point Gauss quadrature has the right total weight and converges exponentially at fixed $p>0$, since $p/(p+\mu)$ is analytic in $\mu$ near the support. For massless fields cut off at $\Lambda$, with $95\%$ of the critical weight, the largest relative error of $F$ over $10^{-2}\le p/\Lambda^2\le10^3$ is $3.0\%$, $0.8\%$, $0.2\%$ and $0.008\%$ for $2$, $4$, $8$ and $16$ modes (Figure~\ref{fig:health}). For spectra that extend to infinity at exactly the critical weight a closure stays healthy but is accurate only up to a momentum that grows with $n$.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{fig_health.pdf}
+\caption{Massless matter cut off at $\Lambda$. Left: $\GN F(p)$ for weights $\sigma_{\rm tot}\GN=0.5$, $0.95$ and $1.05$. Right: relative error of the closure for weight $0.95$. All closures shown are healthy.}\label{fig:health}\end{figure}
+
+\paragraph{Oscillators.} Let $c=0$ and $\sigma=\sum_kw_k\delta_{\mu_k}$. For each polarization of helicity $\pm2$, integrating out $\chi_k$ in
+\begin{equation}
+L=\tfrac12\Big(\tfrac1{\GN}-\sum_kw_k\Big)p\,h^2+\tfrac12\sum_k\Big[p\,\chi_k^2+\mu_k\big(\chi_k-\sqrt{w_k}\,h\big)^2\Big]
+\end{equation}
+gives $\frac12pF(p)h^2$, since $\chi_k=\sqrt{w_k}\,\mu_kh/(p+\mu_k)$ at the minimum. This is a Caldeira--Leggett form, with the graviton as the system and matter as the bath, as in \cite{Calzada1,Calzada2}. The criterion says that the bare inertia $1/\GN-\sigma_{\rm tot}$ of the graviton is not negative. A closure with $n$ modes is, at linear order, a theory of one massless and $n$ massive gravitons.
+
+\section{The running coupling}
+Define $\eta(p)=2\,\dd\ln G(p)/\dd\ln p$ with $G(p)=pA(p)$.
+\begin{corollary}\label{cor:window}
+In a healthy theory that is not a free graviton, $0<\eta(p)<2$ for all $p>0$. If $\sigma_{\rm tot}<1/\GN$, then $\eta(p)\to0$ as $p\to\infty$. The upper bound is sharp.
+\end{corollary}
+\begin{proof}
+Term by term, $pA=\GN+a_\infty p+\int\frac{p}{p+\mu}\dd\rho$ has positive derivative, and $A$ has negative derivative because $\GN>0$. So $\dd\ln(pA)/\dd\ln p$ lies strictly between $0$ and $1$. Next, $\eta=-2pF'/F$ with $-pF'=\int\frac{p\mu}{(p+\mu)^2}\dd\sigma\to0$ by dominated convergence and $F\to K-\sigma_{\rm tot}>0$. For sharpness take $\sigma_{\rm tot}=1/\GN$ and $m_1=\int\mu\,\dd\sigma<\infty$. Then $pF\to m_1$, $A\to a_\infty=1/m_1$, and $\eta\to2$.
+\end{proof}
+The lower bound is the result of \cite{Dvali}. No gauge or regulator enters, because $G(p)$ is defined by the force between conserved sources. A nonzero $\eta$ at the highest momenta requires the critical weight $\sigma_{\rm tot}=1/\GN$, for which all of $1/\GN$ is induced. A fixed point of the dimensionless coupling $pG(p)$ would need $\eta=-2$, outside the window. Healthy single exchange therefore cannot show asymptotic safety \cite{Dvali,BeckerReuter}. This does not exclude asymptotic safety, which concerns couplings defined by vertices and includes graviton loops.
+
+\section{Conformal matter and the brane}\label{sec:cft}
+\paragraph{Four-dimensional conformal matter.} If the matter is conformal at short distance with nonzero stress-tensor coefficient, then $\dd\sigma\to a\,\dd\mu$ with $a>0$ at large $\mu$. The integral in \eqref{eq:A} diverges, and after a subtraction $pF$ grows as $a\,p^2\ln p$. By \eqref{eq:cbf} the exchange is not healthy, whatever the renormalized coefficient. This was shown in \cite{CaronHuotLi}. For the pure logarithm one can count the unphysical poles.
+\begin{proposition}
+Let $F(p)=K+a\,p\ln(p/M^2)$ with $K,a,M^2>0$, continued to the plane cut along negative $p$. Then $F$ has exactly two zeros, counted with multiplicity. For $aM^2<eK$ they are a complex conjugate pair, for $aM^2>eK$ they are real and positive, and they coincide at $aM^2=eK$.
+\end{proposition}
+\begin{proof}
+With $p=M^2e^{w}$, $|\operatorname{Im}w|<\pi$, zeros satisfy $we^w=-K/(aM^2)=:-x$, $x>0$. The solutions are $w=W_j(-x)$ for the branches of the Lambert function. Only $j=0$ and $j=-1$ take values in the strip $|\operatorname{Im}w|<\pi$ for negative argument. They are real for $x<1/e$, coincide at $x=1/e$, and are complex conjugates for $x>1/e$.
+\end{proof}
+The two cases are the tachyons and the complex poles of the literature \cite{Tomboulis,HartleHorowitz}.
+
+\paragraph{A healthy example.} In the Randall--Sundrum model with one brane \cite{RS}, the spin-two exchange between conserved sources on the brane is \cite{GKR}, in units of the bulk curvature and with $q=\sqrt p$,
+\begin{equation}
+pA(p)=\frac{\GN}{2}\,\frac{q\,K_2(q)}{K_1(q)},\qquad \GN F(p)=\frac{2K_1(q)}{q\,K_2(q)}=1-\int_0^\infty\frac{p}{p+\mu}\,\frac{4}{\pi^2}\,\frac{\dd\mu}{\mu^2\,[J_2^2(\sqrt\mu)+Y_2^2(\sqrt\mu)]},
+\end{equation}
+where the last form follows from a classical representation of ratios of Bessel functions \cite{Ismail}. The weight is positive, and because $F\to0$ at large $p$ it equals $1/\GN$ exactly. The exchange is healthy and critical, and $\eta$ increases from $0$ to $1$: it is $0.33$, $0.86$ and $0.985$ at $q=1$, $10$ and $100$. In the dual description \cite{DuffLiu} this is gravity induced by a strongly coupled conformal theory with a cutoff. At small $\mu$ the density is constant, as for conformal matter. At large $\mu$ it falls as $\mu^{-3/2}$, because the short-distance theory is five-dimensional. This is how the example escapes the previous paragraph.
+
+\section{All spins: a necessary condition}\label{sec:spins}
+Spin two and one probe are not enough to describe gravity. At fixed momentum transfer $t$ the dispersion relation for the scattering of light particles is a sum over everything that can be produced, over all masses and all spins, with weights that are not negative. In a theory with gravity this sum must contain the pole $8\pi\GN/(-t)$ with the same coefficient for every pair of probes. This is the modern form of the positivity idea \cite{CaronHuotLi,Spins}, and it is a necessary condition on a theory, not a theory.
+
+Tree-level closed superstrings in ten dimensions are an exact example. In units $\alpha'/4=1$ and without a common factor the weight of level $n$ is $(c_{n-1}/n)^2$ with $c_n=\prod_{k\le n}(1+t/k)$, and for $-1<t<0$
+\begin{equation}\label{eq:string}
+\sum_{n=1}^{N}(2n+t)\,\frac{c_{n-1}^2}{n^2}=\frac{1-c_N^2}{-t}\ \xrightarrow[N\to\infty]{}\ \frac1{-t}.
+\end{equation}
+Newton's force is the sum of positive contributions of all levels. A finite sum stays bounded as $t\to0$, so a finite closure never contains the massless pole. It approximates it down to a chosen $|t|$ at a price that grows like $\exp(\mathrm{const}/|t|)$ in the number of levels. This limits the use of finitely many modes to what Corollary~\ref{cor:closure} says: an approximation that creates no ghosts.
+
+\section{Discussion}
+The criterion states precisely what a positive spectrum can do for the graviton propagator at large $N$. It cannot make ordinary conformal matter consistent with gravity at all momenta. It does single out positive closures as approximations that never create ghosts, and it identifies the healthy theories as those with nonnegative bare inertia.
+
+The spin-zero channel behaves differently and is not covered here. The graviton contribution has the opposite sign there, no ghost appears, and matter that is not conformally coupled produces a tachyon at high momentum through the running $R^2$ coefficient.
+
+The main open question is what replaces the criterion when graviton loops are included. The two-point function of the metric is then gauge dependent, and dispersion relations for scattering amplitudes, as in Section~\ref{sec:spins}, are the natural setting. A second question is whether a closure has a consistent nonlinear form as a theory of several interacting metrics \cite{HR}.
+
+\paragraph{Formal proofs.} The following are formalized in Lean~4 with Mathlib, using only its standard axioms: for $c\ge0$ and general $\sigma$, $F>0$ on $[0,\infty)$ if and only if $c=0$ and $\sigma_{\rm tot}\le K$; absence of zeros of $F$ off the real axis; the corresponding statement for closures; the bounds of Corollary~\ref{cor:window} for finitely many modes with $a_\infty=0$; the algebraic identity behind the oscillator form; and, for the pure logarithm, the two cases of the proposition in the form of existence of a complex pair, or of exactly two real zeros and no others. Also formalized are \eqref{eq:string} for the superstring sum, with its truncation error, and the statement that a finite sum has no massless pole. Not formalized are Theorem~\ref{thm:one}, the case $c<0$, the representation in Definition~\ref{def:healthy}, polynomials of degree above one, uniqueness of the complex pair, and the limits of $\eta$.
+
+\paragraph{Use of language models.} The mathematics, the Lean files and the text were produced with Claude (Anthropic) and Gemini (Google), which also checked each other. No human expert has reviewed them.
+
+\begin{thebibliography}{99}\small
+\bibitem{Tomboulis} E.~Tomboulis, \emph{$1/N$ expansion and renormalization in quantum gravity}, Phys.\ Lett.\ B \textbf{70}, 361 (1977).
+\bibitem{HartleHorowitz} J.~B.~Hartle and G.~T.~Horowitz, \emph{Ground-state expectation value of the metric in the $1/N$ or semiclassical approximation to quantum gravity}, Phys.\ Rev.\ D \textbf{24}, 257 (1981).
+\bibitem{CaronHuotLi} S.~Caron-Huot and Y.-Z.~Li, \emph{Gravity and a universal cutoff for field theory}, arXiv:2408.06440.
+\bibitem{Adler} S.~L.~Adler, \emph{Einstein gravity as a symmetry-breaking effect in quantum field theory}, Rev.\ Mod.\ Phys.\ \textbf{54}, 729 (1982).
+\bibitem{Zee} A.~Zee, \emph{Spontaneously generated gravity}, Phys.\ Rev.\ D \textbf{23}, 858 (1981).
+\bibitem{Khuri} N.~N.~Khuri, \emph{Sign of the induced gravitational constant}, Phys.\ Rev.\ D \textbf{26}, 2664 (1982).
+\bibitem{Dvali} G.~Dvali, S.~Folkerts, and C.~Germani, \emph{Physics of trans-Planckian gravity}, Phys.\ Rev.\ D \textbf{84}, 024039 (2011).
+\bibitem{BeckerReuter} D.~Becker and M.~Reuter, \emph{Propagating gravitons vs.\ dark matter in asymptotically safe quantum gravity}, JHEP \textbf{12} (2014) 025.
+\bibitem{Matsui} H.~Matsui, \emph{Interferometric trilemma for ultraviolet-softened gravity}, Phys.\ Lett.\ B \textbf{884}, 141269 (2027).
+\bibitem{HanWillenbrock} T.~Han and S.~Willenbrock, \emph{Scale of quantum gravity}, Phys.\ Lett.\ B \textbf{616}, 215 (2005).
+\bibitem{Aydemir} U.~Aydemir, M.~M.~Anber, and J.~F.~Donoghue, \emph{Self-healing of unitarity in effective field theories and the onset of new physics}, arXiv:1203.5153.
+\bibitem{DuffLiu} M.~J.~Duff and J.~T.~Liu, \emph{Complementarity of the Maldacena and Randall--Sundrum pictures}, Phys.\ Rev.\ Lett.\ \textbf{85}, 2052 (2000).
+\bibitem{SSV} R.~L.~Schilling, R.~Song, and Z.~Vondra\v{c}ek, \emph{Bernstein Functions: Theory and Applications}, 2nd ed.\ (De Gruyter, 2012).
+\bibitem{Calzada1} P.~V.~Calzada and P.~Bargue\~no, \emph{Homogeneous and isotropic linearized gravity as a Caldeira--Leggett system}, arXiv:2607.28209.
+\bibitem{Calzada2} P.~V.~Calzada and P.~Bargue\~no, \emph{Caldeira--Leggett formulation of linearized gravity}, arXiv:2612.14761.
+\bibitem{RS} L.~Randall and R.~Sundrum, \emph{An alternative to compactification}, Phys.\ Rev.\ Lett.\ \textbf{83}, 4690 (1999).
+\bibitem{Ismail} M.~E.~H.~Ismail, \emph{Integral representations and complete monotonicity of various quotients of Bessel functions}, Canad.\ J.\ Math.\ \textbf{29}, 1198 (1977).
+\bibitem{Spins} K.~Ghosh and N.~C.~Sarkar, \emph{Particle production in QFT and CFT from locality}, arXiv:2612.00234.
+\bibitem{KM} M.~Kwa\'snicki and J.~Mucha, \emph{Extension technique for complete Bernstein functions of the Laplace operator}, J.\ Evol.\ Equ.\ \textbf{18}, 1341 (2018), arXiv:1707.02475.
+\bibitem{DLLS} A.~Dijksma, H.~Langer, A.~Luger, and Yu.~Shondin, \emph{A factorization result for generalized Nevanlinna functions of the class $N_\kappa$}, Integral Equations Operator Theory \textbf{36}, 121 (2000).
+\bibitem{LW} T.~D.~Lee and G.~C.~Wick, \emph{Finite theory of quantum electrodynamics}, Phys.\ Rev.\ D \textbf{2}, 1033 (1970).
+\bibitem{GKR} S.~B.~Giddings, E.~Katz, and L.~Randall, \emph{Linearized gravity in brane backgrounds}, JHEP \textbf{03} (2000) 023.
+\bibitem{HR} K.~Hinterbichler and R.~A.~Rosen, \emph{Interacting spin-2 fields}, JHEP \textbf{07} (2012) 047.
+\end{thebibliography}
+\end{document}

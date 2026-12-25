@@ -3,6 +3,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# np.trapz no longer exists in current NumPy (checked with 2.4.6); hasattr avoids evaluating it.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 # =============================================================================
 # TRACK 4: de Sitter Quasinormal Mode Shifts & Non-Markovian Inflationary Decoherence
 #          from Ghost-Free Asymptotically Safe Herglotz Pseudomodes vs. Derivative Ghosts
@@ -220,7 +223,7 @@ def inflationary_decoherence(N_arr, H_over_Mstar, eta_star, g_eff2=1.0):
             continue
         # Subtract exact cos(y N) integral via fine trapezoidal rule on [0, 400] (well past oscillation decay)
         # Note: at N > 0, (e^{2N} + 1 - 2 e^N cos(y N)) = (e^N - 1)^2 + 2 e^N (1 - cos(y N)) >= 0!
-        osc_int = np.trapz(base_lin * np.cos(y_lin * N), dx=dy_lin)
+        osc_int = _trapz(base_lin * np.cos(y_lin * N), dx=dy_lin)
         Delta_NM[i] = max((np.exp(2.0 * N) + 1.0) * I_const - 2.0 * np.exp(N) * osc_int, 0.0)
 
     # Compare against Markovian horizon-scale approximation:

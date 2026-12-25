@@ -1,5 +1,7 @@
 # Numerical Audits & Publication Figure Generators
 
+> **Exploratory scripts.** Titles and comments are working titles and sometimes say more than the results support. What each result is worth is stated in [`docs/STATUS_OF_IDEAS.md`](../docs/STATUS_OF_IDEAS.md).
+
 This directory contains all **61 numerical audit scripts** (`tracks/track1`–`track62`, omitting unused index `track3`), **27 cached high-precision JSON result bundles** (`tracks/track36_results.json`–`track62_results.json`), the unified Nature/PRX plotting style module (`qg_pub_style.py`), and all **26 publication figure generators** (**4 main-body conceptual schematics** `figures/make_main_fig01.py`–`make_main_fig04.py` + **22 quantitative appendix master figures** `figures/make_fig01.py`–`make_fig22.py`).
 
 All scripts use portable `pathlib.Path(__file__).resolve()` paths (pure `numpy` + `matplotlib`, zero `scipy`) and can be executed from **any working directory**.

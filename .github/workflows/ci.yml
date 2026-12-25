@@ -1,4 +1,4 @@
-name: Verify QuantumGravity
+name: Build and smoke tests
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   python-hygiene-and-figures:
-    name: Python Path Hygiene & Figure Smoke Tests
+    name: Python syntax, paths and figures
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -32,7 +32,7 @@ jobs:
         run: |
           python -c "import pathlib, py_compile; files = sorted(pathlib.Path('numerics').rglob('*.py')); [py_compile.compile(str(p), doraise=True) for p in files]; print(f'py_compile passed for {len(files)} files.')"
 
-      - name: Run master figure smoke tests (Main 01-04 + Appendix Figs 1, 19, 20, 21, 22)
+      - name: Run figure smoke tests (main 01-04, appendix 1, 19-22)
         run: |
           python numerics/run_all_figures.py --main --only 1 19 20 21 22
           test -s paper/figures/fig_main01_herglotz_cone_gravity_impurity_duality.pdf
@@ -46,7 +46,7 @@ jobs:
           test -s paper/figures/fig22_nonperturbative_4d_as_lattice_bphz_measure.pdf
 
   lean4-verification:
-    name: Lean 4 Machine-Checked Proofs (127/127)
+    name: Lean build and axiom list
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -58,17 +58,9 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Configure git credentials for private CausalSpectralClosures dependency
-        if: hashFiles('lean/lean-toolchain') != ''
-        env:
-          # While aarontrowbridge/CausalSpectralClosures is private, provide a fine-grained PAT
-          # with Contents:read on CausalSpectralClosures as repository secret CAUSAL_SPECTRAL_CLOSURES_TOKEN
-          # (falls back to GITHUB_TOKEN once CausalSpectralClosures is public).
-          DEP_TOKEN: ${{ secrets.CAUSAL_SPECTRAL_CLOSURES_TOKEN || secrets.GITHUB_TOKEN }}
-        run: |
-          git config --global url."https://x-access-token:${DEP_TOKEN}@github.com/".insteadOf "https://github.com/"
-
-      - name: Build and verify Lean 4 proofs
+      # A passing build shows that each statement follows from its hypotheses.
+      # What the statements say is described in docs/WHAT_IS_PROVED.md.
+      - name: Build the Lean library, list axioms, check for sorry
         if: hashFiles('lean/lean-toolchain') != ''
         working-directory: lean
         run: |

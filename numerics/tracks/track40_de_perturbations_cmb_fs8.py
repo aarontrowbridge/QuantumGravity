@@ -42,6 +42,9 @@ import math
 from pathlib import Path
 import numpy as np
 
+# np.trapz no longer exists in current NumPy (checked with 2.4.6); hasattr avoids evaluating it.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 
 # =============================================================================
 # Fundamental Cosmological Constants & Planck 2018 Compressed CMB Likelihood
@@ -391,14 +394,14 @@ def build_background(
     E2_rs = eval_E2_early(a_rs)
     E_a2_rs = a_rs * a_rs * np.sqrt(E2_rs)
     integ_rs = 2.0 * x_rs / (E_a2_rs * np.sqrt(3.0 * (1.0 + Rb * a_rs)))
-    rs_mpc = float((C_KM_S / H0) * np.trapz(integ_rs, x_rs))
+    rs_mpc = float((C_KM_S / H0) * _trapz(integ_rs, x_rs))
 
     # Comoving angular diameter distance D_M(z_*)
     # Integrate in N = ln(a) from ln(a_s) to 0 using exact background grid
     u_dm = np.linspace(math.log(a_s), 0.0, 10000)
     a_dm = np.exp(u_dm)
     E_dm = np.interp(u_dm, N_grid, E_grid)
-    DM_mpc = float((C_KM_S / H0) * np.trapz(1.0 / (a_dm * E_dm), u_dm))
+    DM_mpc = float((C_KM_S / H0) * _trapz(1.0 / (a_dm * E_dm), u_dm))
 
     R_shift = float(math.sqrt(Om_early) * (H0 / C_KM_S) * DM_mpc)
     l_A = float(math.pi * DM_mpc / rs_mpc)
@@ -605,7 +608,7 @@ def solve_growth_and_isw(bg: dict, lcdm_ref: dict | None = None) -> dict:
         Tk = bbks_transfer(k_mpc, bg["omh2_early"], bg["obh2"], bg["H0"])
         # Limber ISW integral (arbitrary overall A_s factor cancels in ratio to LCDM!)
         integrand = (bg["H0"] * E_isw / C_KM_S) * chi_isw * (dPhi_dz ** 2) * ((k_mpc / k0_mpc) ** (N_S_PLANCK - 1.0)) * (Tk ** 2)
-        C_ell_isw[ell] = float((4.0 / ((ell + 0.5) ** 3)) * np.trapz(integrand, z_isw))
+        C_ell_isw[ell] = float((4.0 / ((ell + 0.5) ** 3)) * _trapz(integrand, z_isw))
 
     return {
         "H0": bg["H0"],
@@ -638,7 +641,7 @@ def verify_lcdm_heath_benchmark(Om0: float) -> dict:
     """
     a = np.linspace(1e-6, 1.0, 200000)
     E = np.sqrt(Om0 * (a ** (-3)) + (1.0 - Om0))
-    D1 = 2.5 * Om0 * float(np.trapz(1.0 / ((a * E) ** 3), a))
+    D1 = 2.5 * Om0 * float(_trapz(1.0 / ((a * E) ** 3), a))
     f_heath = -1.5 * Om0 + 2.5 * Om0 / D1
     f_linder = Om0 ** 0.55
     gamma_exact = math.log(f_heath) / math.log(Om0)

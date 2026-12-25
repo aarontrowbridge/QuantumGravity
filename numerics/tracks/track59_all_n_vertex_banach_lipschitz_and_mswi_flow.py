@@ -24,6 +24,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# np.trapz no longer exists in current NumPy (checked with 2.4.6); hasattr avoids evaluating it.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 
 # =============================================================================
 # PART 1: COUPLED ALL-n GRAVITON VERTEX HIERARCHY (N_max = 4..8) & EXACT
@@ -1007,7 +1010,7 @@ def solve_mswi_invariant_manifold_flow(
     slope_abs_ir = float(np.polyfit(t_coarse[ir_mask], np.log(np.abs(F_coarse[ir_mask])), 1)[0])
 
     # Analytical integral int_{-30}^{+20} (2 + eta_h(t)) dt via Simpson/trapezoid
-    int_gamma_total = float(np.trapz(2.0 + eh_full, t_full))
+    int_gamma_total = float(_trapz(2.0 + eh_full, t_full))
     exact_suppression_factor = float(math.exp(-int_gamma_total))
 
     # 2. Off-manifold perturbation runs: E_mSWI(t_UV) in {1e-3, 1e-2, 1e-1}

@@ -53,6 +53,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# np.trapz no longer exists in current NumPy (checked with 2.4.6); hasattr avoids evaluating it.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
@@ -622,13 +625,13 @@ def build_rk_perturbation_background(
         E2_rs = Or0 * (a_rs ** (-4)) + Om_early * (a_rs ** (-3)) + Ol_rs
     E_a2_rs = a_rs * a_rs * np.sqrt(E2_rs)
     integ_rs = 2.0 * x_rs / (E_a2_rs * np.sqrt(3.0 * (1.0 + Rb * a_rs)))
-    rs_mpc = float((C_KM_S / H0) * np.trapz(integ_rs, x_rs))
+    rs_mpc = float((C_KM_S / H0) * _trapz(integ_rs, x_rs))
 
     # Comoving angular diameter distance D_M(z_*)
     u_dm = np.linspace(math.log(a_s), 0.0, 10000)
     a_dm = np.exp(u_dm)
     E_dm = np.interp(u_dm, N_grid, E_grid)
-    DM_mpc = float((C_KM_S / H0) * np.trapz(1.0 / (a_dm * E_dm), u_dm))
+    DM_mpc = float((C_KM_S / H0) * _trapz(1.0 / (a_dm * E_dm), u_dm))
 
     R_shift = float(math.sqrt(Om_early) * (H0 / C_KM_S) * DM_mpc)
     l_A = float(math.pi * DM_mpc / rs_mpc)

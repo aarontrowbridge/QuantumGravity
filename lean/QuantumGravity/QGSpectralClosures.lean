@@ -6,33 +6,16 @@ public import CausalSpectralClosures
 set_option autoImplicit false
 
 /-!
-# Causal Spectral Closures for Quantum Gravity: Machine-Checked Theorems
+# Lean statements that accompany the QuantumGravity repository
 
-This Lean 4 / Mathlib module verifies all 132 formal theorems of
-*Causal Spectral Closures for Quantum Gravity* under the `QGSpectralClosures` namespace:
+This module imports the 38-theorem library `CausalSpectralClosures` (an earlier version of it, 28 theorems) and
+adds 104 theorems. **Please read `docs/WHAT_IS_PROVED.md` before relying on a name or a comment below.**
 
-- **28 foundational core theorems** imported and re-exported with zero proof duplication from
-  [`CausalSpectralClosures`](https://github.com/aarontrowbridge/CausalSpectralClosures)
-  (Herglotz cone positivity & unitarity windows, ghost-free causal pseudomodes, non-Markovian
-  CQ Schur/Bhattacharyya bounds, Banach cone contraction, complexity duality, and
-  Osterwalder–Schrader reflection positivity including infinite-dimensional Mathlib
-  `Measure.infinitePi` interacting Gaussian Sobolev OS measures).
-- **104 quantum-gravity-specific theorems** proved below (cutoff-free IR CQ bounds, Lorentzian
-  UV Asymptotic Safety & dark `U(1)_D` rescue, constructive Pure 4D GR on `SL(4, ℝ)/SO(4)`,
-  4-index Levi-Civita Christoffel & 8-matching `ℤ⁴` polymer bridge, Faddeev–Popov `withDensity`
-  & OS GNS pre-Hilbert space, regular Kerr–Herglotz black holes & Ori mass inflation, unitary
-  remnants, Big Bang bounce & Weyl curvature hypothesis, unimodular dark energy / ACT inflation,
-  Grand Unified Master Theorem `#115`, Everettian envariance & Born rule `#116`, `D = 3 + 1`
-  Herglotz–Stelle pinch `#117`, unconditional `Matrix.exp` Mayer/MGF `infinitePi` discharge
-  `#118`, infinite-scale Banach hyperbolic RG stable manifold `#119`, infinite-dimensional
-  all-`n` graviton vertex Banach space `B_R`, BKAR `C²`-Lipschitz discharge & exact mSWI
-  invariance `#120`, global `SL(4, ℝ)/SO(4)` geodesic convexity, Cartan–Einstein Ricci
-  curvature, uniform Bakry–Émery gap & block-spin Hessian bound `#121`, exact affine
-  Faddeev–Popov log-barrier convexity, 4D Helffer–Sjöstrand diagonal dominance & compact vs.
-  non-compact Ricci trichotomy `#122`, and exact unimodular 4-index Einstein–Hilbert global
-  frame identity, sharp two-sided pointwise coercivity `-K_MC ≤ -ehDensity4 ≤ 2 K_MC`,
-  Herglotz–Maurer–Cartan stabilized coercivity, and unconditional block-diagonal preconditioned
-  Helffer–Sjöstrand exponential decay `#123`).
+- Most statements are arithmetic, elementary algebra or general lemmas. Ten are about a relevant mathematical
+  object. Five are conditional, with the physics as a hypothesis.
+- Names and comments below use words such as *unconditional*, *master theorem*, *rescue*, *duality* and
+  *continuum*. They describe what was hoped for, not what is stated. They have not been edited one by one.
+- No theorem here proves anything about quantum gravity. See `docs/STATUS_OF_IDEAS.md`.
 -/
 
 @[expose] public section

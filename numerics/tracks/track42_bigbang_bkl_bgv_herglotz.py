@@ -61,6 +61,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# np.trapz no longer exists in current NumPy (checked with 2.4.6); hasattr avoids evaluating it.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -548,7 +551,7 @@ def run_scenario_c_bounce(cfg: dict, a_min: float = 1.0):
     K_max_num = float(np.max(K_iso_direct))
 
     # Verify exact BGV integral int_{-T}^{+T} H(t) dt = 0 via composite Simpson/trapezoid
-    bgv_integral = float(np.trapz(H_iso, t_grid))
+    bgv_integral = float(_trapz(H_iso, t_grid))
     H_avg_sym = bgv_integral / (t_grid[-1] - t_grid[0])
 
     # Verify exact past/future null affine parameter growth vs T -> inf:
@@ -561,8 +564,8 @@ def run_scenario_c_bounce(cfg: dict, a_min: float = 1.0):
     for T_val in T_values:
         ts = np.linspace(-T_val, 0.0, 20001)
         as_ = a_min * ((1.0 + (ts / t_B) ** 2) ** 0.25)
-        lam_null = float(np.trapz(as_ / a_min, ts))
-        tau_tl = float(np.trapz(1.0 / np.sqrt(1.0 + (p0 / as_) ** 2), ts))
+        lam_null = float(_trapz(as_ / a_min, ts))
+        tau_tl = float(_trapz(1.0 / np.sqrt(1.0 + (p0 / as_) ** 2), ts))
         geodesic_completeness.append({
             "T_over_tB": T_val / t_B,
             "past_null_affine": lam_null,
@@ -692,7 +695,7 @@ def run_scenario_c_bounce(cfg: dict, a_min: float = 1.0):
         K_full = np.concatenate([Km[:0:-1], Kp])
         C2_full = np.concatenate([C2m[:0:-1], C2p])
         Om_full = np.concatenate([Omm[:0:-1], Omp])
-        bgv_int = float(np.trapz(H_full, t_full))
+        bgv_int = float(_trapz(H_full, t_full))
         return {
             "t": t_full,
             "a": a_full,

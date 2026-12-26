@@ -5,6 +5,7 @@ type: software
 abstract: >-
   An exploratory project on what positivity of spectral weights implies for gravity:
   a short paper on a positivity criterion for matter-dressed graviton exchange,
+  a paper on the loss of memory beside a black hole with a fluctuating throat,
   numerical scripts and Lean 4 files. It is not a theory of quantum gravity and has not been peer reviewed. docs/STATUS_OF_IDEAS.md says where
   each idea stands, docs/WHAT_IS_PROVED.md what the Lean theorems state.
 authors:

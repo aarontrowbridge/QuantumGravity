@@ -1,0 +1,10 @@
+weight = exp(-misalignment cost): max |difference| of logs 7.1e-15
+block cost = 2a ln X - 2 ln y: 3.6e-15
+cost across one site: 1.8e-15
+violations: nonnegative couplings 0/300, gap change 0/232, insertion lowers old cost 0/300, orientation half cost 0/300
+T=0.1: crossing/side-by-side 0.0615, crossing/nested 0.5471
+T=1: crossing/side-by-side 0.0538, crossing/nested 0.4323
+T=4: crossing/side-by-side 0.0376, crossing/nested 0.2332
+T=16: crossing/side-by-side 0.0148, crossing/nested 0.0644
+T=64: crossing/side-by-side 0.0027, crossing/nested 0.0082
+steady clock: 0.0625, 0.5625

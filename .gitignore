@@ -22,6 +22,16 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
 
+throat/*.aux
+throat/*.log
+throat/*.toc
+throat/*.fls
+throat/*.fdb_latexmk
+throat/fig_*.png
+throat/simulation/gas
+throat/simulation/gas_length
+throat/simulation/quench
+
 # Lean 4 / Lake build artifacts
 lean/.lake/
 *.olean

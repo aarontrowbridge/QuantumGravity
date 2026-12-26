@@ -1,0 +1,8 @@
+1 multipoles of ln(z-u): 3.23e-27
+2 Rindler integral: 0.0
+3 overlap: 3.98e-19
+4 late amplitude: 3.55e-5
+5 Dyson: P-b sqrt(P)-(p-b^2/4) = 0.0  ladder: -6.46e-27
+6 Laplace (sqrt p+2b)^-2: 9.85e-29
+7 horizon law/exact weight -1: 4.01e-5  (order 1/p^2 = 0.00286 )
+8 grid sum vs 2a ln: slope 0.99897

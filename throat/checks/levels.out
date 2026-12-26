@@ -1,0 +1,6 @@
+C=0.25 u=4 median length 9, capped 0.00 | mean R 0.490 (2C=0.500)  LT: 0.447/0.439 0.094/0.088 0.003/0.002
+C=0.25 u=8 median length 33, capped 0.00 | mean R 0.491 (2C=0.500)  LT: 0.443/0.439 0.091/0.088 0.003/0.002
+C=1.00 u=4 median length 37, capped 0.00 | mean R 1.989 (2C=2.000)  LT: 0.443/0.439 0.093/0.088 0.003/0.002
+C=1.00 u=8 median length 143, capped 0.00 | mean R 1.994 (2C=2.000)  LT: 0.439/0.439 0.089/0.088 0.002/0.002
+alpha 0.5 reduced / exact (constant ratio expected): [1. 1. 1. 1.] ratio*(pi^2)*.. 0.4052848373735508
+alpha 1.5 reduced / exact (constant ratio expected): [1. 1. 1. 1.] ratio*(pi^2)*.. 6.484564576838386

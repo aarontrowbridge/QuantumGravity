@@ -26,6 +26,17 @@ The assessment was made on 25 December 2026 from the text, the code and the Lean
 | Lorentzian signature is selected | **set aside** | The Lean statement is a tautology: for p+q = 4, p = 1 exactly when p = 1, q = 3 and (−1)^p = −1 |
 | Born rule and many-worlds statements | **not supported** | The Lean theorem assumes the rule for rational weights and extends it by continuity. The interpretation needs its own postulate |
 
+## Memory beside a black hole (added 26 December 2026)
+
+These entries refer to the paper in [`throat/`](../throat/). They were not part of the assessment of 25 December.
+
+| Idea | Status | Why |
+|---|---|---|
+| The memory of a particle beside a cold hole follows the length of the throat, not the time | **holds in part** | The cost of erasing it is derived. That the memory itself follows the length is exact in a solvable limit and seen in simulations up to small corrections |
+| A fluctuating throat removes the frozen phase | **holds in part** | Proved for a fixed random clock, and with back-reaction for coupling below 3/2 and weak tunnelling. Open otherwise. It needs a massless scalar and a cavity |
+| The effect appears in the SYK model | **not supported** | At the sizes that could be computed the test does not decide it where a classical hole freezes the particle |
+| The entropy constant follows from detailed balance | **not supported** | The argument gives the growth with the area, which is known, and leaves the constant open |
+
 ## Ultraviolet gravity
 
 | Idea | Status | Why |

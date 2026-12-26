@@ -30,7 +30,7 @@ jobs:
 
       - name: Syntax-check all Python scripts
         run: |
-          python -c "import pathlib, py_compile; files = sorted(pathlib.Path('numerics').rglob('*.py')); [py_compile.compile(str(p), doraise=True) for p in files]; print(f'py_compile passed for {len(files)} files.')"
+          python -c "import pathlib, py_compile; files = [p for d in ('numerics', 'throat') for p in sorted(pathlib.Path(d).rglob('*.py'))]; [py_compile.compile(str(p), doraise=True) for p in files]; print(f'py_compile passed for {len(files)} files.')"
 
       - name: Run figure smoke tests (main 01-04, appendix 1, 19-22)
         run: |

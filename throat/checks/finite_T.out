@@ -1,0 +1,39 @@
+rate/semiclassical and local power d ln k/d ln T (semiclassical power 2alpha-1)
+alpha 0.5
+  T/E_b=0.0001  ratio 0.099807   power 0.4953
+  T/E_b=0.001   ratio 0.30358    power 0.458
+  T/E_b=0.01    ratio 0.73386    power 0.269
+  T/E_b=0.1     ratio 0.99332    power 0.01951
+  T/E_b=1.0     ratio 1.0        power 8.811e-11
+  T/E_b=10.0    ratio 1.0        power 3.472e-20
+  T/E_b=100.0   ratio 1.0        power 3.472e-20
+alpha 0.75
+  T/E_b=0.0001  ratio 1.3509     power 0.4992
+  T/E_b=0.001   ratio 1.3418     power 0.4925
+  T/E_b=0.01    ratio 1.2732     power 0.4521
+  T/E_b=0.1     ratio 1.0861     power 0.4348
+  T/E_b=1.0     ratio 1.0094     power 0.4909
+  T/E_b=10.0    ratio 1.0009     power 0.4991
+  T/E_b=100.0   ratio 1.0001     power 0.4999
+alpha 1.0
+  T/E_b=0.0001  ratio 25.414     power 0.5007
+  T/E_b=0.001   ratio 8.0841     power 0.5067
+  T/E_b=0.01    ratio 2.7036     power 0.5608
+  T/E_b=0.1     ratio 1.2503     power 0.8102
+  T/E_b=1.0     ratio 1.0253     power 0.9759
+  T/E_b=10.0    ratio 1.0025     power 0.9975
+  T/E_b=100.0   ratio 1.0003     power 0.9998
+alpha 1.5
+  T/E_b=0.0001  ratio 15902.0    power 0.5018
+  T/E_b=0.001   ratio 511.04     power 0.5183
+  T/E_b=0.01    ratio 18.94      power 0.6769
+  T/E_b=0.1     ratio 1.9158     power 1.454
+  T/E_b=1.0     ratio 1.0776     power 1.928
+  T/E_b=10.0    ratio 1.0076     power 1.993
+  T/E_b=100.0   ratio 1.0008     power 1.999
+averaged coherence at Delta=0, alpha=0.1, pole part <exp(-alpha s t)>: local decay power
+  T/E_b 0.01 E_b t 10 power 0.1688
+  T/E_b 0.01 E_b t 100 power 1.293
+  T/E_b 0.01 E_b t 1000.0 power 2.907
+  T/E_b 0.01 E_b t 10000.0 power 2.999
+  T/E_b 0.01 E_b t 100000.0 power 3.0

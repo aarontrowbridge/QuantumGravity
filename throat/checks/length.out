@@ -1,0 +1,10 @@
+stack model, enumeration of all paths and flips vs formula:
+  n=8 g=0.30: 0.478109509971 0.478109509971
+  n=10 g=0.15: 0.627352675269 0.627352675269
+  n=12 g=0.50: 0.192667414890 0.192667414890
+memory x T^{3/2} (stack model, g=0.2): [np.float64(26.421), np.float64(32.883), np.float64(35.128), np.float64(35.749)]  continuum value None
+   predicted constant 2*sqrt(2/pi)/(...)= 35.905
+length is a diffusion, s=1.00, ln Z    : change 1.2856(0.0078)  generator 1.2853
+length is a diffusion, s=1.00, 1/(1+Z) : change -0.2844(0.0018)  generator -0.2846
+length is a diffusion, s=1.98, ln Z    : change 0.7662(0.0079)  generator 0.7643
+length is a diffusion, s=1.98, 1/(1+Z) : change -0.1144(0.0014)  generator -0.1146

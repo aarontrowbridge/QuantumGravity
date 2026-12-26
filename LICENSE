@@ -2,11 +2,11 @@
 
 This repository uses a **dual noncommercial license** separating software/formal proofs from the research manuscript and figures:
 
-- **Code, Lean 4 formal proofs, numerical scripts, and build files** (`lean/`, `numerics/`, `Makefile`, `pyproject.toml`, `.github/`):
+- **Code, Lean 4 formal proofs, numerical scripts, and build files** (`lean/`, `numerics/`, the programs and data in `throat/`, `Makefile`, `pyproject.toml`, `.github/`):
   Licensed under the **PolyForm Noncommercial License 1.0.0** — see [LICENSE-CODE](LICENSE-CODE).
   - Required Notice: `Copyright (c) 2026 Aaron Trowbridge`
 
-- **Manuscript, LaTeX source, compiled PDF, and vector figures** (`paper/`):
+- **Manuscript, LaTeX source, compiled PDF, and vector figures** (`paper/`, and the paper and figures in `throat/`):
   Licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)** — see [LICENSE-PAPER](LICENSE-PAPER).
 
 ## Permissions Summary

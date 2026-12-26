@@ -1,0 +1,842 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}\usepackage[T1]{fontenc}\usepackage{microtype}
+\usepackage{multicol,tocloft}
+\setlength{\cftbeforesecskip}{1.5pt}\renewcommand{\cftsecfont}{\normalfont}\renewcommand{\cftsecpagefont}{\normalfont}\renewcommand{\cfttoctitlefont}{\normalsize\bfseries}\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftaftertoctitleskip}{4pt}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,xcolor,enumitem}
+\usepackage[small]{caption}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{22,68,128}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,pdftitle={How a fluctuating black hole throat erases memory}}
+\newtheorem{proposition}{Proposition}\newtheorem{lemma}[proposition]{Lemma}\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\afs}{\alpha_{\rm fs}}\newcommand{\rs}{r_s}\newcommand{\Eb}{E_b}\newcommand{\GN}{G}
+\newcommand{\dd}{\mathrm d}\newcommand{\ee}{\mathrm e}\newcommand{\ii}{\mathrm i}\newcommand{\cG}{\mathcal G}\newcommand{\Sch}{\mathrm{Sch}}
+\DeclareMathOperator{\arccosh}{arccosh}
+\setlist{itemsep=2pt,topsep=3pt}\numberwithin{equation}{section}
+\title{\textbf{How a fluctuating black hole throat\\ erases memory}}
+\author{Aaron Trowbridge\\[2pt]\small Independent Researcher, Brooklyn, NY}
+\date{Draft of December 26, 2026. Not peer reviewed}
+\newcommand{\Part}[1]{\par\bigskip\bigskip{\centering\large\bfseries #1\par}\addcontentsline{toc}{part}{#1}\medskip}
+\setlength{\cftbeforepartskip}{5pt}\renewcommand{\cftpartfont}{\normalfont\itshape}\renewcommand{\cftpartpagefont}{\normalfont}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Can a system keep a memory forever when time itself fluctuates? We study a particle that tunnels between two positions beside a black hole at zero temperature. The hole acts on it as a bath, here that of a massless scalar field in a cavity, and in a classical geometry a bath of coupling $\alpha>1$ freezes the particle. Quantum fluctuations of the long throat at the horizon remove the frozen phase. Erasing the memory costs $\alpha$ times the length of the throat between two times, and a fluctuating throat has short cuts on every time scale. We prove that no frozen phase exists for a fixed random geometry at any coupling and, for $\alpha<\frac32$ and weak tunnelling, with back-reaction. In simulations the memory follows the length of the throat and hardly depends on the elapsed time. At late times the throat is a random tree, for which the problem is solved exactly, and the noise of the hole becomes free in the sense of free probability. In open space, radiation to infinity restores the frozen phase. A second part gives the coupling to a Schwarzschild horizon in closed form, shows that warm holes never freeze a particle, and discusses general horizons, gravitons and entropy, with some negative results.
+\end{abstract}
+\setcounter{tocdepth}{1}
+\begingroup\small\setlength{\columnsep}{24pt}
+\begin{multicols}{2}\tableofcontents\end{multicols}\endgroup
+
+\section{Introduction}
+A particle that can tunnel between two positions forgets where it started, unless its surroundings prevent it. If the surroundings respond at all frequencies in proportion to the frequency, an Ohmic bath, and if the coupling $\alpha$ exceeds one, the particle freezes at zero temperature: it stays where it is, although tunnelling is allowed \cite{Leggett}. Black holes are Ohmic baths. Danielson, Satishchandran and Wald showed that a hole decoheres any superposition held near it \cite{DSW}, and Biggs and Maldacena traced this to a response linear in frequency \cite{BM}. One may ask whether a hole can also freeze a particle.
+
+The question becomes interesting at zero temperature. The region near the horizon of a cold charged hole is a long throat. Below the energy $\Eb=\GN/r_0^3$ its geometry fluctuates strongly \cite{BT,Review}, and the fluctuations are those of the relation between the time $\tau$ far away and the time $f(\tau)$ in the throat. Freezing requires a memory of unlimited duration. We ask whether it can exist when the clock of the bath is itself a quantum variable. Figure~\ref{fig:setup} shows the setting.
+
+\begin{figure}[t]\centering\includegraphics[width=.94\textwidth]{fig_setup.pdf}
+\caption{Left: a particle tunnels between two positions at the mouth of the throat of a cold charged hole. Waves of a massless scalar run down the throat and carry a record of the position. A mirror keeps the scalar from escaping to infinity. Right: the time in the throat as a function of the time far away. In a classical geometry the relation is a straight line. Below the energy $\Eb$ it fluctuates (sampled path).}\label{fig:setup}\end{figure}
+
+
+It is known that the fluctuations give all correlations the same decay $\tau^{-3/2}$ \cite{BAK}. A decay slower than $\tau^{-2}$ suggests that rare tunnelling events destroy the frozen state. But such power counting can fail. In quantum dots with the same soft mode it was found to fail, because the perturbation acts back on the clock and suppresses its fluctuations \cite{LKF}. A decision needs control over many events and over the back-reaction. Our results are the following.
+
+\begin{enumerate}
+\item The cost of reversing the memory over an interval is $\alpha L-2\ln y$, where $L$ is the length of the throat across the interval and $y$ the amplitude of an event (Section~\ref{sec:length}). For a steady clock $L$ grows with the duration. For a fluctuating throat it stays bounded for suitable intervals of every size.
+\item The frozen phase does not exist. This is proved for a fixed random clock at every coupling (Theorem~\ref{thm:quenched}) and with back-reaction for $\alpha<\frac32$ and weak tunnelling (Theorem~\ref{thm:annealed}). The range $1<\alpha<\frac32$ is one in which a steady clock freezes the particle.
+\item In simulations with back-reaction the memory between two times follows $L$ and hardly depends on the time (Figure~\ref{fig:length}). The onset of its loss agrees with a prediction without free parameters (Figure~\ref{fig:sim}).
+\item The lengths obey the condition that characterizes trees up to a constant, for every geometry. In the limit in which they are large the throat is a random tree and the problem, with back-reaction, is solved exactly (Section~\ref{sec:stack}).
+\item At late times crossing pairs drop out of the correlations of the noise (Section~\ref{sec:free}).
+\item The hole can be replaced by a few oscillators on a quantized clock. The clock can be eliminated, which leaves a term $D^2/2C$, with $D$ the generator of dilatations of the bath (Section~\ref{sec:closure}).
+\end{enumerate}
+The effect needs a massless scalar field, which is not known to exist, a cavity that keeps the scalar from escaping (Section~\ref{sec:open}), and energies far below observation. We regard it as a controlled example in which quantum gravity removes a phase of a system outside the hole.
+
+Part II treats other horizons and other questions. It contains the closed form of the coupling for two arbitrary positions outside a Schwarzschild hole (Section~\ref{sec:coupling}), the reason why a warm hole never freezes a particle (Section~\ref{sec:warm}), and less complete results on general horizons, where the momentum of the clock is $A/8\pi\GN$, on dressed gravitons, on scattering and on entropy. Several of these are negative.
+
+\paragraph{Relation to earlier work.} The decoherence and its Ohmic form are due to \cite{DSW,BM}. The two-event function \eqref{eq:Gzero} and its average over the throat are due to Almheiri and Lin \cite{AL}, who studied the overlap of two evolutions with different couplings; the universal $\tau^{-3/2}$ law is due to Bagrets, Altland and Kamenev \cite{BAK}. Power counting based on it is known for quantum dots \cite{ABK}, where it was also found to be incomplete \cite{LKF}. The function $\eta\coth\eta-1$ is known as the energy of static charges in hyperbolic space \cite{Chien} and as the decoherence exponent of momentum superpositions in flat space \cite{Carney}. Tunnelling of a field across a barrier in the presence of a de Sitter horizon was found to be incoherent in \cite{Khl}, and the crossover of Section~\ref{sec:warm} is known for accelerated two-level systems \cite{KB}. That a two-point function in the throat is $\ee^{-\alpha L}$ with $L$ a geodesic length is standard \cite{Review,HJ}, and it is known that the four-point condition for trees is the limit of Ptolemy's relation \cite{Trop}. In a limited search we did not find a treatment of many tunnelling events in a fluctuating throat, the dependence of the memory on the length, a proof that the frozen phase is absent, or the coupling for arbitrary positions.
+
+\paragraph{Conventions.} $\hbar=c=k_B=1$. Charges are in units of $e$, with $e^2=4\pi\afs$. A Schwarzschild hole has radius $\rs$, surface gravity $\kappa=1/2\rs$ and temperature $T=\kappa/2\pi$, and $f(r)=1-\rs/r$.
+
+
+\Part{Part I. Memory in a fluctuating throat}
+
+\section{A particle beside a cold throat}\label{sec:model}
+\subsection{The model}
+Let the particle occupy one of two fixed positions, $\sigma_z=\pm1$, and let it tunnel with amplitude $\Delta$:
+\begin{equation}\label{eq:H}
+H=-\frac\Delta2\,\sigma_x+\frac12\,\sigma_z\,\xi+H_{\rm bath}.
+\end{equation}
+Here $\xi$ is the operator that gives the difference of the interaction energies at the two positions. Energies are conjugate to a common Killing time. For a Gaussian bath everything follows from the noise $S_\xi(\omega)=\int\dd t\,\ee^{\ii\omega t}\langle\xi(t)\xi(0)\rangle$, or from the spectral density $J(\omega)=\frac12[S_\xi(\omega)-S_\xi(-\omega)]$, with $S_\xi=2J(\omega)[1+n(\omega)]$ in equilibrium. The bath is Ohmic with coupling $\alpha$ if
+\begin{equation}\label{eq:ohm}
+J(\omega)\to2\pi\alpha\,\omega\quad(\omega\to0),\qquad\text{so that}\quad S_\xi(0)=4\pi\alpha T .
+\end{equation}
+For $\Delta=0$ the off-diagonal element of the density matrix decays as $\exp[-\frac12S_\xi(0)t]=\ee^{-2\pi\alpha Tt}=\ee^{-\alpha\kappa t}$. The ratio of rate to temperature does not change when time is rescaled, so all static observers find the same $\alpha$. In the notation of \cite{GW}, $\alpha=C/2$.
+
+For $T=0$ and $\Delta\to0$, a Gaussian Ohmic bath renormalizes the tunnelling as $\Delta(\Lambda)=\Delta\,(\Lambda/\omega_c)^{\alpha}$ when modes between $\Lambda$ and the cutoff $\omega_c$ are integrated out. The dimensionless strength $\Delta(\Lambda)/\Lambda$ grows for $\alpha<1$ and decreases for $\alpha>1$. In the second case the particle is localized, or frozen, at $T=0$ \cite{Leggett}: $\langle\sigma_z(\tau)\sigma_z(0)\rangle$ tends to a positive constant. This constant is the memory that we study.
+
+\subsection{A massless scalar as bath}\label{sec:scalar}
+In the throat of a cold hole a field mode has a scaling dimension $h$ and acts on the particle with $J\propto\omega^{2h-1}$. Light and gravity have $h\ge2$ and cannot freeze it (Section~\ref{sec:coldem}). The $l=0$ mode of a neutral massless scalar has $h=1$ and is exactly Ohmic. No such field is known, but it is the case in which freezing is possible. Let the particle carry a scalar charge $Q$, coupled to the scalar $\varphi$ as $Q\sqrt{g_{tt}}\,\varphi$ per unit Killing time. On an extremal hole of radius $r_0$ and at distance $b$, $\sqrt{g_{tt}}=1-r_0/b$. The static $l=0$ solution that decays at infinity is proportional to $1/(r-r_0)$, and the mode from the horizon at low frequency is $\varphi\simeq(4\pi\omega)^{-1/2}\,2\omega r_0/(b-r_0)$. The product $\sqrt{g_{tt}}\,\varphi\propto r_0/b$ gives for a charge moved between $b_1$ and $b_2$
+\begin{equation}\label{eq:alphascalar}
+\alpha=\frac{Q^2r_0^2}{8\pi^2}\Big(\frac1{b_1}-\frac1{b_2}\Big)^2 .
+\end{equation}
+
+\subsection{The throat and the weight of tunnelling events}
+At energies below $\Eb=\GN/r_0^3$ the dynamics of the throat reduces to one reparametrization mode $f(\tau)$ with action $-C\int\dd\tau\,\Sch(f,\tau)$, $C=1/\Eb=r_0^3/\GN$ \cite{Review}. For given $f$ the scalar is a free field with constant boundary values between tunnelling events, and
+\begin{equation}
+\langle\xi(\tau)\xi(\tau')\rangle_f=2\alpha\,\frac{f'(\tau)f'(\tau')}{(f(\tau)-f(\tau'))^2}.
+\end{equation}
+Matter does not couple to the dilaton, so the back-reaction on the throat is contained in the integral over $f$. Expand the partition function in $\Delta$. A term with $n$ events at $\tau_1<\dots<\tau_n$ is weighted by $\exp\big[\frac18\iint\sigma\sigma'\langle\xi\xi\rangle_f\big]$ with $\sigma=\pm1$ alternating. For two events only the cross term between the interval and its complement matters. With the cutoff $\epsilon$ in physical time it equals
+\begin{equation}
+-\alpha\int_{\rm in}\!\int_{\rm out}\frac{\dd f\,\dd f'}{(f-f')^2}=-\alpha\ln\frac{(f_1-f_2)^2}{\epsilon^2f_1'f_2'} .
+\end{equation}
+The kernel is a second derivative of a logarithm, so in general the weight depends on the positions of the events only:
+\begin{equation}\label{eq:Wn}
+W_n=\prod_i(\epsilon f_i')^\alpha\prod_{i<j}|f_i-f_j|^{2\alpha(-1)^{i-j}} .
+\end{equation}
+Each event is an operator of dimension $\alpha$. We write $B_{ij}=f_i'f_j'/(f_i-f_j)^2$, so $W_2=(\epsilon^2B_{12})^\alpha$, and absorb $\epsilon^\alpha$ into $\Delta$.
+
+\section{One pair of events}\label{sec:cold}
+\subsection{Two events}\label{sec:two}
+Put $\phi=\ln f'$. Up to a boundary term $-C\int\Sch=\frac C2\int\phi'^2\dd\tau$, and the measure is flat in $\phi$. In the state of zero energy, $\phi$ is a free random walk of variance $\tau/C$, and
+\begin{equation}
+\cG_0(\tau)=\big\langle W_2\big\rangle=\Big\langle\Big(\frac{\ee^{\phi(0)+\phi(\tau)}}{(\int_0^\tau\ee^{\phi}\dd s)^2}\Big)^{\alpha}\Big\rangle .
+\end{equation}
+\begin{proposition}
+\begin{equation}\label{eq:Gzero}
+\cG_0(\tau)=\frac{1}{\pi^2\,\Gamma(2\alpha)\,(2C)^{2\alpha}}\int_0^\infty\dd s\;s\sinh(2\pi s)\,|\Gamma(\alpha+\ii s)|^4\,\ee^{-s^2\tau/2C}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $F^{-2\alpha}=\Gamma(2\alpha)^{-1}\int_0^\infty\dd\mu\,\mu^{2\alpha-1}\ee^{-\mu F}$ with $F=\int\ee^\phi$. By the Feynman--Kac formula the average is a matrix element of $\ee^{-\tau H_\mu}$ between the functions $\ee^{\alpha\phi}$, with $H_\mu=-\frac1{2C}\partial_\phi^2+\mu\,\ee^\phi$. The eigenfunctions are $K_{2\ii s}(\sqrt{8C\mu}\,\ee^{\phi/2})$ with energy $s^2/2C$. From $\int_0^\infty\frac{\dd x}xK_{\ii\nu}K_{\ii\nu'}=\frac{\pi^2\delta(\nu-\nu')}{2\nu\sinh\pi\nu}$ the resolution of unity carries the weight $\frac{4}{\pi^2}s\sinh(2\pi s)\,\dd s$, and
+\begin{equation}
+\int_{-\infty}^\infty\dd\phi\,\ee^{\alpha\phi}K_{2\ii s}(\sqrt{8C\mu}\,\ee^{\phi/2})=\tfrac12(2C\mu)^{-\alpha}|\Gamma(\alpha+\ii s)|^2 .
+\end{equation}
+The $\mu$ dependence of the integrand is then $\dd\mu/\mu$, which is the volume of the translations of $\phi$ and is divided out.
+\end{proof}
+At short times $\cG_0\to\tau^{-2\alpha}$. At times $\tau\gg C\max(1,\alpha^{-2})$ only small $s$ contributes and
+\begin{equation}\label{eq:late}
+\cG_0(\tau)\to\frac{A}{\tau^{3/2}},\qquad A=\frac{\Gamma(\alpha)^4\,(2C)^{3/2-2\alpha}}{2\sqrt\pi\,\Gamma(2\alpha)}\qquad\text{for every }\alpha>0
+\end{equation}
+(Figure~\ref{fig:decay}). The integral $\int\ee^\phi$ is dominated by the maximum of the walk. The weight is of order one only if the walk starts and ends at its maximum, and the probability of this falls as $\tau^{-3/2}$.
+
+\begin{figure}[t]\centering\includegraphics[width=.56\textwidth]{fig_decay.pdf}
+\caption{Local power $p$ in $\cG(\tau)\sim\tau^{-p}$ for the two-event function \eqref{eq:Gzero}. With a rigid geometry $p=2\alpha$ at all times.}\label{fig:decay}\end{figure}
+
+\paragraph{Fixed energy.} Expectation values of products of $B_{ij}$ in an energy eigenspace do not depend on the state, because the $B_{ij}$ commute with the $SL(2,\mathbb R)$ gauge charges. One may choose the state in which $\phi$ carries momentum $s$. Then, for $E=s^2/2C$,
+\begin{equation}\label{eq:drift}
+\langle W_n\rangle_E=\ee^{E(\tau_n-\tau_1)}\Big\langle\ee^{\ii s(\phi(\tau_1)-\phi(\tau_n))}\,W_n\Big\rangle_{\rm walk},
+\end{equation}
+\begin{equation}\label{eq:GE}
+\cG_E(\tau)=\frac{1}{\pi^2\Gamma(2\alpha)(2C)^{2\alpha}}\int_0^\infty\!\dd s'\,s'\sinh(2\pi s')\,\big|\Gamma(\alpha+\ii(s+s'))\Gamma(\alpha+\ii(s-s'))\big|^2\ee^{-(s'^2-s^2)\tau/2C}.
+\end{equation}
+In real time and for $s>\alpha$ the integrand has poles at $s'=s-\ii\alpha$, and $|\cG_E(\ii t)|\sim\ee^{-\alpha st/C}=\ee^{-2\pi\alpha T(E)t}$ with $T(E)=s/2\pi C$. The decoherence rate at fixed energy is thus the classical one to all orders in $\alpha$. At times beyond about $2\pi C/\alpha$ the edge of the spectrum gives a tail $t^{-3/2}$. A canonical ensemble averages over $s$ with weight $s\sinh(2\pi s)\ee^{-s^2/2CT}$ and has the tail $t^{-3}$.
+\subsection{Rare events at nonzero temperature}
+When $\Delta$ is the smallest scale, $\langle\sigma_z\rangle$ relaxes at the rate $k_E=\frac{\Delta^2}2\int\dd t\,\cG_E(\ii t)$, and \eqref{eq:GE} gives
+\begin{equation}
+k_E=\frac{\Delta^2C\,\Gamma(\alpha)^2}{\pi\,\Gamma(2\alpha)(2C)^{2\alpha}}\,\sinh(2\pi s)\,|\Gamma(\alpha+2\ii s)|^2 .
+\end{equation}
+For $s\gg1$ this is the classical rate $\frac{\Gamma(\alpha)^2}{2\Gamma(2\alpha)}\Delta^2\kappa^{2\alpha-1}$ with $\kappa=s/C$. For $s\ll1$ it is proportional to $s$. After thermal averaging
+\begin{equation}
+k(T)\propto T^{2\alpha-1}\ (T\gg\Eb),\qquad k(T)\propto T^{1/2}\ (T\ll\Eb)\quad\text{for every }\alpha .
+\end{equation}
+For $\alpha>1$ the ratio $k/T$ first decreases on cooling, as in a freezing system, and increases again below $\Eb$. At $\alpha=1.5$ and $T=0.01\,\Eb$ the rate exceeds the classical one by a factor $19$.
+
+\section{The length of the throat}\label{sec:length}
+The following sections rest on one quantity. For two times $i,j$ on the boundary of the throat put
+\begin{equation}\label{eq:L}
+L_{ij}=2\ln\frac{|f_i-f_j|}{\sqrt{f_i'f_j'}}=-\ln B_{ij} .
+\end{equation}
+This is the regularized length of the geodesic in the throat that joins the two boundary points. It does not change if $f$ is replaced by $(af+b)/(cf+d)$, so it is an observable, whereas the clock rate $\phi=\ln f'$ is not. The weight of a pair of events is $W_2=\ee^{-\alpha L}$, that of a particle of mass $\alpha$ that crosses the throat.
+
+\subsection{What it costs to erase the memory}
+Take events on the sites of a lattice in physical time, with $\epsilon=1$ and amplitude $y$ per site. Let $\sigma$ live on the cells between sites, and for cells $c,d$ of clock lengths $u,v$ separated by clock length $w$ let
+\begin{equation}\label{eq:K}
+K_{cd}=\alpha\ln\Big(1+\frac{uv}{w(u+v+w)}\Big),\qquad K_{cd}=\alpha\ln\frac{uv}{(u+v)f_t'}-\ln y\quad\text{for neighbours that meet at }t .
+\end{equation}
+\begin{proposition}\label{prop:cost}
+For every $f$ the weight of a configuration is a product over misaligned pairs of cells,
+\begin{equation}\label{eq:cost}
+y^nW_n=\exp\Big[-\sum_{c<d}K_{cd}\,1_{\sigma_c\ne\sigma_d}\Big],
+\end{equation}
+and reversing all spins between $a$ and $b$ costs at most
+\begin{equation}\label{eq:J}
+J_{ab}=\alpha\,L_{ab}-2\ln y .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$K_{cd}$ is a second difference of $\alpha\ln|f_i-f_j|$. The sums telescope and leave the logarithms at the events, which is \eqref{eq:Wn}. If all cells are aligned, a reversal between $a$ and $b$ creates one pair of events and costs $-\ln(y^2W_2)=J_{ab}$. Since all $K\ge0$ for $y\le y_0$, where $y_0$ is of order one, the cost is never larger in another configuration.
+\end{proof}
+Freezing thus becomes a question of geometry. The memory can persist only if the lengths $L_{ab}$ grow with the size of the interval.
+\begin{center}\small\begin{tabular}{lll}\toprule
+geometry & length across a long interval $\tau$ & consequence\\\midrule
+steady clock, $T=0$ & $2\ln\tau$ & can freeze ($\alpha>1$)\\
+hole at temperature $T$ & at most $2\ln(1/\pi T)$ & never freezes\\
+fluctuating throat, $T=0$ & bounded for suitable intervals of every size & memory is lost\\
+the same in open space & the sky adds $2\alpha\ln\tau$ to the cost & can freeze\\\bottomrule
+\end{tabular}\end{center}
+The third line is the subject of Section~\ref{sec:nofreeze}. Figure~\ref{fig:shortcut} shows the mechanism.
+
+\begin{figure}[t]\centering\includegraphics[width=.96\textwidth]{fig_shortcut.pdf}
+\caption{Why a fluctuating throat has short cuts. Left: a sampled path of the clock rate $\phi$, and the interval around the present in which $\phi$ stays below a given level. Centre and right: the throat (white) above its boundary at depth $f'$, with the geodesic from $a$ to $b$, on the same scale. The duration is the same in both cases, $21.7$ in units of the cutoff. With a steady clock the length is $L=6.2$ and grows with the duration. In the sampled geometry the clock is slow between $a$ and $b$, little time passes in the throat, and $L=1.7$. The logarithmic height of the arc is half its length.}\label{fig:shortcut}\end{figure}
+
+
+\subsection{Throats are trees}
+For four times Ptolemy's identity for $f_i-f_j$ reads
+\begin{equation}\label{eq:ptolemy}
+\ee^{(L_{13}+L_{24})/2}=\ee^{(L_{12}+L_{34})/2}+\ee^{(L_{14}+L_{23})/2} .
+\end{equation}
+Hence $L_{13}+L_{24}$ exceeds the larger of the other two sums by at most $2\ln2$. In a tree the two largest of the three sums of distances are equal, and this property characterizes trees \cite{Trop}. So for every clock, steady or not, the throat is a tree up to a fixed error, and wherever its lengths are large it is a tree. This is the reason for the bound by non-crossing pairs in Theorem~\ref{thm:bound}: on a tree the lines that connect pairs do not cross.
+
+\subsection{The length has its own dynamics}
+\begin{proposition}\label{prop:MY}
+Let $\phi$ be the free walk of variance $\tau/C$. Then $L(0,\tau)$ is by itself a Markov process. Its generator is conjugate to
+\begin{equation}\label{eq:HL}
+H_L=-\frac1{2C}\frac{\partial^2}{\partial L^2}+2C\,\ee^{-L},
+\end{equation}
+with eigenfunctions $K_{2\ii s}(4C\ee^{-L/2})$ of energy $s^2/2C$.
+\end{proposition}
+\begin{proof}
+Write $\phi(\tau)=2B(s)$ with $B$ a standard Brownian motion and $s=\tau/4C$. Then $\ee^{L/2}=4CZ_s$ with $Z_s=\ee^{-B_s}\int_0^s\ee^{2B}\dd s'$. By a theorem of Matsumoto and Yor \cite{MY} $Z$ is a diffusion, and $x=\ln Z$ has the generator $\frac12\partial_x^2+(\partial_x\ln\psi)\,\partial_x$ with $\psi=K_0(\ee^{-x})$. As $\frac12\psi''=\frac12\ee^{-2x}\psi$, conjugation with $\psi$ gives $-\frac12\partial_x^2+\frac12\ee^{-2x}$, which is $4C\,H_L$.
+\end{proof}
+Up to normalization \eqref{eq:HL} is the Hamiltonian of two-sided JT gravity in the length variable \cite{HJ}. Here it arises from a single clock. It explains the density of states in \eqref{eq:Gzero}.
+
+At late times the integral $\int\ee^\phi$ is dominated by the maximum $M_{ab}$ of $\phi$ between $a$ and $b$, and
+\begin{equation}\label{eq:tree}
+L_{ab}=d_{ab}+O(\ln|a-b|),\qquad d_{ab}=2M_{ab}-\phi_a-\phi_b .
+\end{equation}
+The error is small compared with $d\sim\sqrt{|a-b|/C}$. By Pitman's theorem \cite{Pitman} $2M-\phi$ is the radial part of a Brownian motion in three dimensions. Its measure $u^2\dd u$ is the origin of the edge $\sqrt E$ of the spectrum and of the power $\tau^{-3/2}$. Moreover $d_{ab}$ is a distance: after rescaling, the times with the distances $d$ form the Brownian continuum random tree \cite{Aldous}. In this sense a cold throat far below $\Eb$ is a random tree, with length growing as the square root of time.
+
+\section{Loss of memory}\label{sec:many}
+\subsection{Memory at lowest order}
+Whether the particle is frozen is a statement about the memory of $\sigma_z$. Suppose $\sigma_z=+1$ before and after a long interval, and allow one pair of events inside. A pair of length $t$ reverses the spin during the time $t$, so at a point in the interior the memory is reduced by
+\begin{equation}\label{eq:loss}
+1-\langle\sigma_z\rangle\simeq\frac{\Delta^2}2\int\dd t\;t\,\cG_0(t).
+\end{equation}
+For a rigid geometry and $\alpha>1$ the integral converges. With \eqref{eq:late} it grows as the square root of the length of the interval, for every $\alpha$. The criterion is a power below two. It concerns $\sigma_z$ and not the free energy: on a circle of length $\beta$ the finite part of $\int_0^\beta\cG$ of order $\beta^{-1/2}$ has a vanishing coefficient, $B(-\frac12,-\frac12)=0$, whereas the corresponding coefficient for $\langle\sigma_z(\beta/2)\sigma_z(0)\rangle$ is $\int_0^1\min(u,1-u)[u(1-u)]^{-3/2}\dd u=4$. This is why weak perturbations with the same power counting were found not to affect the free energy of quantum dots \cite{LKF}.
+
+\subsection{A bound by non-crossing pairs}
+Lowest order could fail in two ways: the average is dominated by rare walks, so higher events might scale differently, and the bath is not Gaussian after averaging. The weights \eqref{eq:Wn} are controlled by pairs for every $f$.
+\begin{theorem}\label{thm:bound}
+Let $n$ be even. For every monotone $f$, with $\pi$ running over the non-crossing pairings of $1,\dots,n$,
+\begin{equation}
+\max_\pi\prod_{(ij)\in\pi}(\epsilon^2B_{ij})^\alpha\;\le\;W_n\;\le\;16^{\alpha(n/2-1)}\max_\pi\prod_{(ij)\in\pi}(\epsilon^2B_{ij})^\alpha .
+\end{equation}
+\end{theorem}
+\begin{proof}
+It suffices to take $\alpha=\epsilon=1$. Remove an adjacent pair $(j,j+1)$. The remaining events still alternate, and $W_n=B_{j,j+1}\,W_{n-2}\,R$ with
+\begin{equation*}
+R=\prod_{k\ne j,j+1}\Big|\frac{f_k-f_j}{f_k-f_{j+1}}\Big|^{2(-1)^{k-j}} .
+\end{equation*}
+For $k>j+1$ the ratios exceed one and decrease with $k$, and the exponents alternate, starting with $+2$ at $k=j+2$. Their product lies between $1$ and $\big(\frac{f_{j+2}-f_j}{f_{j+2}-f_{j+1}}\big)^2$. The product over $k<j$ is bounded in the same way by $\big(\frac{f_{j+1}-f_{j-1}}{f_j-f_{j-1}}\big)^2$. Hence $R\ge1$. If $(j,j+1)$ is the pair with the smallest gap, each of the two bounds is at most $4$, and $R\le16$. A non-crossing pairing always contains an adjacent pair, so the lower bound follows by removing such pairs successively. The upper bound follows by removing the pair with the smallest gap at each step; the pairs removed form a non-crossing pairing, and the last step costs no factor.
+\end{proof}
+For four events Ptolemy's identity gives the exact form $W_4=\big[(B_{12}B_{34})^{1/2}+(B_{14}B_{23})^{1/2}\big]^{2\alpha}$ (for $\epsilon=1$). For $\alpha=\frac12$ all $W_n$ are Cauchy determinants, and the particle is a resonant level coupled to a free fermion of dimension $\frac12$ in the fluctuating throat.
+
+The bound has a geometric origin, \eqref{eq:ptolemy}. It controls the series for positive quantities, such as the partition function, between series of non-crossing pairs with rescaled $\Delta$. It does not control $\langle\sigma_z\sigma_z\rangle$, in which terms appear with both signs.
+
+\subsection{Resummation of non-crossing pairs}\label{sec:resum}
+At low energy every pair may be replaced by \eqref{eq:late}, that is by an intermediate state of energy $k^2$ with density proportional to $k^2\dd k$ and a constant matrix element:
+\begin{equation}
+\frac{\Delta^2}4\,\cG_0(\tau)\to\frac{2b}\pi\int_0^\infty\dd k\,k^2\ee^{-k^2\tau},\qquad b=\frac{\sqrt\pi}2A\,\Delta^2 .
+\end{equation}
+We keep all non-crossing pairs. Let $p$ be the Laplace variable of time. Every interval has the propagator $1/(P+k^2)$, where $P=p-\Sigma$ and
+\begin{equation}
+\Sigma(P)=\frac{2b}\pi\int_0^\infty\frac{k^2\,\dd k}{P+k^2}=\text{const}-b\sqrt P .
+\end{equation}
+The constant shifts the ground-state energy. Up to this shift and one of $b^2/4$,
+\begin{equation}
+\sqrt P=q(p)\equiv\frac b2+\sqrt p .
+\end{equation}
+Consider a cut at one time, with Laplace variables $p_1$ and $p_2$ to its left and right. Pairs that straddle the cut form a ladder, each rung contributing
+\begin{equation}
+\frac{2b}\pi\int_0^\infty\frac{k^2\dd k}{(P_1+k^2)(P_2+k^2)}=\frac b{q_1+q_2} .
+\end{equation}
+The spin at the cut is $(-1)^m$ for $m$ straddling pairs. In an interval of length $M$ with $\sigma_z=+1$ outside,
+\begin{equation}\label{eq:window}
+\langle\sigma_z(x)\rangle=\frac{\mathcal L^{-1}_{p_1\to x,\;p_2\to M-x}\left[\dfrac{1}{q_1^2q_2^2}\,\dfrac{q_1+q_2}{q_1+q_2+b}\right]}{\mathcal L^{-1}_{p\to M}\left[q^{-2}\right]} .
+\end{equation}
+The ladder has a simple meaning. Since $\frac1{q_1+q_2}=\int_0^\infty\dd u\,\ee^{-(q_1+q_2)u}$, a state inside the throat has a length $u\ge0$ and the number of pairs that cross it is Poisson distributed with mean $bu$. In a long interval $u$ is typically large, and it diffuses as a Brownian motion with generator $\partial_u^2$. Between two times separated by $\tau$ let the length first be reduced by at most $x$ and finally increased by $y$ from its minimum. The joint density is $\frac{x+y}{2\sqrt\pi\,\tau^{3/2}}\ee^{-(x+y)^2/4\tau}$. Pairs on the common part cancel in $\sigma_z(\tau)\sigma_z(0)$, and those on $x$ and $y$ contribute $\ee^{-2b(x+y)}$. Therefore at $T=0$
+\begin{equation}\label{eq:planar}
+\langle\sigma_z(\tau)\sigma_z(0)\rangle=\int_0^\infty\dd u\,\frac{u^2}{2\sqrt\pi\,\tau^{3/2}}\,\ee^{-2bu-u^2/4\tau}\;\longrightarrow\;\frac{1}{8\sqrt\pi\,b^3\,\tau^{3/2}} .
+\end{equation}
+In this approximation the memory is lost for every $\alpha$, after a time of order $\pi/64b^2\propto\Delta^{-4}$. Crossings are omitted here. The next subsections show that the picture is exact in a limit, and that the conclusion holds beyond it.
+
+\subsection{A solvable limit with back-reaction}\label{sec:stack}
+On a tree the problem can be solved exactly. Let $\phi$ be a walk with steps $\pm h$. In a closed path each descent by one step has a matching return. Let every such pair carry a pair of events with weight $g$, and nothing else.
+\begin{proposition}\label{prop:stack}
+In this model, with the back-reaction of the events on the clock included, closed paths have the weights of the free walk, and
+\begin{equation}\label{eq:stack}
+\langle\sigma_a\sigma_b\rangle=\big\langle r^{\,d_{ab}/h}\big\rangle_{\rm walk},\qquad r=\frac{1-g}{1+g} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+A closed path of $N$ steps has $N/2$ matched pairs. The sum over events gives $(1+g)^{N/2}$ for every such path. The pairs carry events independently with probability $g/(1+g)$. The spins at $a$ and $b$ differ by the events on the pairs that enclose one of the two times and not the other. Their number is $d_{ab}/h$.
+\end{proof}
+An enumeration of all paths and events for three sets of parameters agrees to twelve digits. With Pitman's measure \eqref{eq:stack} becomes \eqref{eq:planar}, where $2b$ is the rate of decay per unit length (in units in which the walk has variance $2\tau$). The resummation of the previous subsection is therefore the exact solution of the tree limit. The history of the particle is a two-state Markov chain that runs along a random tree and not along time. Correlations decay exponentially with the length of the throat and as a power of the time.
+
+There is an equivalent picture. When the clock slows down by one step, the value of $\sigma_z$ is stored at that level; when the clock rises again to this level, the value is recalled. The throat is a stack, the last entry being the first to return. Figure~\ref{fig:tree} illustrates both pictures.
+
+\begin{figure}[t]\centering\includegraphics[width=.94\textwidth]{fig_tree.pdf}
+\caption{A history in the solvable model. Left: the clock rate as a function of time. Events (crosses) come in pairs, on a descent and on the matching return, and reverse $\sigma_z$ in between. Right: the same history on the tree that results when each descent is glued to its return. Each pair of events is one cross on a branch. The spins at $a$ and $b$ differ by the crosses on the path between them (shaded), however much time lies between.}\label{fig:tree}\end{figure}
+
+
+\subsection{Absence of the frozen phase}\label{sec:nofreeze}
+In this subsection $\phi$ is a walk with steps $\pm h$ per site, $h^2=1/C$, and $y\le y_0$. Let $B_k$ be the interval around $t=0$ in which the clock rate has not yet risen by $k$ steps, that is, the interval between the first passages of level $\phi_0+kh$ on the two sides. The cost of reversing it is
+\begin{equation}\label{eq:Jk}
+J_k=2\alpha\ln(R_k^++R_k^-)-2\ln y,\qquad R_k^\pm=\int_{B_k^\pm}\ee^{\phi-\phi_0-kh} ,
+\end{equation}
+and does not refer to the duration of $B_k$.
+\begin{theorem}\label{thm:quenched}
+Let $\phi$ be drawn from the free walk. Almost surely the memory $\langle\sigma_z(0)\rangle$, with $\sigma_z=+1$ outside a window, tends to zero as the window grows, for every $\alpha>0$, every $0<y\le y_0$ and every $C<\infty$.
+\end{theorem}
+\begin{proof}
+$R_{k+1}^\pm=\ee^{-h}R_k^\pm+(\text{an independent term with a fixed distribution})$, so the distributions of $J_k$ are tight, and by Fatou's lemma $\liminf_kJ_k<\infty$ almost surely. For such a path the reversal of $B_k$ changes weights by bounded factors for infinitely many $k$. The state $\mu$ with $\sigma_z=+1$ at infinity and its mirror image are then absolutely continuous with respect to each other. Both are extremal, because the couplings \eqref{eq:K} are ferromagnetic, and extremal states are equal or mutually singular. Hence they are equal. This is the argument of \cite{BLP}.
+\end{proof}
+For a Brownian path the distribution of $R_k^\pm$ tends to one with Laplace transform $1/I_0(\sqrt{8C\lambda})$, which we confirmed by sampling. For a steady clock $J$ grows as $2\alpha\ln\tau$, and for $\alpha>1$ and small $y$ the system does freeze \cite{FS}.
+
+In the physical problem the events act back on the clock, and the path has the weight of the walk times the partition function of the events. One must then show that this weight does not favour paths on which all lengths grow.
+\begin{theorem}\label{thm:annealed}
+Let $0<\alpha<\frac32$. There is $y_1(\alpha,C)>0$ such that for $0<y\le y_1$ and at zero temperature the following holds with the back-reaction included.
+
+(a) Consider any state in which, given everything outside $B_k$, the path and the events in $B_k$ have the weights of the model, for every $k$, and in which the clock rate reaches every level on both sides. Then $\langle\sigma_z\rangle=0$. In particular the memory in the window $B_n$ with $\sigma_z=+1$ outside vanishes as $n\to\infty$.
+
+(b) The events do not localize the clock. In a free interval of duration $\tau$ the probability that both ends lie within a fixed distance of the maximum of $\phi$ tends to zero, and its sum over $\tau$ is finite.
+\end{theorem}
+The proof is given in Appendix~\ref{app:proof}. It cuts the path at the first passages of successive levels. Exchanging one segment for another with the same end levels changes nothing in the rest except the clock length of a gap, and this affects the weight by at most a power $\alpha$ of the ratio of the gaps. A renewal argument shows that segments with large $R$ are rare. The range $1<\alpha<\frac32$ is the interesting one, since there a steady clock freezes the particle at small $y$. For $\alpha\ge\frac32$ our bounds are not sufficient, but we know of no reason for a different result. Part (a) refers to windows defined by levels of the clock. We have not proved that states obtained from windows of fixed duration satisfy its assumptions. Part (b) excludes the most natural way in which they could fail.
+
+The reason why the clock cannot be pinned by the events is \eqref{eq:cost}: joining two histories never costs less than the two separately, so long-range attraction between distant parts of the path does not build up. For the coupling studied in \cite{LKF}, where independent pairs of all lengths are summed without alternation, this is not the case, and the fluctuations of the clock can be suppressed.
+
+\subsection{Simulation}\label{sec:sim}
+In imaginary time all weights are positive. We sample $\phi$ as a random walk on a grid with four or eight steps per lattice site, together with any even number of events on the sites, with weight $y^nW_n$ and $\sigma_z=+1$ outside a window of $M$ sites (Appendix~\ref{app:mc}). The program reproduces \eqref{eq:Gzero} and an exact enumeration of all configurations for $M=8$. The first observable is the average of $\sigma_z$ over the central half of the window. The prediction to lowest order is computed on the same lattice from the exact $\cG_0$, with $c_{ij}$ the covered fraction of the central half,
+\begin{equation}
+\langle\sigma_z\rangle\simeq\exp\Big[-2y^2\sum_{i<j}\cG_0(j-i)\,c_{ij}\Big],
+\end{equation}
+and contains no free parameter. Figure~\ref{fig:sim} and Table~\ref{tab:sim} show the result for $\alpha=1.5$ and $y=0.1$.
+
+\begin{figure}[t]\centering\includegraphics[width=.76\textwidth]{fig_sim.pdf}
+\caption{Memory of the position in the central half of a window with $\sigma_z=+1$ outside, for $\alpha=1.5$ and flip weight $y=0.1$. $C=1/\Eb$ in lattice units. Lines: lowest-order prediction, without free parameters. With a rigid geometry the particle is frozen.}\label{fig:sim}\end{figure}
+\input{simtable}
+
+With a rigid geometry the memory is constant in $M$ to within about $0.002$. With a fluctuating throat it decreases with $M$ as predicted. For $C=0.25$ theory and simulation agree at all sizes. At $M=4096$ the result $0.584(8)$ lies between the lowest order, $0.575$, and the resummed expression \eqref{eq:window}, $0.597$. For $C=0.5$ the loss at $M=4096$ exceeds the lowest order by $14(2)\%$. The excess is $4(4)\%$ at $y=0.07$ and $2(5)\%$ at $y=0.05$, as expected of a correction of higher order in $y$. A program with local updates only gives values that are too high at the largest size. It cannot reverse long blocks, and runs from different initial states then disagree. All results quoted here use an update that reverses whole blocks (Appendix~\ref{app:mc}), and runs from opposite initial states agree.
+
+\paragraph{Length instead of time.} The solvable limit suggests that the memory between two times depends on the length of the throat between them and not on the time. We tested this at $y=0.15$. For every pair of times we recorded $L$ together with $\sigma_z\sigma_z$, with the back-reaction included. The result is Figure~\ref{fig:length}. Averaged over all lengths, the correlation falls from $0.527(3)$ at $\tau=32$ to $0.240(3)$ at $\tau=512$, while with a steady clock it stays between $0.80$ and $0.82$. At given $L$ it hardly depends on the time. For $20<L<24$, for instance, it is $0.452(3)$, $0.462(4)$ and $0.470(8)$ at $\tau=32$, $128$ and $512$. A small increase with $\tau$ remains, which reaches about $10\%$ at $L\approx30$. It is expected: $L$ exceeds the distance $d$ on the tree by a term of order $\ln\tau$, see \eqref{eq:tree}, and in the solvable limit it is $d$ that counts. At given $d$ the increase is absent within the errors for $d<28$; for $24<d<28$ we find $0.412$, $0.418$ and $0.412$.
+
+The events do act on the clock. At $y=0.2$ and $M=1024$ the mean square displacement of $\phi$ across the window is half that of a free walk. The lengths across the intervals $B_k$ are nevertheless unaffected. For levels at which $\phi$ has risen by $4$, $8$ and $16$ the median of $\frac12L$ is $0.03$ for $y=0.001$, $0.1$ and $0.2$ alike, and the quartiles agree to $0.02$. This supports the expectation that Theorem~\ref{thm:annealed} holds beyond $\alpha=\frac32$ and for windows of fixed duration.
+\begin{figure}[t]\centering\includegraphics[width=.92\textwidth]{fig_length.pdf}
+\caption{Correlation of $\sigma_z$ at two times for $\alpha=1.5$ and $y=0.15$. Left: averaged over the geometry, for a steady clock (bars) and for a throat with $C=0.25$ (symbols), with back-reaction. Right: at given length $L$ of the throat between the two times. For $\tau=1024$ the interval fills half of the window, outside of which $\sigma_z=+1$, and the values are slightly high. Seven independent runs; errors are smaller than most symbols.}\label{fig:length}\end{figure}
+
+\paragraph{A fixed clock.} For Theorem~\ref{thm:quenched} we drew $\phi$ from the free walk, kept it fixed and sampled the events only, for $\alpha=1.5$, $C=0.25$ and $y=0.15$. The memory at the centre, averaged over paths, is $0.711(4)$, $0.562(7)$ and $0.384(27)$ for $M=256$, $1024$ and $4096$. At given path it falls with the number of levels that close around the centre inside the window. With a steady clock it stays at $0.904(1)$, $0.900(1)$ and $0.897(1)$: the particle is frozen.
+
+\paragraph{A microscopic model.} We also looked for the effect in the SYK model with up to $36$ Majorana fermions, where the particle switches between a Hamiltonian and its image under a product of $4\alpha$ fermions. The result is mixed. At $\alpha=\frac12$ the zero-frequency response agrees with \eqref{eq:Gzero}: the logarithmic slope in temperature is $0.956(9)$ for $24$ fermions, against $0.958$ from the throat and $1.19$ for a classical geometry. For $\alpha\ge\frac32$ the data exclude the classical answer. But an operator with random matrix elements between the same levels gives similar slopes, and the two can be told apart only by the dependence on size, for $28$ to $36$ fermions. At these sizes the test does not confirm the effect in the range where a classical hole freezes.
+
+\section{Noise at late times}\label{sec:free}
+The same geometry governs the noise. For given $f$ the field is Gaussian, and the correlation of $\xi$ at four times is a sum over three pairings.
+\begin{figure}[t]\centering\includegraphics[width=.94\textwidth]{fig_chords.pdf}
+\caption{Left: the three pairings of four times. Right: weight of the crossing pairing relative to the other two, averaged over the geometry, for equally spaced times. At short times the values are those of a steady clock, $\frac9{16}$ and $\frac1{16}$. At late times crossings disappear.}\label{fig:chords}\end{figure}
+\begin{proposition}\label{prop:free}
+Let the four times be $T t_1<\dots<Tt_4$ with fixed $t_i$. As $T\to\infty$ the crossing pairing is negligible,
+\begin{equation}
+\frac{\langle B_{13}B_{24}\rangle}{\langle B_{12}B_{34}\rangle}\to0,\qquad\frac{\langle B_{13}B_{24}\rangle}{\langle B_{14}B_{23}\rangle}\to0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:ptolemy} $B_{13}B_{24}=B_{12}B_{34}\,(1+\rho)^{-2}$ with $\rho=\sqrt{B_{12}B_{34}/B_{14}B_{23}}=\frac{f_{14}f_{23}}{f_{12}f_{34}}$. In the measure weighted by $B_{12}B_{34}$ the middle interval is still a free walk of duration $T(t_3-t_2)$, while $f_{12}\ee^{-\phi_2}$ and $f_{34}\ee^{-\phi_3}$ stay of order one. Since $f_{14}\ge\max(f_{12},f_{34})$, $\rho\ge f_{23}/\min(f_{12},f_{34})$, which grows like the exponential of $M_{23}-\min(\phi_2,\phi_3)\sim\sqrt T$. The first ratio is the mean of $(1+\rho)^{-2}\le1$ and tends to zero. For the second use the measure weighted by $B_{14}B_{23}$, in which $1/\rho\sim\ee^{\phi_1-\phi_2}$ is large because the inner pair lies typically $\sqrt T$ below the outer one.
+\end{proof}
+Sampling at equal spacings gives for the second ratio $0.547$, $0.432$, $0.233$, $0.064$, $0.008$ at spacings $\tau/C=0.1$, $1$, $4$, $16$, $64$. A steady clock gives $\frac9{16}$. The noise of the throat is Gaussian at short times, where all pairings count, and tends to a process in which only non-crossing pairings count. See Figure~\ref{fig:chords}. Such processes are the Gaussian processes of free probability \cite{NS}. In the language of oscillators the relation $aa^\dagger-q\,a^\dagger a=1$ interpolates between $q=1$ (ordinary) and $q=0$ (free), and the throat leads from the first to the second as time passes. A connection between late times and free independence is known for chaotic systems \cite{Camargo}. For impurities it has a practical side: the non-crossing approximation, a standard approximation for ordinary baths, becomes exact at late times beside a cold hole.
+
+\section{Open space}\label{sec:open}
+The scalar field also carries radiation to infinity. The mode that arrives from infinity at low frequency is $\varphi\simeq(4\pi\omega)^{-1/2}\,2\omega$ near the hole, so its contribution to $\sqrt{g_{tt}}\,\varphi$ is proportional to $1-r_0/b$. For a charge moved between $b_1$ and $b_2$ the difference is again $r_0(1/b_1-1/b_2)$.
+\begin{proposition}
+For a scalar charge moved between two radii outside an extremal hole, the Ohmic noise of the sky is equal to that of the hole.
+\end{proposition}
+Seen from the horizon the potential of the charge is $Q/4\pi b$. Seen from infinity the charge is redshifted to $Q(1-r_0/b)$. Both change by the same amount. Integration of the wave equation gives ratios of $1.0000$ and $1.0002$ for two pairs of radii at $\omega r_0=10^{-3}$. (For a charge that changes sign at fixed $b$ the ratio of hole to sky is $[r_0/(b-r_0)]^2$.)
+
+The bath at infinity depends on physical time and is not dressed by $f$. It multiplies the two-event function by $\tau^{-2\alpha}$:
+\begin{equation}
+\cG(\tau)\sim\tau^{-3/2-2\alpha} .
+\end{equation}
+The power is below two only for $\alpha<\frac14$. In the language of Section~\ref{sec:length} the sky adds to the cost \eqref{eq:J} the amount $2\alpha\ln\tau$ of a steady clock, for which there are no short cuts. In open space the frozen phase at $\alpha>1$ therefore survives, and the mechanism of Section~\ref{sec:many} operates only if the scalar is reflected at some radius $L$. Below the frequency $1/L$ the outer bath is absent. The condition is $r_0\ll L\ll1/\Eb=r_0^3/\GN$, a wide range for a macroscopic hole. The energies are minute: $\Eb\approx5\times10^{-86}$\,eV for $r_0=1$\,km. Further neglected effects are the coupling of the field to the size of the throat, of relative order $\alpha/S_0$ at $\tau\sim C$ with $S_0$ the extremal entropy, effects of order $\ee^{-S_0}$, and modes with $l\ge1$. A field that propagates freely out of the throat eventually dominates the reparametrization mode \cite{ALM}.
+
+\section{Closures on a fluctuating clock}\label{sec:closure}
+\subsection{Construction}
+A closure replaces a bath by finitely many oscillators with positive weights. For the throat we keep the clock $\phi=\ln f'$ as a quantum variable and let the oscillators run on the time $f$:
+\begin{equation}\label{eq:closure}
+H_{\rm cl}=\frac{p_\phi^2}{2C}+\ee^\phi\Big[\sum_k\omega_kb_k^\dagger b_k+\sigma_z\sum_kg_k(b_k+b_k^\dagger)+\sum_k\frac{g_k^2}{\omega_k}\Big]-\frac\Delta2\,\sigma_x .
+\end{equation}
+\begin{proposition}
+Let $\sum_kg_k^2\delta(\omega-\omega_k)\to\frac\alpha2\,\omega$. At zero energy the $n$-event term of the expansion of $\ee^{-\tau H_{\rm cl}}$ in $\Delta$ is $\langle W_n\rangle$, up to a cutoff-dependent constant for each event.
+\end{proposition}
+\begin{proof}
+By the Feynman--Kac formula the first term generates a random walk for $\phi$ with variance $\tau/C$. Along a given walk the bracket acts for the time $\dd f=\ee^\phi\dd\tau$. Integrating out the oscillators at zero temperature gives $\exp\big[\frac12\iint\dd f\dd f'\,\sigma\sigma'\sum_kg_k^2\ee^{-\omega_k|f-f'|}\big]$, and $\sum_kg_k^2\ee^{-\omega_kf}\to\frac\alpha{2f^2}$. This is $\frac18\iint\sigma\sigma'\langle\xi\xi\rangle_f$. The self-energies of the constant stretches are cancelled by the last term in the bracket.
+\end{proof}
+It remains to treat the cutoff, which belongs to physical time and not to $f$. In the basis of displaced oscillators an event is a product of displacement operators. After normal ordering it carries the factor $\exp\big[-\frac12\sum_k4g_k^2/\omega_k^2\big]$, where the sum extends over the modes with $\ee^\phi\omega_k<1/\epsilon$. Faster modes follow the event adiabatically. For modes with $\omega_k\ge\omega_{\min}$ the factor is
+\begin{equation}\label{eq:dress}
+\min\big(1,\;\epsilon\,\omega_{\min}\,\ee^{\phi}\big)^{\alpha} .
+\end{equation}
+Without the upper bound the closure diverges at late times. We use a geometric grid $\omega_k=\omega_{\max}r^{-k}$, for which $4g_k^2/\omega_k^2=2\alpha\ln r$.
+
+\subsection{Accuracy}
+Table~\ref{tab:closure} compares the two-event function of the closure, for $r=4$, with \eqref{eq:Gzero}. Twelve oscillators suffice for $\Eb\tau\le64$ at $\alpha=1.5$; at $\alpha=0.5$ the error is then $2\%$. The number needed grows with $\ln\tau$. The table also shows oscillators on a steady clock ($\phi=0$) with the Ohmic spectrum, and with the true noise of the hole in its ground state,
+\begin{equation}
+J_{\rm hole}(\omega)=2\pi\alpha\,\omega\,\coth\!\big(\pi\sqrt{2\omega/\Eb}\big),
+\end{equation}
+which behaves as $\sqrt\omega$ at low frequency. The second is the natural Gaussian model of the hole. It predicts freezing even at weak coupling and is the worst of all.
+\begin{table}[t]\centering\small
+\caption{Two-event function at $T=0$, $\alpha=1.5$, divided by the exact result.}\label{tab:closure}
+\begin{tabular}{lcccc}\toprule
+$\Eb\tau$ & closure, 8 modes & closure, 12 modes & steady clock, Ohmic & steady clock, noise of the hole\\\midrule
+1 & 0.998 & 1.000 & 0.884 & 0.692\\
+4 & 1.000 & 1.000 & 0.630 & 0.251\\
+16 & 1.005 & 1.000 & 0.251 & 0.011\\
+64 & 1.059 & 1.000 & 0.052 & $<0.001$\\\bottomrule
+\end{tabular}\end{table}
+
+This does not prove that the clock must fluctuate. If the weights of oscillators on a steady clock are fitted to $\cG_0$ itself, one pair of events is reproduced to $10^{-10}$ with positive weights. The fitted spectrum is however not the noise of the hole, and it is not proportional to $\alpha$, so that it must be found anew for each coupling. The closure \eqref{eq:closure} yields the noise and the events for all couplings from one set of data.
+
+\subsection{Temperature}
+By \eqref{eq:drift} a hole of energy $E$ is described by the same Hamiltonian if the clock is given the momentum $p_\phi=s=\sqrt{2CE}=2\pi CT$. In real time the clock then drifts at the rate $\dot\phi=s/C=2\pi T=\kappa$, which is the exponential redshift at the horizon. Temperature is the mean speed of the clock. At $21$ combinations of $\alpha$, $s$ and $\tau$ the random-walk average with this phase agrees with \eqref{eq:GE} within about two standard errors, except for one point that deviates by $0.6\%$. The oscillator closure follows it equally well.
+
+\subsection{Elimination of the clock}\label{sec:elim}
+The clock can be removed exactly. Let $D$ generate the dilatations of the bath, $\ee^{\ii\lambda D}H_{\rm bath}\ee^{-\ii\lambda D}=\ee^{\lambda}H_{\rm bath}$. An Ohmic bath without infrared cutoff is scale invariant, and so is its coupling to $\sigma_z$.
+\begin{proposition}\label{prop:elim}
+The total dilatation charge $P=p_\phi+D$ commutes with $H_{\rm cl}$. For $P=s$ the Hamiltonian is unitarily equivalent to
+\begin{equation}\label{eq:DD}
+H_s=\frac{(s-D)^2}{2C}+H_{\rm sb},
+\end{equation}
+where $H_{\rm sb}$ is the ordinary spin-boson Hamiltonian on a steady clock.
+\end{proposition}
+\begin{proof}
+Conjugation with $U=\ee^{\ii\phi D}$ removes $\ee^\phi$ from the bracket in \eqref{eq:closure} and turns $p_\phi$ into $p_\phi-D$. Then $\phi$ no longer appears and $p_\phi$ is conserved. An event, whose cutoff is fixed in physical time, transforms covariantly.
+\end{proof}
+For one pair of events this gives \eqref{eq:Gzero} at once. A flip creates a state in the representation $H_{\rm bath}=\ee^x$, $D=-\ii\partial_x$ with wave function $\ee^{\alpha x}/\sqrt{\Gamma(2\alpha)}$, and $\cG_0(\tau)$ is the matrix element of $\exp[-\tau(-\partial_x^2/2C+\ee^x)]$. On a grid the ratio to \eqref{eq:Gzero} is constant in $\tau$ to five digits.
+
+In this form the effect of quantum gravity on the impurity is one term, $D^2/2C$. It is a charging energy for the charge that generates scale transformations, as $Q^2/2C$ is for a quantum dot. The part linear in $D$ at $s\ne0$ is $-\kappa D$ with $\kappa=s/C$, the thermal redshift. The throat of a charged hole has two further soft modes, a phase and a rotation, with inertia of the same order \cite{IT}. By the same argument they contribute terms quadratic in the electric charge and in the angular momentum of the matter. The rule is that a horizon responds to each conserved charge of the matter with an inertia. For a massless scalar in its $l=0$ wave the two additional charges vanish.
+
+\section{Leakage and backflow}\label{sec:backflow}
+\subsection{The chain}
+Let $|0\rangle$ be the state after an event. Orthogonalizing $|0\rangle,H|0\rangle,H^2|0\rangle,\dots$ gives a basis in which $H$ is tridiagonal with links $b_n>0$. Let $P$ project on the first $k$ states and $Q=1-P$. Then $QHP=b_k|k\rangle\langle k-1|$: only the last retained link leaks. This is the simplest case of the graded closures studied for quantum impurities in \cite{Backflow}. The error of the truncated amplitude $S_k(t)=\langle0|\ee^{-\ii PHPt}|0\rangle$ is given exactly by what leaves, evolves outside, and returns \cite{Backflow,vK}:
+\begin{equation}\label{eq:backflow}
+S-S_k=-b_k^2\int_0^t\!\dd s_1\!\int_0^{s_1}\!\dd s_2\,\langle0|\ee^{-\ii PHP(t-s_1)}|k-1\rangle\,\langle k|\ee^{-\ii QHQ(s_1-s_2)}|k\rangle\,\langle k-1|\ee^{-\ii Hs_2}|0\rangle .
+\end{equation}
+For a hole, $P$ is the exterior and $Q$ the interior. Falling in is leakage. If $Q$ is replaced by an endless chain, nothing returns; this is a horizon that only absorbs. What returns is backflow, and it carries the information about the levels of the hole. The memory function $\langle k|\ee^{-\ii QHQt}|k\rangle$ is a sum over these levels. The rank of the Hankel matrix built from its values equals the number of levels, provided that the observation time exceeds the inverse level spacing.
+
+\subsection{A cold hole with finitely many levels}
+We take levels with the mean density $\frac{\ee^{S_0}}{2\pi^2}s\sinh(2\pi s)\,\dd s$, $E=\frac12\Eb s^2$, random-matrix statistics, and random overlaps with the variance implied by \eqref{eq:Gzero} (Appendix~\ref{app:levels}). For $\alpha=1.5$ and $S_0=16$ the amplitude at $\Eb t=60$ and $300$ is $1.4\times10^{-2}$ and $2.0\times10^{-3}$, against $1.4\times10^{-2}$ and $1.7\times10^{-3}$ for a continuous spectrum, on the way to the $t^{-3/2}$ law. At late times it fluctuates between $3$ and $8\times10^{-4}$, against the predicted $(\sum_jw_j^2)^{1/2}=5.7\times10^{-4}$, where $w_j$ is the weight of level $j$. For $S_0\le10$ the return sets in before the power law is visible. In this model the number of levels is an input.
+
+\subsection{Tunnelling with $q$-oscillators}\label{sec:q}
+In the double-scaled limit of the SYK model the position on the chain is an integer and has the meaning of a length \cite{Berkooz,Bulk}. We include the tunnelling particle by letting it switch between two correlated random Hamiltonians:
+\begin{equation}\label{eq:qH}
+H=\cos\theta\,X_1+\sin\theta\,\sigma_zX_2-\frac\Delta2\,\sigma_x,\qquad X_i=a_i+a_i^\dagger,\qquad a_ia_j^\dagger-q\,a_j^\dagger a_i=\delta_{ij} .
+\end{equation}
+The operators act on the $q$-Fock space over $\mathbb C^2$, whose inner product is positive for $-1<q<1$ \cite{BS}. Let $V_n$ be the span of the states with at most $n$ quanta, tensored with the two-level system.
+\begin{lemma}
+$HV_n\subset V_{n+1}$, and with $P$ the projector on $V_k$ and $E_k$ that on the states with exactly $k$ quanta, $QHP=QHE_k$. Only the outermost shell leaks, for all $\Delta$, $\theta$ and $q$.
+\end{lemma}
+\begin{proof}
+$X_i$ changes the number of quanta by one, and $\sigma_x$, $\sigma_z$ do not change it.
+\end{proof}
+At infinite temperature $\langle\sigma_z(t)\sigma_z\rangle$ is an expectation value in the vacuum. We compared it with exact diagonalization of random spin Hamiltonians with $p$-body interactions on $N$ sites, for which $q=\sum_j\binom pj\binom{N-p}{p-j}\binom Np^{-1}(-\frac13)^j$ \cite{ES}. For $(N,p)=(8,2)$, $(9,2)$, $(9,3)$, that is $q=0.397$, $0.457$, $0.083$, and three choices of $(\theta,\Delta)$ each, the largest difference before the truncation matters is $0.022$, with a statistical error of $0.012$. No parameter is adjusted. Table~\ref{tab:trunc} gives the error of truncation at $k$ quanta with a hard cut, and with a dissipative term $-\ii\sqrt{[k+1]_q}$ on the outermost shell that absorbs what leaks. The absorbing boundary helps at small $k$ and not at large $k$, as was found for impurity models in \cite{Backflow}. At $q\to1$ with $\theta^2\propto1-q$ the bath becomes one of ordinary oscillators; at $q=1$ and fixed $\theta$ it is static noise. These comparisons are at infinite temperature and test the structure of the model, not the law of Section~\ref{sec:two}.
+\begin{table}[t]\centering\small
+\caption{Largest error of $\langle\sigma_z(t)\sigma_z\rangle$ for $t<4$ in the model \eqref{eq:qH} truncated at $k$ quanta ($\theta=0.6$, $\Delta=1$): hard cut / absorbing boundary. Reference: $k=11$.}\label{tab:trunc}
+\begin{tabular}{lccccc}\toprule
+$q$ & $k=2$ & $k=3$ & $k=4$ & $k=6$ & $k=8$\\\midrule
+$0$ & 0.397 / 0.136 & 0.205 / 0.114 & 0.087 / 0.085 & 0.010 / 0.023 & 0.001 / 0.001\\
+$0.4$ & 0.456 / 0.146 & 0.290 / 0.105 & 0.166 / 0.082 & 0.045 / 0.043 & 0.006 / 0.009\\
+$0.8$ & 0.537 / 0.174 & 0.402 / 0.136 & 0.268 / 0.111 & 0.107 / 0.080 & 0.044 / 0.061\\\bottomrule
+\end{tabular}\end{table}
+
+\Part{Part II. Other horizons and other questions}
+
+\section{Coupling to a horizon}\label{sec:coupling}
+\subsection{Mode sum outside the hole}
+We expand the even-parity Maxwell field in spherical harmonics. Let $\Phi_{lm}$ be defined by $r^2E_r=e\sum_{lm}\sqrt{l(l+1)}\,\Phi_{lm}Y_{lm}$. The action is then that of canonical fields in the tortoise coordinate $r_*$,
+\begin{equation}
+S=\frac12\sum_{lm}\int\dd t\,\dd r_*\Big[(\partial_t\Phi)^2-(\partial_{r_*}\Phi)^2-f\,\frac{l(l+1)}{r^2}\Phi^2\Big].
+\end{equation}
+(In flat space the resulting noise of $E_r$ is $e^2\omega^3/3\pi$, by $\sum_l l(l+1)(2l+1)j_l^2(x)=\frac23x^2$.) For slowly varying sources Gauss's law $\partial_r(r^2E_r)=l(l+1)A_t/f$ gives the potential $A_t=e\sum\partial_{r_*}\Phi_{lm}Y_{lm}/\sqrt{l(l+1)}$.
+
+As $\omega\to0$ only modes that emerge from the past horizon contribute. Their reflection coefficient tends to $-1$, so $\Phi\simeq(4\pi\omega)^{-1/2}\,2\omega\,\chi_l(r)$, where $\chi_l$ is the static solution that decays at infinity, with $\partial_{r_*}\chi_l=1$ on the horizon. Put $A_l(r)=\partial_{r_*}\chi_l$. It satisfies $(r^2A_l')'=l(l+1)A_l/f$, and the decaying solution is
+\begin{equation}\label{eq:Al}
+A_l(r)=-2(z-1)\,Q_l'(z),\qquad z=\frac{2r}{\rs}-1,
+\end{equation}
+with $Q_l$ the Legendre function of the second kind. The thermal factor $T/\omega$ cancels the remaining power of $\omega$. For positions $(b_i,\hat n_i)$ with $\hat n_1\cdot\hat n_2=\cos\gamma$, $\xi=q(A_t(1)-A_t(2))$ and \eqref{eq:ohm} yield
+\begin{equation}\label{eq:modesum}
+\alpha=\frac{q^2\afs}{2\pi}\sum_{l\ge1}\frac{2l+1}{l(l+1)}\Big[A_l(b_1)^2+A_l(b_2)^2-2A_l(b_1)A_l(b_2)P_l(\cos\gamma)\Big].
+\end{equation}
+
+\subsection{Electrostatics of the horizon}
+The sum can be done. Start from $\frac1{z-u}=\sum_l(2l+1)Q_l(z)P_l(u)$. Since $-\nabla^2\ln(z-u)=\frac{\dd}{\dd u}\frac{1-u^2}{z-u}=1+\frac{1-z^2}{(z-u)^2}$ on the unit sphere, with $u=\cos\theta$, differentiation with respect to $z$ gives for $l\ge1$ the multipoles
+\begin{equation}\label{eq:multipoles}
+\ln(z-u)=\text{const}+\sum_{l\ge1}\frac{2l+1}{l(l+1)}\,(z^2-1)\,Q_l'(z)\,P_l(u).
+\end{equation}
+With $w=\rs/b=2/(z+1)$ the coefficients of $w\ln(z-u)$ are $-\frac{2l+1}{l(l+1)}A_l(b)$. By Parseval's theorem \eqref{eq:modesum} becomes
+\begin{equation}\label{eq:horizon}
+\alpha=\frac{q^2\afs}{8\pi^2}\int|\nabla(\psi_1-\psi_2)|^2\,\dd\Omega,\qquad\psi_i=\frac{\rs}{b_i}\ln\big(c_i-\hat n\cdot\hat n_i\big),\quad c_i=\frac{2b_i}{\rs}-1 .
+\end{equation}
+This has a direct meaning. The static solution of Copson and Linet \cite{Copson} induces on the horizon the radial field $-\frac{q}{\rs^2}\nabla^2\psi$. Equation \eqref{eq:horizon} is the electrostatic energy, on the sphere, of the difference of the two induced charge densities, which is what the soft-photon argument of \cite{DSW} gives.
+
+\subsection{Closed form}
+Associate with each position the vector $P_i=(c_i,\hat n_i)$, which is timelike because $c_i>1$, and with each point of the sphere the null vector $k=(1,\hat n)$. Then $c_i-\hat n\cdot\hat n_i=-k\cdot P_i$. A Lorentz transformation acts on the sphere conformally and multiplies $k$ by a factor that does not depend on $i$. The integral $\int|\nabla\ln(k\cdot P_1/k\cdot P_2)|^2\dd\Omega$ is conformally invariant in two dimensions. It can be evaluated in the frame where $P_2$ is at rest:
+\begin{equation}\label{eq:g}
+\int\Big|\nabla\ln\frac{k\cdot P_1}{k\cdot P_2}\Big|^2\dd\Omega=2\pi\int_{-1}^1\frac{(1-u^2)\sinh^2\eta}{(\cosh\eta-u\sinh\eta)^2}\,\dd u=8\pi\,g(\eta),\qquad g(\eta)=\eta\coth\eta-1,
+\end{equation}
+where $\eta$ is the hyperbolic angle between $P_1$ and $P_2$. Let $\eta_i$ be the angle between $P_i$ and $(1,0)$, so that $\coth\eta_i=c_i$, and
+\begin{equation}
+\cosh\eta_{12}=\frac{c_1c_2-\hat n_1\cdot\hat n_2}{\sqrt{(c_1^2-1)(c_2^2-1)}} .
+\end{equation}
+Polarization gives $\int\nabla\ln(k\cdot P_1)\cdot\nabla\ln(k\cdot P_2)\,\dd\Omega=4\pi[g(\eta_1)+g(\eta_2)-g(\eta_{12})]$, hence the following.
+
+\begin{proposition}\label{prop:alpha}
+For a charge $q$ at two static positions outside a Schwarzschild hole, with $w_i=\rs/b_i$,
+\begin{equation}\label{eq:alpha}
+\boxed{\ \alpha=\frac{q^2\afs}{\pi}\Big[(w_1-w_2)\big(w_1g(\eta_1)-w_2g(\eta_2)\big)+w_1w_2\,g(\eta_{12})\Big].\ }
+\end{equation}
+\end{proposition}
+For equal radii only the last term remains. Three limits are useful.
+\begin{itemize}
+\item \emph{Small separation at large distance.} $\alpha\simeq\frac{q^2\afs}{3\pi}\,d^2\rs^4/b^6$ for a radial displacement $d$ and one quarter of this for a transverse one, in agreement with \cite{BM}.
+\item \emph{Small radial separation at any distance.} The closed form of \cite{GW} is recovered.
+\item \emph{Near the horizon.} $w_i\to1$ and $\alpha\to\frac{q^2\afs}\pi g(\eta)$ with $\cosh\eta=(D_1^2+D_2^2+L^2)/2D_1D_2$ for proper heights $D_i$ and transverse separation $L$.
+\end{itemize}
+The three expressions \eqref{eq:modesum}, \eqref{eq:horizon} and \eqref{eq:alpha} were evaluated independently at five pairs of positions and agree to ten digits. With the two positions on opposite sides of the hole, $\alpha=1$ requires $q=51$, $19$ and $11$ at $b/\rs=1.5$, $1.1$ and $1.01$. For one electron displaced radially by one metre at $3\rs$ from a hole of one solar mass, $\alpha=1.5\times10^{-13}$.
+
+\subsection{Rindler and de Sitter horizons}\label{sec:rindler}
+The near-horizon limit can be obtained directly. In Rindler time $s$ the worldlines $x_i(s)=(\rho_i\sinh s,\rho_i\cosh s,x_{\perp i})$ satisfy $\dot x\cdot\dot x'=-\rho\rho'\cosh s$ and $(x-x')^2=2\rho\rho'(\cosh\eta-\cosh s)$. The difference of the two branches is a closed current loop, so the Feynman propagator may be used, and
+\begin{equation}\label{eq:Cs}
+\langle\xi(s)\xi(0)\rangle=\frac{q^2e^2}{4\pi^2}\Big[\frac1{\cosh s-1}-\frac{\cosh\eta}{\cosh s-\cosh\eta}\Big].
+\end{equation}
+Shifting $s\to s-\ii\pi$ and integrating, $S_\xi(0)=\frac{q^2e^2}{2\pi^2}g(\eta)$. With $T=1/2\pi$ in these units, \eqref{eq:ohm} gives $\alpha=\frac{q^2\afs}\pi g(\eta)$. This is $q^2$ times the one-loop cusp anomalous dimension of QED at angle $\eta$. The reason is that a Rindler wedge and the future light cone of a point are both conformal to $\mathbb R\times H^3$, where static charges correspond to Wilson lines leaving a cusp \cite{Chien}.
+
+The static patch of de Sitter space is also conformal to $\mathbb R\times H^3$ at temperature $1/2\pi$, with $\tanh\chi=Hr$. The correlator of $F_{\mu\nu}$ has conformal weight zero and the difference field carries no net charge. Therefore $\alpha=\frac{q^2\afs}\pi g(\eta)$ holds for any two static positions in the patch, with $\eta$ their distance in $H^3$. A mode sum in the static patch confirms this to eight digits. At the centre and for small separation it reduces to \cite{LiDS}.
+
+\subsection{Superposed masses}
+For a mass the source must be conserved. In a Rindler wedge the static conservation laws force the difference of the two branches to have vanishing monopole and dipole, so a lone displaced mass is not allowed and the recoil of the laboratory must be included. The leading term is the trace-free quadrupole $\Delta Q_{ij}$. From the correlator of the linearized Riemann tensor along an accelerated worldline we find, at proper distance $D$ from a nonextremal horizon,
+\begin{equation}
+\alpha=\frac{2}{5\pi}\,\frac{\GN\,\Delta Q_{ij}\Delta Q_{ij}}{D^4},\qquad J(\omega)=2\pi\alpha\,\omega\Big(1+\frac{\omega^2}{\kappa^2}\Big)\Big(1+\frac{\omega^2}{4\kappa^2}\Big).
+\end{equation}
+A mass $m$ moved by $d$ in a laboratory with lever arm $l$ parallel to $d$ gives $\Delta Q_{ij}=2mld(n_in_j-\frac13\delta_{ij})$ and $\alpha=\frac{16}{15\pi}\GN m^2(ld/D^2)^2$. A coupling of order one needs about a Planck mass in an apparatus as large as its distance from the horizon.
+
+\section{Warm holes}\label{sec:warm}
+\subsection{The Ohmic range}
+For a small radial displacement $\delta r$ the energy difference is $\xi=q\,\delta r\,E_r$, and at any frequency
+\begin{equation}\label{eq:Jfull}
+\frac{J(\omega)}{\omega}=\frac{q^2e^2\delta r^2}{4\,b^4}\sum_{l\ge1}l(l+1)(2l+1)\,\frac{|u_l^{\rm up}(b)|^2+|u_l^{\rm in}(b)|^2}{4\pi\omega^2},
+\end{equation}
+where $u^{\rm up}$ and $u^{\rm in}$ solve $u''+(\omega^2-fl(l+1)/r^2)u=0$ in $r_*$ with an incident wave of unit amplitude from the hole or from infinity. Figure~\ref{fig} shows the part due to the hole, divided by its limit $2\pi\alpha$. At $\omega=\kappa$ the ratio is $2.02$, $5.69$ and $28.8$ for $b/\rs=1.02$, $1.5$ and $3$. As $\omega\to0$ it tends to one within $10^{-3}$, which checks \eqref{eq:alpha} once more. Near the horizon it follows the result for small $\eta$ of \eqref{eq:Cs},
+\begin{equation}\label{eq:Rindler}
+J(\omega)=2\pi\alpha\,\omega\,\big(1+\omega^2/\kappa^2\big).
+\end{equation}
+Far from the hole the Ohmic law fails earlier: the part of the hole at $\omega\sim1/b$, and the sum with the vacuum part $\propto\omega^3$ from the sky at $\omega\sim\rs^2/b^3$. In all cases
+\begin{equation}
+\omega_c\lesssim\kappa=2\pi T .
+\end{equation}
+
+\subsection{Absence of freezing}
+The renormalization of Section~\ref{sec:model} runs from $\omega_c$ down to $2\pi T$, where thermal noise cuts it off. Its total effect is a factor $(2\pi T/\omega_c)^\alpha$, which is of order one because both scales are $\kappa$. No value of $\alpha$ changes this. The frequencies above $\kappa$ belong to the vacuum in the neighbourhood of the particle; they are super-Ohmic and renormalize $\Delta$ by a finite factor that we absorb into its definition. A warm hole is therefore always a hot bath.
+
+For $\Delta\ll\kappa$ and $\alpha\ll1$ the noise is white, and $P=\langle\sigma_z\rangle$ obeys
+\begin{equation}\label{eq:bloch}
+\ddot P+\alpha\kappa\,\dot P+\Delta^2P=0 .
+\end{equation}
+Tunnelling is a damped oscillation for $\Delta>\alpha\kappa/2$. For smaller $\Delta$ it is hopping at the rate $\Delta^2/\alpha\kappa$: a stronger watch makes it slower, as in the Zeno effect. We solved \eqref{eq:H} for a Drude cutoff $\omega_c=1.4\kappa$ and $T=\kappa/2\pi$ without approximation (Appendix~\ref{app:heom}). The crossover lies at $1.02$, $1.05$, $1.11$ and $1.41$ times $\alpha\kappa/2$ for $\alpha=0.02$, $0.05$, $0.1$ and $0.25$. At strong coupling the rate depends on the cutoff but does not vanish: in units of $\Delta^2/\kappa$ it is $0.62$ and $0.075$ for $\alpha=0.5$ and $1$.
+
+\begin{figure}[t]\centering\includegraphics[width=.56\textwidth]{fig_warm.pdf}
+\caption{Part of $J(\omega)/\omega$ due to a Schwarzschild hole, divided by its limit at $\omega\to0$, for a small radial dipole at three distances.}\label{fig}\end{figure}
+
+\section{Cold holes with light and gravity}\label{sec:coldem}
+In the throat of an extremal hole a field mode has a scaling dimension $h$, and its spectral density at the mouth is $J\propto\omega^{2h-1}$. For the extremal charged hole of radius $r_0$ the coupled perturbations of the electromagnetic field and the metric obey wave equations with potentials $V_j=\frac f{r^2}\big[l(l+1)-\frac{q_j}r+\frac{4Q^2}{r^2}\big]$, $q_{1,2}=3M\pm\sqrt{9M^2+4Q^2(l-1)(l+2)}$ \cite{Chandra}. Near the horizon $V\to h(h-1)/r_*^2$ with $h(h-1)=l(l+1)-q_j/r_0+4$. Hence $h=3$ for the dipole and $h=2,4$ for the two quadrupole branches. A minimally coupled massless scalar has $h=l+1$. Integrating the wave equations we measured the powers $1.010$ and $3.009$ (scalar, $l=0,1$), $5.009$ (dipole), and $3.009$, $7.009$ (quadrupole) at $\omega r_0\approx10^{-3}$.
+
+Since $\int\dd\omega\,J/\omega^2$ converges at low frequency for any power above one, neither light nor gravity freezes tunnelling beside a charged hole. For light the hole becomes even quieter below $\Eb$, because absorption of a photon requires a transition to $j=1$ across a gap \cite{BT}. On the axis of an extremal Kerr hole the electric coupling to a displacement along the axis vanishes \cite{GW}. Off the axis a static charge excites modes that are not axisymmetric. In the frame of the horizon these have frequency $-m\Omega_H$, and they produce noise at zero frequency even at $T=0$. For distant charges we find an effective temperature of $0.04$ to $0.05/M$, comparable to that of a Schwarzschild hole of the same mass. Such a hole is again a hot bath.
+
+\section{A clock for every horizon}\label{sec:areaclock}
+\subsection{Area as momentum}
+The logarithm $\phi$ of the clock rate at a horizon is the boost angle, and its conjugate momentum is known to be the area \cite{CT,AA}:
+\begin{equation}
+p=\frac{A}{8\pi\GN},\qquad S=2\pi p .
+\end{equation}
+Take as Hamiltonian the energy of the hole at given area, $H=E(p)$, with charges fixed. Hamilton's equation $\dot\phi=E'(p)=\kappa$ is the first law $\dd E=\kappa\,\dd A/8\pi\GN$. The inertia of the clock is $1/E''(p)$. For a charged hole near extremality $1/E''=r_0^3/\GN$, the constant $C$ of the throat, so \eqref{eq:closure} is a special case. For a Schwarzschild hole $E=\sqrt{p/2\GN}$ and $1/E''=-16\,\GN^2M^3$. The sign of the inertia is the sign of the heat capacity. A phase of order one accumulates from the spread of $\phi$ after a time of order $16\,\GN^2M^3$, about $10^{-3}$ of the lifetime.
+
+\subsection{A law for one pair of events}
+Let a flip of dimension $\alpha$ occur near the horizon of a hole with momentum $p$, and let $p'$ be the momentum afterwards. We require:
+\begin{enumerate}[label=(\roman*)]
+\item detailed balance, that is, rates up and down differ by $\ee^{2\pi(p'-p)}$ per level;
+\item $\cG(t)\to(\ii t)^{-2\alpha}$ at short times for every function $E(p)$;
+\item for $p\to\infty$ at fixed $p'-p$ the thermal law of a fixed horizon, $\cG\propto(\kappa/\sinh\frac{\kappa t}2)^{2\alpha}$.
+\end{enumerate}
+These are satisfied by
+\begin{equation}\label{eq:law}
+\cG(t)=\frac1{2\pi\Gamma(2\alpha)}\int\dd E'\;\bar\kappa^{\,2\alpha-1}\,\ee^{\pi(p'-p)}\,\big|\Gamma(\alpha+\ii(p'-p))\big|^2\,\ee^{-\ii(E'-E)t},\qquad\bar\kappa=\frac{E(p')-E(p)}{p'-p} .
+\end{equation}
+For (ii) note that $\ee^{\pi x}|\Gamma(\alpha+\ii x)|^2\to2\pi x^{2\alpha-1}$ for $x\to\infty$, so the integrand becomes $(E'-E)^{2\alpha-1}/\Gamma(2\alpha)$ whatever $E(p)$ is.
+\begin{proposition}
+For $E=p^2/2C$ the integrand of \eqref{eq:law} equals that of \eqref{eq:GE}, continued to real time, up to relative corrections of order $p^{-2}$.
+\end{proposition}
+\begin{proof}
+Insert $\sinh(2\pi p')=\frac12\ee^{2\pi p'}(1-\ee^{-4\pi p'})$ and $|\Gamma(\alpha+\ii x)|^2=2\pi x^{2\alpha-1}\ee^{-\pi x}[1+O(x^{-2})]$ at $x=p+p'$ in \eqref{eq:GE}, and use $\bar\kappa=(p+p')/2C$ and $\dd E'=p'\dd p'/C$.
+\end{proof}
+Numerically the error for Euclidean and real times is at most $4\%$ at $p=1$ and $0.34\%$ at $p=4$, for $\alpha=0.3$, $1$ and $1.5$; for $\alpha=1$ the corrections in $p^{-2}$ vanish and it is below $10^{-11}$ at $p=4$. The three requirements do not determine \eqref{eq:law} uniquely, and for holes other than the cold one it is a proposal. A simpler rule, in which only the energy differences are corrected and the thermal weight is kept, has errors of order $1/p$ that are larger than those of a fixed background. The law presupposes $S=2\pi p$. In the double-scaled SYK model, with the momentum of the clock in place of $p$, one has $\dd S/\dd p=2\pi-4\theta$ with $\theta$ the spectral angle, so it holds only near the edge of the spectrum. Rates that follow from changes of the area were derived earlier in \cite{MP}.
+
+\section{Defects of a dressed graviton}\label{sec:ghost}
+The remaining sections leave the horizon. At leading order in many matter fields the spin-two exchange between conserved sources is $1/pF(p)$, with $p\ge0$ the squared Euclidean momentum,
+\begin{equation}
+F(p)=K-c\,p-\int\frac{p}{p+\mu}\,\dd\sigma(\mu),\qquad K=\frac1\GN,\quad\sigma\ge0 ,
+\end{equation}
+and $c$ the coefficient of the Weyl-squared term. We call \emph{defect} a pair of complex conjugate poles, or a real pole at which the residue form is not positive.
+\begin{theorem}\label{thm:defects}
+Let $\sigma$ be a finite sum of positive point masses and $\sigma_{\rm tot}\ne K$ if $c=0$. The exchange has no defect if $c=0$ and $\sigma_{\rm tot}<K$. Otherwise it has exactly one.
+\end{theorem}
+\begin{proof}
+Put $\kappa_0=K-\sigma_{\rm tot}$ and let $m_1=\sum_iw_i\mu_i$. Then
+\begin{equation}
+pF=-c\,p^2+\kappa_0p+m_1-\sum_i\frac{w_i\mu_i^2}{p+\mu_i}
+\end{equation}
+is the Schur complement of the symmetric pencil $pM+V$ on vectors $(h,u,\chi_i)$, with $V_{hh}=m_1$, $V_{uu}=c$, $V_{ii}=\mu_i$, $V_{hi}=\sqrt{w_i}\,\mu_i$, and
+\begin{equation}
+M=\begin{pmatrix}\kappa_0&-c\\-c&0\end{pmatrix}\oplus\mathbf 1 .
+\end{equation}
+The equation for $u$ gives $u=ph$. For $c=0$ the component $u$ is absent. The block has determinant $-c^2$, so $M$ has exactly one negative direction if $c\ne0$. If $c=0$ it has one if $\kappa_0<0$ and none if $\kappa_0>0$. The operator $-M^{-1}V$, whose eigenvalues are the poles, is self-adjoint in the inner product defined by $M$. By Pontryagin's theorem \cite{CP} the number of nonreal pairs plus the number of real eigenvalues that are not of positive type equals the number of negative directions of $M$. A defective eigenvector cannot be invisible in the $hh$ element: a vector with $h=0$ has $u=0$ and lies in the matter block, where $M$ is positive.
+\end{proof}
+At $\sigma_{\rm tot}=K$, $c=0$ the graviton component can be eliminated and there is no defect. The theorem agrees with $6000$ random spectra. The mechanism and the use of Pontryagin's theorem are known from solvable models \cite{Shvedov}. The restriction to leading order leaves out graviton loops.
+
+\section{Graviton loops}\label{sec:loops}
+\subsection{Spin content at one loop}
+In the crossed channel the one-loop force between two masses is a sum over states of two quanta created by each source. In the static limit let $x$ be the cosine of the angle between the quanta and the (continued) momentum of the source; it is proportional to the energy of a quantum in the rest frame of the source. The amplitudes are
+\begin{equation}
+a_{\rm scalar}=x^2-\tfrac13,\quad a_{\rm photon}=1-x^2,\quad a_{\rm graviton}^{+-}=\frac{(1-x^2)^2}{x^2+\tau^2},\quad a_{\rm graviton}^{++}=\frac1{x^2+\tau^2},\qquad\tau\to0,
+\end{equation}
+for a conformally coupled scalar, a photon pair, and graviton pairs of opposite and equal helicity \cite{Holstein}. The strength of the logarithm in the potential is $N=\frac{45}4\cdot\frac12\sum_\lambda\int_{-1}^1a_\lambda^2\,\dd x$ in units of one scalar, where the pole at $x=0$ is taken in the sense of the finite part, since it is the iteration of the Newton potential. This gives $1$, $12$ and $\frac{369}2=45\cdot\frac{41}{10}$, the known coefficients \cite{BDH}.
+
+A pair with helicities $\lambda_1,\lambda_2$ along its axis has total spin $J\ge|\lambda_1-\lambda_2|$. Matter pairs have $J=2$ only. Graviton pairs of opposite helicity have $J\ge4$. Those of equal helicity carry the pole of the recoiling source; they contain $J=0,2,\dots$, and they vanish for massless probes of spin $0$, $\frac12$ and $1$ \cite{BDV}. The condition of Section~\ref{sec:ghost} concerns the channel with the graviton pole, $J=2$. For massless probes graviton pairs do not contribute to it.
+
+\subsection{Three gravitons}
+At the next order the first contribution with $J=2$ is therefore the square of the amplitude for three gravitons. Interference with the two-graviton state vanishes because its $J=2$ part is zero. For massless minimally coupled scalars the amplitude with one negative and two positive helicities is \cite{BGK}
+\begin{equation}
+M_5=\Big(\frac{\kappa_g}2\Big)^3\frac{\langle13\rangle^4\langle23\rangle^4\,\varepsilon(1,2,3,4)}{\prod_{i<j}\langle ij\rangle},\qquad\kappa_g^2=32\pi\GN,
+\end{equation}
+where $1,2$ are the scalars, $3$ is the graviton of negative helicity and $\varepsilon(1,2,3,4)=[12]\langle23\rangle[34]\langle41\rangle-\langle12\rangle[23]\langle34\rangle[41]$. The amplitude with equal helicities vanishes. With $\hat n$ the direction of the scalars, the weight is
+\begin{equation}
+W_J=\int\dd\Phi\sum_{\rm hel}\sum_M\Big|\int\dd\hat n\,Y^*_{JM}(\hat n)\,M(\hat n)\Big|^2 .
+\end{equation}
+Dividing by the weight $W_2$ of a pair of conformal scalars at the same invariant mass squared $t$ we find
+\begin{equation}\label{eq:c3}
+N_3(t)=\Big[-2.2003+0.95277\,\ln\frac1{x_{\min}}+O(x_{\min})\Big]\,\GN t ,
+\end{equation}
+where every graviton has at least the energy $x_{\min}\sqrt t/2$ in the rest frame of the state. The coefficient of the logarithm agrees numerically with $(600\pi^2-5817)/35\pi$; this form was found by a search for integer relations and is not proved. $N_3$ is positive for every $x_{\min}$ considered, for example $1.2845$ and $4.3861$ in units of $\GN t$ at $x_{\min}=0.03$ and $0.001$. The part with $J=0$ is about $5\%$ of this. Two calculations were done independently: one with the closed form above and quasi-random integration, the other with amplitudes from the Kawai--Lewellen--Tye relations, from the scattering equations and from a recursion of the Einstein equations, followed by quadrature in extended precision. They agree to $0.2\%$ at equal $x_{\min}$; the numbers quoted are from the second. The logarithm is soft radiation from the massless probes. Virtual corrections cannot cancel it for $J=0$ and $2$, because there the two-graviton amplitude vanishes. The sum over all $J$ has no such logarithm, so single partial waves are not infrared finite although the cross section is. Integrated up to $\GN\Lambda^2=1.33$, where the matter of the Standard Model saturates $\sigma_{\rm tot}=K$, the contribution to $\sigma_{\rm tot}$ is about one percent of $K$. Perturbation theory is not reliable at that scale.
+
+\subsection{Phase and emission at order $\GN^3$}
+For two masses with relative Lorentz factor $\sigma$ the real part of the phase at two loops is \cite{DHRV}, in units of $4\GN^3m_1^2m_2^2/b^2$,
+\begin{multline}
+\delta(\sigma)=\frac{(2\sigma^2-1)^2(8-5\sigma^2)}{6(\sigma^2-1)^2}-\frac{\sigma(14\sigma^2+25)}{3\sqrt{\sigma^2-1}}+\frac{s\,(12\sigma^4-10\sigma^2+1)}{2m_1m_2(\sigma^2-1)^{3/2}}\\
++\arccosh\sigma\Big[\frac{\sigma(2\sigma^2-1)^2(2\sigma^2-3)}{2(\sigma^2-1)^{5/2}}+\frac{-4\sigma^4+12\sigma^2+3}{\sigma^2-1}\Big].
+\end{multline}
+At high energy it tends to the universal value $4\sigma^2$. The part due to the reaction of the emitted radiation consists of the first term and the first term in the bracket. Without it the phase diverges relative to $4\sigma^2$: the ratio is $-3.4$, $-5.8$ and $-12.7$ at $\sigma=10^2$, $10^3$ and $10^6$. We computed the radiation part independently from Weinberg's law. With $Q$ the momentum transfer, the soft current linear in $Q$ is
+\begin{equation}
+J^{\mu\nu}=\sum_i\pm\Big[\frac{p_i^\mu Q^\nu+Q^\mu p_i^\nu}{p_i\cdot k}-\frac{p_i^\mu p_i^\nu\,Q\cdot k}{(p_i\cdot k)^2}\Big],
+\end{equation}
+and the emission in the direction of $k$ has the positive weight $J_{\mu\nu}J^{\mu\nu}-\frac12(J^\mu{}_\mu)^2$. Its integral over directions reproduces the radiation part to five digits for $1.02\le\sigma\le10^4$ and mass ratios $1$ and $5$, with one constant fixed at $\sigma=1.5$. With it the ratio to $4\sigma^2$ is $1.031$, $1.003$ and $1.0000$ at the energies above. The amplitude thus has the form of a pure phase times coherent emission with positive weights, as in the eikonal operator of \cite{DHRV2}. In the language of Section~\ref{sec:closure} the phase is a shift of clocks. It must be factored out. If it is subtracted instead, the remainder is not positive.
+
+\subsection{Asymptotic safety}
+If the exchange itself ran to a fixed point, $\GN(p)=1/F(p)\to g/p$, then $c=-1/g<0$, and by Theorem~\ref{thm:defects} there is exactly one defect. Without matter it is a ghost of mass squared $g/\GN$. A fixed point would therefore have to arise from the exchange of several gravitons or from vertices. In $2+\varepsilon$ dimensions a fixed point exists only if the central charge of matter is below $25$ \cite{NR}. The structure is that of Theorem~\ref{thm:defects}: a budget set by gravity and spent by matter.
+
+\section{Black hole formation}\label{sec:collapse}
+The reduced action of Amati, Ciafaloni and Veneziano \cite{ACV} describes a collision at energy $\sqrt s$ by two fields of clock shifts on the transverse plane and a field of emitted gravitons. It contains no hole. For a particle that meets a ring of radius $b$, with $R=2\GN\sqrt s$ and $\tau=r^2$, it reduces to
+\begin{equation}
+\ddot\rho=\frac{R^2}{2\rho^2}\,\Theta(\tau-b^2),\qquad\rho(0)=0,\quad\dot\rho(\infty)=1 .
+\end{equation}
+The solution is regular and real if $t(1-t^2)=R^2/b^2$ has a real root with $0<t<1$, that is for $b>b_c=(3\sqrt3/2)^{1/2}R=1.61R$. Below $b_c$ the action is complex, and the elastic probability is $\ee^{-X}$ with
+\begin{equation}
+X=2\GN s\,\operatorname{Im}\Big[-\ln\frac{1+t}{1-t}-\frac{b^2}{R^2}(1-t^2)\Big].
+\end{equation}
+We reproduced this by direct integration with complex initial data. For $b\to0$, $X\to2\pi\GN s$. As noted in \cite{ACV}, this is the entropy of a hole of mass $\sqrt{s/2}$. It is also $A/4\GN$ for the trapped surface that exists at the moment of a head-on collision, two discs of radius $R$ \cite{EG}. The agreement is special to this limit: at $b/R=0.1$, $0.5$ and $0.99$, $X$ is $82\%$, $48\%$ and $20\%$ of $2\pi\GN s$, although the trapped surface has the same area. In this model probability is lost for $b<b_c$ even after summation over emitted gravitons \cite{CC}. A phase together with positive oscillators is thus incomplete exactly where the hole forms. In the language of Section~\ref{sec:backflow} the model has leakage and no backflow.
+
+\section{Entropy and microstates}\label{sec:entropy}
+\subsection{Detailed balance}
+Let $\rho(p)$ be the density of levels of a hole with $p=A/8\pi\GN$. Suppose that
+(i) matter near the horizon is in its local vacuum, so that its correlators are periodic under a full turn $2\pi$ of the boost angle;
+(ii) absorption of boost charge $w$ increases $p$ by $w$, by the Einstein equation at the horizon;
+(iii) the hole is a quantum system, and a process and its reverse have equal squared matrix elements. By (i) and (ii) absorption is $\ee^{2\pi w}$ times as frequent as emission. By (iii) the ratio is $\rho(p+w)/\rho(p)$. Hence
+\begin{equation}
+\rho(p)\propto\ee^{2\pi p},\qquad S=\frac A{4\GN}+\dots\label{eq:rho}
+\end{equation}
+The factor $\frac14$ is a full turn divided by the $8\pi$ of the Einstein equation. In substance this is an argument of 't~Hooft \cite{tH}, and it leaves the constant undetermined. It agrees with the exact density $\sinh(2\pi p)$ of the cold hole. Corrections to (ii) of relative order $1/p$ add up to a term proportional to $\ln A$, as in one-loop calculations \cite{Sen}.
+
+\subsection{Why the constant is not determined}\label{sec:constant}
+The constant that detailed balance leaves open cannot be supplied by a better argument of the same kind. The observables outside the horizon together with the clock form the crossed product of the algebra of the matter by its boost, which has a trace, given by the weight $\ee^{2\pi p}$ of \eqref{eq:rho}. This trace is unique up to a factor \cite{Wcp,CLPW}. A factor in the trace is a constant in the entropy. Only a property that is not visible in this algebra, such as the discreteness of the levels, can fix it.
+
+\subsection{Area and the second law}
+Assumption (iii) has a further consequence. Let the hole and the particle start in states $(w,a)$ with probability $P_0(w,a)$, where $w$ labels a narrow range of the area with $\ee^{S(w)}$ states, equally occupied. After any unitary evolution let $P_1(w',a')$ be the probabilities. Put
+\begin{equation}
+\Sigma=S(w')-S(w)+\ln P_0(w,a)-\ln P_1(w',a') .
+\end{equation}
+\begin{proposition}
+$\langle\ee^{-\Sigma}\rangle=1$. In particular $\langle\Delta A\rangle/4\GN+\Delta S_{\rm out}\ge0$, with $S_{\rm out}=-\sum P\ln P$, and $\Sigma$ is less than $-x$ with probability at most $\ee^{-x}$.
+\end{proposition}
+\begin{proof}
+The probability of a transition is $\ee^{-S(w)}\sum_{ij}|U_{ij}|^2$, summed over the initial and final states in the two ranges. Hence $\langle\ee^{-\Sigma}\rangle=\sum P_1(w',a')\,\ee^{-S(w')}\sum_{ij}|U_{ij}|^2=\sum P_1=1$, because the rows of $U$ are normalized. The other statements are Jensen's and Markov's inequalities.
+\end{proof}
+This is the integral fluctuation theorem of statistical mechanics with $S=A/4\GN+\text{const}$. The area law holds on average, and decreases are possible but exponentially rare. The constant drops out.
+
+\subsection{Towards counting}\label{sec:count}
+In the stack of Section~\ref{sec:stack} the interior stores one value of $\sigma_z$ per step of length, without limit. A hole with $\ee^{S_0}$ ground states cannot hold more than $S_0/\ln2$ independent bits. The stored histories must therefore become linearly dependent once their information content exceeds $S_0$. As the length grows as $\sqrt{\tau/C}$, this happens after a time of order $CS_0^2$ if the stored information per unit length is of order one, and later if it is small. The number of independent histories, the rank of their matrix of overlaps, would then count the states. The overlaps are of order $\ee^{-S_0/2}$ and require geometries that connect different histories. Such counts exist: the rank of the overlaps of states with shells of matter behind the horizon is $\ee^{A/4\GN}$ \cite{BLMS}, and states of different length in JT gravity are redundant in the same way \cite{ILLMM}. We have not calculated the overlaps for the histories of a tunnelling particle. If this can be done, the late memory of a particle outside the hole would measure the number of its states.
+
+\subsection{A minimal weight for each kind of particle}
+Could the condition $\sigma_{\rm tot}\le K$ bound the constant? If each of many states contributed a minimal positive weight, infinitely many states would imply a defect. For particles there is such a minimum.
+\begin{proposition}\label{prop:szego}
+Let a real particle of spin zero and mass $M$ have a gravitational form factor $\mathcal A(\mu)$ that is analytic in the plane cut along $\mu\ge4M^2$, with $\mathcal A(0)=1$. Its pairs contribute to $\sigma_{\rm tot}$ at least $M^2/240$, and the constant is optimal.
+\end{proposition}
+\begin{proof}
+The pair contributes $\dd\sigma=\frac1{120\pi}(1-4M^2/\mu)^{5/2}|\mathcal A|^2\dd\mu$. Map the cut plane to the unit disc by $z=\frac{\sqrt{1-x}-1}{\sqrt{1-x}+1}$, $x=\mu/4M^2$, which sends $\mu=0$ to $z=0$. On the circle $x=1+s^2$ and $\dd\vartheta=2\,\dd s/(1+s^2)$, and
+\begin{equation}
+\sigma=\frac{4M^2}{120\pi}\int_0^{2\pi}\Phi\,|\mathcal A|^2\,\dd\vartheta,\qquad\Phi=\frac{|s|^6}{2(1+s^2)^{3/2}} .
+\end{equation}
+By Szeg\H o's theorem the infimum over functions with $\mathcal A(0)=1$ is $2\pi\exp\big[\frac1{2\pi}\int\ln\Phi\,\dd\vartheta\big]$. In $s$ the average is over a Cauchy distribution, for which $\langle\ln|s|\rangle=0$ and $\langle\ln(1+s^2)\rangle=2\ln2$. Hence the exponential is $\frac1{16}$. It is approached by $\mathcal A=(1-z)^{3/2}(1+z)^{-3}$, regularized at threshold.
+\end{proof}
+The condition $\mathcal A(0)=1$ is the equivalence principle. For a Dirac particle the two helicity amplitudes have the weights $6(1-\frac1x)^{3/2}$ and $\frac4x(1-\frac1x)^{3/2}$, both form factors equal one at $\mu=0$, and the same argument gives $7M^2/60$. This is the method of unitarity bounds on form factors \cite{BGL}.
+
+The result is weaker than it looks. If lighter states couple to the particle, the cut begins below $4M^2$, and $\mathcal A(0)=1$ alone gives no bound. One needs in addition a bound on $|\mathcal A|$ below threshold and its value at one spacelike momentum. If the particle is still point-like at momentum $2M$, with deviations of $10$ to $20\%$, the number of kinds of mass $M$ is at most about $10/\GN M^2$ for spin zero and $1/\GN M^2$ for Dirac particles, a quantitative form of the species bound. Gravity itself changes $\mathcal A$ at this momentum by about $\GN M^2$ \cite{BDH}, so the argument requires $\GN M^2\lesssim0.2$. It gives no maximal mass for an elementary particle, and it is not controlled for holes of Planck size. That an infinite number of states of a hole would imply a ghost is plausible but not established.
+
+\section{Discussion}
+A memory of unlimited duration requires that erasing it over a long time is expensive. Beside a cold hole the expense is measured by the length of the throat and not by the time. The throat fluctuates, and it has short cuts on every time scale. This is why the frozen phase of a particle beside a classical hole is absent beside a quantum one. The statement is proved for a clock that does not react, and with the reaction of the events for $\alpha<\frac32$ and weak tunnelling. The simulations show no sign of a different behaviour at $\alpha=\frac32$. It is a qualitative effect of quantum gravity on a system outside the hole, although one that needs a massless scalar and a cavity, and that occurs at energies that cannot be observed.
+
+The same length organizes the other results of Part~I. Lengths obey Ptolemy's relation, so that long throats are trees. On a tree, pairs of events do not cross, the noise of the hole becomes free, and the values of $\sigma_z$ are stored and recalled as on a stack. The return of a stored value is what is called backflow in the theory of closures. In the Hamiltonian the geometry enters through one charging energy, $D^2/2C$. Part~II follows the clock to other horizons, where its momentum is the area.
+
+The following points are open.
+\begin{enumerate}
+\item A proof with back-reaction for $\alpha\ge\frac32$ and for strong tunnelling, and for windows defined by time instead of level.
+\item A microscopic test at couplings where a classical hole freezes. Our attempt with the SYK model was limited by size.
+\item The extension of the closure to modes with $l\ge1$ and to the rotation of the throat.
+\item A derivation of \eqref{eq:law}, or a counterexample, for a hole that is not near extremality.
+\item The overlaps of the histories stored in the interior (Section~\ref{sec:count}). In this paper the finite number of states is an input.
+\end{enumerate}
+We also record suggestions that did not survive. Black hole entropy does not obviously cut off the spectrum of matter at high energy: in the AdS/CFT correspondence the spectral weight of the stress tensor is a power law at energies where the states are black holes. The probability of an elastic collision is not in general $\ee^{-S}$. Graviton pairs may not be added to the matter in the condition $\sigma_{\rm tot}\le K$.
+
+\paragraph{Programs and data.} The programs for the simulations, the figures and most checks of Part~I are in the folder \texttt{throat} of \url{https://github.com/aarontrowbridge/QuantumGravity}.
+
+\paragraph{Use of language models.} The calculations, the programs and the text were produced with Claude (Anthropic). The results of Sections~\ref{sec:two} and~\ref{sec:many} and the number \eqref{eq:c3} were derived a second time by separate instances from the statement of the problem alone. The proof of Theorem~\ref{thm:annealed} was examined by a separate instance, which found and repaired an error in Lemma~\ref{la:tail} and added part (b). No human expert has reviewed this work.
+
+\appendix
+\section{Proof of Theorem~\ref{thm:annealed}}\label{app:proof}
+\paragraph{Setting.} $\phi$ is a walk with steps $\pm h$ at integer times. The \emph{level} of a site is $\phi/h$. A path $\Omega$ has the weight $2^{-|\Omega|}\ee^{-p|\Omega|}$ times \eqref{eq:cost}. For a word $S$ (a finite piece of path) let $w(S,\sigma)$ be the weight \eqref{eq:cost} with the pairs of its own cells only, and $Z(S)=\sum_\sigma w(S,\sigma)$. Let $z_N=\sum_{|S|=N}2^{-N}Z(S)$ and $p_c=\inf\{p:\sum_Nz_N\ee^{-pN}<\infty\}$. Dropping all couplings except those of neighbours gives $Z(S)\le2(1+C_1y)^{|S|}$, so $0\le p_c\le\ln(1+C_1y)$. The ground-state energy per unit time is $-p_c$, and $p=p_c$ is zero temperature. We take $y\le(\frac13\ee^{-h/2})^\alpha$. Then all $K\ge0$. We write $|I|_f$ for the clock length of $I$, and $K(A,B)=\sum_{c\in A,d\in B}K_{cd}$. Constants $c,C$ depend on $\alpha,h,y$ but not on $i$, $K$ or $p\in(p_c,p_c+1]$. Bounds for $p>p_c$ extend to $p_c$ by monotone convergence.
+
+\begin{lemma}\label{la:geo}
+(a) For adjacent intervals of clock lengths $L,R$ that meet at $t$, $K=\alpha\ln\frac{LR}{(L+R)f_t'}-\ln y\le\alpha\ln\frac L{f'_t}-\ln y$.\\
+(b) If a gap between two sets of cells is shortened from $w_1$ to $w_2$, all couplings across it increase, and the sum of the increases is at most $\alpha\ln(w_1/w_2)$. Inserting a word at a site does not raise the cost of the old pairs.\\
+(c) If a configuration consists of a word $S$ and a rest, its weight is at most $w_{\rm rest}\,w(S)$. For one of the two orientations of $S$ it is at least $w_{\rm rest}\,w(S)\,\ee^{-K(S,{\rm rest})/2}$. Here $w_{\rm rest}$ is computed with the gap left by $S$, and $K(S,{\rm rest})\le2\alpha\ln\frac{|S|_f}{\sqrt{f_a'f_b'}}-2\ln y$, with $a,b$ the ends of $S$.
+\end{lemma}
+\begin{proof}
+The sums telescope. For a gap, $K=\alpha\ln\frac{(L+w)(R+w)}{w(L+R+w)}$, and $\frac{(L+w)(R+w)}{L+R+w}$ increases with $w$, which gives (b). At an insertion the two old neighbours are separated by at least two new cells; comparing the coupling before and after for the four cases (each neighbour going up or down) shows that it does not increase. (c) holds because costs are nonnegative and the costs of the two orientations add up to $K(S,{\rm rest})$.
+\end{proof}
+
+\paragraph{Segments.} Let $\mathcal S$ be the set of words that start at level $0$, stay at levels $\le0$, and end with the first step to level $1$. Put $\mu_p(S)=2^{-|S|}\ee^{-p|S|}Z(S)$ and $R(S)=|S|_f\ee^{-h}$, and let $m_i(S)$ be the number of sites at level $-i$, without the end. Assigning each cell to its first site gives $R(S)\le\sum_i\ee^{-(i+1/2)h}m_i(S)$. Figure~\ref{fig:segments} shows a path cut into segments.
+
+\begin{figure}[t]\centering\includegraphics[width=.84\textwidth]{fig_segments.pdf}
+\caption{The idea of the proof. Above: a path is cut at the first passages of successive levels into segments $S_i$. Below: $S_3$ is replaced by a single step $S^\circ$. The ends of the segment have the same levels as before, so the later segments are only shifted in time. Of the couplings between the other segments only those across the gap change, and by a bounded amount.}\label{fig:segments}\end{figure}
+
+
+\begin{lemma}\label{la:tail}
+Let $\vartheta=\arccosh\ee^p$ and $c_i=c\,\ee^{-(\alpha h+2\vartheta)i}/(i+1)^2$. For $i\ge0$ and $p>p_c$
+\begin{equation*}\sum_{S\in\mathcal S}\mu_p(S)(1+c_i)^{m_i(S)}\big(R(S)+Cm_i(S)+C\big)^{-\alpha/2}\le C .\end{equation*}
+\end{lemma}
+\begin{proof}
+Let $\mathcal I_i$ be the words that start at level $-i$, stay above it until they first reach level $2$, then stay at levels $\le2$ until they first return to $-i$, where they end, and that have $|I|_f\le r_1\ee^{2h}$. The ascent has weight at least $c\,\ee^{-\vartheta i}/(i+1)$ and so has the descent. The mean of $|I|_f\ee^{-2h}$ is bounded uniformly in $i$, so for large $r_1$ the last condition keeps half of the weight. Take $S_1,\dots,S_k\in\mathcal S$, insert at a subset of the sites of $S_\ell$ at relative level $-i$ elements of $\mathcal I_i$, let each $S_\ell$ be followed by three steps up, and join the pieces. The resulting word determines all choices: relative to the start of $S_\ell$ the first visit to level $3$ belongs to the three steps; before it, level $2$ is visited only by inserted words, and each of these is the piece between the last visit to $-i$ before and the first visit to $-i$ after. Inserted words get constant spin. By Lemma~\ref{la:geo} an insertion multiplies the weight by at least $y\,(r_1\ee^{(2+i)h})^{-\alpha}$, and the interaction of the $\ell$-th piece with all later ones costs in the better orientation at most $\frac12[\alpha\ln(R(S_\ell)+C\,\#+C)-\ln y]$, with $\#$ the number of insertions. A factor $\frac12$ per piece accounts for the choice of orientation. Hence the $k$-th power of $c'\sum_S\mu_p(1+c_i)^{m_i}(R+Cm_i+C)^{-\alpha/2}$ is at most $\sum_Nz_N\ee^{-pN}<\infty$, for every $k$, and the sum is at most $1/c'$.
+\end{proof}
+
+\begin{lemma}\label{la:mean}
+There is $i_1$ such that $\sum_{R(S)\le K}\mu_p(S)\,m_i(S)\le CK^\alpha$ for $i\ge i_1$, $K\ge1$, $p>p_c$.
+\end{lemma}
+\begin{proof}
+At a site of $S$ at level $-i$ insert a step down followed by a word $T\in\mathcal S$, which leads back to $-i$. The result is in $\mathcal S$, and by Lemma~\ref{la:geo} its weight is at least $c\,(R(T)+1)^{-\alpha}w(S)w(T)$. Let $\mathcal Y_0=\{R(S)\le K\}$, and let $\mathcal Y_{k+1}$ consist of the results of inserting an element of $\mathcal Y_k$ at a marked site at level $-i$ of some $S$ with $R(S)\le K$. For $i\ge i_1$ all these words have $R\le2K$. If $Y_k$ is the total weight of $\mathcal Y_k$ and $A$ the sum in the lemma, $Y_{k+1}\ge c\,(2K+1)^{-\alpha}A\,Y_k$. The inserted words are nested excursions below known levels, so the start of the innermost one fixes all marks, and $Y_k\le\sum_S\mu_p(S)(|S|+1)<\infty$ uniformly in $k$. Hence $c\,(2K+1)^{-\alpha}A\le1$.
+\end{proof}
+
+\begin{lemma}\label{la:V}
+For $0<\alpha<\frac32$ and $y\le y_1$ there is $\delta>0$ such that $\sum_{S\in\mathcal S}\mu_p(S)R(S)^{\alpha+\delta}$ is bounded uniformly in $p\in[p_c,p_c+\delta]$.
+\end{lemma}
+\begin{proof}
+Note that $\vartheta(p_c)\to0$ as $y\to0$. Let $\varepsilon$ be small and $n_i=c_\varepsilon K\ee^{(1-\varepsilon)hi}$ with $\sum_i\ee^{-(i+1/2)h}n_i\le K$. If $K<R(S)\le2K$, then $m_i(S)>n_i$ for some $i$. Let $\rho=(\alpha-1+\varepsilon)h+2\vartheta$, so that $c_in_i\ge cK\ee^{-\rho i}/(i+1)^2$. For $\alpha<1$ choose $\varepsilon$ and $y$ so that $\rho<0$; for $\alpha\ge1$, $\rho>0$. For all $i$ in the first case, and for $i\le i_K=(1-2\varepsilon)\ln K/\rho$ in the second, $c_in_i$ exceeds a power of $K$. Since the expression in Lemma~\ref{la:tail} increases with $m_i$ in this range, the weight of $\{m_i>n_i,R\le2K\}$ is at most $C(K+n_i)^{\alpha/2}\ee^{-c_in_i/2}$, and the sum over these $i$ is smaller than any power of $K$. For $i>i_K$ Lemma~\ref{la:mean} and Markov's inequality give $CK^\alpha/n_i$, with sum at most $CK^{\alpha-1-(1-\varepsilon)(1-2\varepsilon)h/\rho}$. Multiplied by $K^{\alpha+\delta}$ this has an exponent that tends to $2\alpha-1-\frac1{\alpha-1}$ as $\varepsilon,\vartheta,\delta\to0$. It is negative if and only if $\alpha<\frac32$. Sum over $K=2^k$.
+\end{proof}
+
+\paragraph{Proof of part (a).} \emph{Step 1.} Between the first passages of levels $0$ and $n$ the path to the right of $t=0$ is a sequence of segments $S_1^+\dots S_n^+$ from $\mathcal S$, and the path to the left is a mirror image of such a sequence. The total weight is at most $\mu_{p_c}(\mathcal S)^{2n}<\infty$. Fix everything except one segment and compare $S_i=S$ with the single step $S^\circ$. The levels at the ends agree, so only a gap changes. By Lemma~\ref{la:geo} the weight with $S$ is at most $(R(S)\ee^{h/2})^\alpha w(S)$ times that of the rest with the gap of $S^\circ$, and the weight with $S^\circ$ is at least $y$ times the latter. Hence for every $\mathcal A\subset\mathcal S$ and every rest
+\begin{equation}\label{eq:domination}
+P(S_i\in\mathcal A\mid{\rm rest})\le C\sum_{S\in\mathcal A}\mu_{p_c}(S)R(S)^\alpha .
+\end{equation}
+\emph{Step 2.} In \eqref{eq:Jk} $R_k^\pm=\sum_{i\le k}\ee^{-(k-i)h}R(S_i^\pm)$. By \eqref{eq:domination} and Lemma~\ref{la:V} the means of $R(S_i)^\delta$ are bounded, and for $\delta<1$ so are those of $(R_k^\pm)^\delta$. The $J_k$ are therefore tight, uniformly in the rest.
+
+\emph{Step 3.} Let $M_k(\phi)\ge0$ be the mean of $\sigma_z(0)$ for given path in $B_k$ and $\sigma_z=+1$ outside. It decreases with $k$. By the proof of Theorem~\ref{thm:quenched} it tends to zero if $\liminf_kJ_k<\infty$.
+
+\emph{Step 4.} Given the path and everything outside $B_k$, the mean of $\sigma_z(0)$ is at most $M_k$ in absolute value. So $|\langle\sigma_z(0)\rangle|\le\langle M_k\rangle$ for every $k$. By \eqref{eq:domination} the laws of finitely many segments are tight. In any limit $\liminf J_k<\infty$ almost surely by Step 2 and Fatou's lemma, so $\langle M_k\rangle\to0$, uniformly in what is outside.\qed
+
+\paragraph{Proof of part (b).} A word of $N$ steps with $(\max-\text{start})+(\max-\text{end})\le m$ levels splits into at most $m+1$ elements of $\mathcal S$ or their mirror images, after a step up has been added at bounded cost. Dropping the costs between them bounds the sum over $N$ of the weights $2^{-N}\ee^{-p_cN}Z$ of such words by $C\sum_{j\le m}(j+1)\mu_{p_c}(\mathcal S)^{j+1}$, which is finite. By $z_{M+N}\le z_Mz_N$ the normalization satisfies $z_N\ee^{-p_cN}\ge1$. Hence the sum over $N$ of the probabilities is finite.\qed
+
+\paragraph{Remarks.} For a second bath in physical time \eqref{eq:domination} contains a power of the duration $|S|$, whose mean diverges. The argument then fails, as it must. The bound $\frac32$ is a limit of these estimates. A comparison without any loss in Step 1 would extend it to $\alpha<2$.
+
+\section{Dynamics at nonzero temperature}\label{app:heom}
+We take $J=2\pi\alpha\,\omega\,\omega_c^2/(\omega^2+\omega_c^2)$ with $\omega_c=1.4\kappa$ and $T=\kappa/2\pi$. The correlation function is a sum of exponentials, for which we use the Pad\'e decomposition of the Bose function with two or three poles, and the density matrix obeys the hierarchical equations of motion \cite{Tanimura}. The slowest eigenvalue of the generator in the sector of $\sigma_z$ is found by inverse iteration. It is real below the crossover and complex above. For $\Delta=0$ the coherence decays at the rate $\alpha\kappa$ to six digits. At small $\Delta$ the rate agrees with the golden rule evaluated with the exact correlation function: in units of $\Delta^2/\kappa$ it is $8.33$ against $8.25$ for $\alpha=0.1$, $0.624$ against $0.619$ for $\alpha=0.5$, and $0.0749$ against $0.0741$ for $\alpha=1$. At $\alpha=1.5$ the hierarchy is converged only to about $20\%$.
+
+\section{Simulation of many events}\label{app:mc}
+\emph{Weights.} A configuration consists of a path $\phi$ on a grid of spacing $1/S$, with $S=4$ for $C=0.5$ and $S=8$ for $C=0.25$, and an even number of events on the sites $0,\dots,M-1$. The path has the weight of a free walk with variance $1/SC$ per step. The events have the weight $y^nW_n$ with $\epsilon=1$. Differences $f_i-f_j$ are sums of positive integrals of $\ee^\phi$ between neighbouring events. Subtracting values of $f$ instead destroys the precision, because $\ee^\phi$ varies over many orders of magnitude; the same holds for the force on $\phi$.
+
+\emph{Updates.} Events are inserted and removed in adjacent pairs, with a distribution of separations proportional to $1/d$, and shifted. A further move inserts or removes any two events. For given $\phi$ the weights \eqref{eq:cost} are those of a ferromagnet, so that whole blocks can be reversed by the cluster algorithm of Swendsen and Wang; this move is essential at large $M$. The path is updated by hybrid Monte Carlo in which the free walk is integrated exactly.
+
+\emph{Tests.} The average of $W_2$ over walks agrees with \eqref{eq:Gzero} for six sets of $(\alpha,C,\tau)$ within the statistical errors of about $1\%$ or less. For $M=8$ the mean of $\sigma_z$ and the number of events agree with the sum over all $128$ configurations for five sets of parameters. The force agrees with numerical derivatives to $10^{-9}$. Runs started from a flat path and from a random walk agree, and so do runs that start with $\sigma_z=+1$ and with $\sigma_z=-1$ in the interior. For $y=0.03$ and $C=0.5$ the memory at $M=64$, $256$, $1024$ is $0.9947$, $0.9927$, $0.9887(8)$; the prediction is $0.9943$, $0.9921$, $0.9880$.
+
+\section{Levels of the finite cold hole}\label{app:levels}
+Levels with the statistics of the Gaussian unitary ensemble are obtained from tridiagonal matrices \cite{DE} of size $1500$, unfolded with the semicircle law, with $200$ levels removed at each edge; the variance of the spacing is $0.1801$ (exact: $0.180$). They are mapped to the density $\frac{\ee^{S_0}}{2\pi^2}s\sinh(2\pi s)$. The weights are $w_j\propto|\Gamma(\alpha+\ii s_j)|^4\ee^{-4s_j^2}$ times independent exponential variables. The Gaussian factor regularizes short times. For $S_0=16$ only levels with $s<0.45$ are discrete, about $1.8\times10^5$; the inverse spacing above is far longer than the times considered. The amplitude is the root mean square over six samples.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{DSW} D.~L.~Danielson, G.~Satishchandran, and R.~M.~Wald, \emph{Black holes decohere quantum superpositions}, arXiv:2205.06279; \emph{Killing horizons decohere quantum superpositions}, arXiv:2301.00026.
+\bibitem{BM} A.~Biggs and J.~Maldacena, \emph{Comparing the decoherence effects due to black holes versus ordinary matter}, arXiv:2405.02227.
+\bibitem{Leggett} A.~J.~Leggett, S.~Chakravarty, A.~T.~Dorsey, M.~P.~A.~Fisher, A.~Garg, and W.~Zwerger, \emph{Dynamics of the dissipative two-state system}, Rev.\ Mod.\ Phys.\ \textbf{59}, 1 (1987).
+\bibitem{GW} S.~E.~Gralla and H.~Wei, \emph{Decoherence from horizons: general formulation and rotating black holes}, arXiv:2311.11461.
+\bibitem{BT} A.~Biggs and S.~Trezzi, \emph{Not all black holes decohere quantum superpositions}, arXiv:2605.23880.
+\bibitem{Review} T.~G.~Mertens and G.~J.~Turiaci, \emph{Solvable models of quantum black holes: a review on Jackiw--Teitelboim gravity}, arXiv:2210.10846.
+\bibitem{AL} A.~Almheiri and H.~W.~Lin, \emph{The entanglement wedge of unknown couplings}, arXiv:2111.06298.
+\bibitem{BAK} D.~Bagrets, A.~Altland, and A.~Kamenev, arXiv:1607.00694.
+\bibitem{ABK} A.~Altland, D.~Bagrets, and A.~Kamenev, arXiv:1903.09491.
+\bibitem{LKF} A.~V.~Lunkin, K.~S.~Tikhonov, and M.~V.~Feigel'man, arXiv:1806.11211; A.~V.~Lunkin, A.~Yu.~Kitaev, and M.~V.~Feigel'man, arXiv:2006.14535.
+\bibitem{Chien} Y.-T.~Chien, M.~D.~Schwartz, D.~Simmons-Duffin, and I.~W.~Stewart, arXiv:1109.6010.
+\bibitem{Carney} D.~Carney, L.~Chaurette, D.~Neuenfeld, and G.~W.~Semenoff, arXiv:1706.03782.
+\bibitem{Khl} S.~Khlebnikov, arXiv:hep-ph/0111194.
+\bibitem{KB} G.~Kaplanek and C.~P.~Burgess, arXiv:1912.12951.
+\bibitem{Copson} E.~T.~Copson, Proc.\ R.\ Soc.\ A \textbf{118}, 184 (1928); B.~Linet, J.\ Phys.\ A \textbf{9}, 1081 (1976).
+\bibitem{LiDS} R.~Li, \emph{Note on the local calculation of decoherence of quantum superpositions in de Sitter spacetime}, arXiv:2501.00213.
+\bibitem{Chandra} S.~Chandrasekhar, \emph{The Mathematical Theory of Black Holes} (Oxford University Press, 1983).
+\bibitem{ALM} A.~Almheiri, B.~Lao, and J.~Maldacena, \emph{The low energy limit of black holes coupled to a conformal field theory}, arXiv:2611.35086.
+\bibitem{Backflow} A.~Trowbridge, unpublished work on graded closures of quantum impurity models.
+\bibitem{vK} C.~von Keyserlingk, F.~Pollmann, and T.~Rakovszky, \emph{Operator backflow and the classical simulation of quantum transport}, Phys.\ Rev.\ B \textbf{105}, 245101 (2022).
+\bibitem{Berkooz} M.~Berkooz, M.~Isachenkov, V.~Narovlansky, and G.~Torrents, \emph{Towards a full solution of the large N double-scaled SYK model}, arXiv:1811.02584.
+\bibitem{Bulk} E.~Rabinovici, A.~S\'anchez-Garrido, R.~Shir, and J.~Sonner, \emph{A bulk manifestation of Krylov complexity}, arXiv:2305.04355.
+\bibitem{BS} M.~Bo\.zejko and R.~Speicher, \emph{An example of a generalized Brownian motion}, Commun.\ Math.\ Phys.\ \textbf{137}, 519 (1991).
+\bibitem{ES} L.~Erd\H os and D.~Schr\"oder, \emph{Phase transition in the density of states of quantum spin glasses}, Math.\ Phys.\ Anal.\ Geom.\ \textbf{17}, 441 (2014).
+\bibitem{CT} S.~Carlip and C.~Teitelboim, \emph{The off-shell black hole}, arXiv:gr-qc/9312002.
+\bibitem{AA} J.~M\"akel\"a, \emph{Action-angle variables in quantum gravity}, arXiv:2510.25717.
+\bibitem{MP} S.~Massar and R.~Parentani, \emph{How the change in horizon area drives black hole evaporation}, arXiv:gr-qc/9903027.
+\bibitem{CP} M.~Chugunova and D.~Pelinovsky, \emph{Count of eigenvalues in the generalized eigenvalue problem}, arXiv:math/0602386.
+\bibitem{Shvedov} O.~Yu.~Shvedov, \emph{Exactly solvable quantum mechanical models with infinite renormalization of the wave function}, arXiv:hep-th/0009036.
+\bibitem{Holstein} B.~R.~Holstein, \emph{Analytical on-shell calculation of low energy higher order scattering}, arXiv:1609.00714.
+\bibitem{BDH} N.~E.~J.~Bjerrum-Bohr, J.~F.~Donoghue, and B.~R.~Holstein, arXiv:hep-th/0211071, arXiv:hep-th/0211072.
+\bibitem{BDV} N.~E.~J.~Bjerrum-Bohr et al., \emph{Light-like scattering in quantum gravity}, arXiv:1609.07477.
+\bibitem{BGK} F.~A.~Berends, W.~T.~Giele, and H.~Kuijf, Phys.\ Lett.\ B \textbf{211}, 91 (1988).
+\bibitem{DHRV} P.~Di~Vecchia, C.~Heissenberg, R.~Russo, and G.~Veneziano, arXiv:2101.05772, arXiv:2104.03256.
+\bibitem{DHRV2} P.~Di~Vecchia, C.~Heissenberg, R.~Russo, and G.~Veneziano, \emph{Classical gravitational observables from the eikonal operator}, arXiv:2210.12118.
+\bibitem{NR} A.~Nink and M.~Reuter, \emph{The unitary conformal field theory behind 2D asymptotic safety}, arXiv:1512.06805.
+\bibitem{ACV} D.~Amati, M.~Ciafaloni, and G.~Veneziano, \emph{Towards an S-matrix description of gravitational collapse}, arXiv:0712.1209.
+\bibitem{EG} D.~M.~Eardley and S.~B.~Giddings, \emph{Classical black hole production in high-energy collisions}, arXiv:gr-qc/0201034.
+\bibitem{CC} M.~Ciafaloni, D.~Colferai, and coauthors, \emph{Unitarity alternatives in the reduced-action model for gravitational collapse}, arXiv:1106.5628.
+\bibitem{tH} G.~'t~Hooft, \emph{On the quantum structure of a black hole}, Nucl.\ Phys.\ B \textbf{256}, 727 (1985).
+\bibitem{Sen} A.~Sen, \emph{Logarithmic corrections to Schwarzschild and other non-extremal black hole entropy in different dimensions}, arXiv:1205.0971.
+\bibitem{BGL} C.~G.~Boyd, B.~Grinstein, and R.~F.~Lebed, Phys.\ Rev.\ Lett.\ \textbf{74}, 4603 (1995).
+\bibitem{Tanimura} Y.~Tanimura, J.\ Chem.\ Phys.\ \textbf{153}, 020901 (2020).
+\bibitem{DE} I.~Dumitriu and A.~Edelman, J.\ Math.\ Phys.\ \textbf{43}, 5830 (2002).
+\bibitem{MY} H.~Matsumoto and M.~Yor, \emph{An analogue of Pitman's $2M-X$ theorem for exponential Wiener functionals, part I}, Nagoya Math.\ J.\ \textbf{159}, 125 (2000); \emph{Exponential functionals of Brownian motion}, arXiv:math/0511517, arXiv:math/0511519.
+\bibitem{Pitman} J.~W.~Pitman, \emph{One-dimensional Brownian motion and the three-dimensional Bessel process}, Adv.\ Appl.\ Probab.\ \textbf{7}, 511 (1975).
+\bibitem{Aldous} D.~Aldous, \emph{The continuum random tree III}, Ann.\ Probab.\ \textbf{21}, 248 (1993).
+\bibitem{HJ} D.~Harlow and D.~Jafferis, \emph{The factorization problem in Jackiw--Teitelboim gravity}, arXiv:1804.01081.
+\bibitem{Trop} M.~G\'omez and F.~M\'emoli, \emph{The four point condition: an elementary tropicalization of Ptolemy's inequality}, arXiv:2111.10328.
+\bibitem{BLP} J.~Bricmont, J.~L.~Lebowitz, and C.~E.~Pfister, \emph{On the equivalence of boundary conditions}, J.\ Stat.\ Phys.\ \textbf{21}, 573 (1979).
+\bibitem{FS} J.~Fr\"ohlich and T.~Spencer, \emph{The phase transition in the one-dimensional Ising model with $1/r^2$ interaction energy}, Commun.\ Math.\ Phys.\ \textbf{84}, 87 (1982).
+\bibitem{NS} A.~Nica and R.~Speicher, \emph{Lectures on the Combinatorics of Free Probability} (Cambridge University Press, 2006).
+\bibitem{Camargo} H.~A.~Camargo, Y.~Fu, V.~Jahnke, K.~Pal, and K.-Y.~Kim, \emph{Quantum signatures of chaos from free probability}, arXiv:2503.20338.
+\bibitem{IT} L.~V.~Iliesiu and G.~J.~Turiaci, \emph{The statistical mechanics of near-extremal black holes}, arXiv:2003.02860.
+\bibitem{Wcp} E.~Witten, \emph{Gravity and the crossed product}, arXiv:2112.12828.
+\bibitem{CLPW} V.~Chandrasekaran, R.~Longo, G.~Penington, and E.~Witten, \emph{An algebra of observables for de Sitter space}, arXiv:2206.10780.
+\bibitem{BLMS} V.~Balasubramanian, A.~Lawrence, J.~M.~Magan, and M.~Sasieta, \emph{Microscopic origin of the entropy of black holes in general relativity}, arXiv:2212.02447.
+\bibitem{ILLMM} L.~V.~Iliesiu, A.~Levine, H.~W.~Lin, H.~Maxfield, and M.~Mezei, \emph{On the non-perturbative bulk Hilbert space of JT gravity}, arXiv:2403.08696.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+n=4: ln(W/max pairing) per alpha between -0.0000 and 1.3861 ; allowed 0 .. 2.7726
+n=6: ln(W/max pairing) per alpha between 0.0000 and 2.6669 ; allowed 0 .. 5.5452
+n=8: ln(W/max pairing) per alpha between 0.0000 and 3.7083 ; allowed 0 .. 8.3178
+n=10: ln(W/max pairing) per alpha between 0.0000 and 4.8915 ; allowed 0 .. 11.0904
+four-event identity: largest relative error 8.9e-15

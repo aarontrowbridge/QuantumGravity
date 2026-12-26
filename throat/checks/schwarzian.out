@@ -1,0 +1,17 @@
+zero temperature: local power of G(tau); semiclassical would be 2 alpha at all times, Schwarzian -> 3/2
+alpha   tau=1e-3   1e-1    10    1e3    1e5   1e7
+0.1   0.2  0.2016  0.3078  1.175  1.494  1.5
+0.3   0.6  0.6036  0.8146  1.453  1.499  1.5
+0.7   1.4  1.404  1.512  1.502  1.5  1.5
+1.0   2.0  2.0  1.856  1.509  1.5  1.5
+1.5   3.0  2.987  2.233  1.513  1.5  1.5
+ground-state noise enhancement: weight ratio (h=1) vs coth(pi sqrt(2w)):
+0.01 1.0
+0.1 1.0
+1.0 1.0
+5.0 1.0
+finite energy: decay rate of |G_E(t)| vs 2 pi alpha T = alpha s, s=sqrt(2E/E_b)
+0.1 4 rate 0.400044 predicted 0.4
+0.3 4 rate 1.20001 predicted 1.2
+0.6 6 rate 3.59999 predicted 3.5999999999999996
+1.2 4 rate 4.79816 predicted 4.8

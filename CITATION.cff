@@ -4,9 +4,8 @@ message: "If you use this repository, please cite it."
 type: software
 abstract: >-
   An exploratory project on what positivity of spectral weights implies for gravity:
-  a short paper on a positivity criterion for matter-dressed graviton exchange, a long
-  exploratory manuscript, numerical scripts and Lean 4 files. It is not a theory of
-  quantum gravity and has not been peer reviewed. docs/STATUS_OF_IDEAS.md says where
+  a short paper on a positivity criterion for matter-dressed graviton exchange,
+  numerical scripts and Lean 4 files. It is not a theory of quantum gravity and has not been peer reviewed. docs/STATUS_OF_IDEAS.md says where
   each idea stands, docs/WHAT_IS_PROVED.md what the Lean theorems state.
 authors:
   - family-names: Trowbridge

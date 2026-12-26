@@ -2,7 +2,7 @@
 
 This page says, for each theorem, what its **statement and hypotheses** say. The names and comments in the Lean files often claim much more. Where they differ, this page counts.
 
-**Short answer.** The proofs contain no `sorry` in the library, but almost none of the statements is about gravity. No theorem here shows that a quantum theory of gravity exists, that a fixed point exists, or that any number quoted in the monograph is right.
+**Short answer.** The proofs contain no `sorry` in the library, but almost none of the statements is about gravity. No theorem here shows that a quantum theory of gravity exists, that a fixed point exists, or that any number computed by the scripts is right.
 
 ## Classes
 
@@ -31,7 +31,7 @@ The lattice model is a sigma model on SL(4,ℝ)/SO(4). It is not invariant under
 
 ## 1. The library: `lean/QuantumGravity/QGSpectralClosures.lean`
 
-Numbers follow the order of `lean/Audit.lean` and the comments in the Lean file. The tables of the monograph number the first 64 theorems differently. Missing numbers are the 28 shared theorems, see section 3.
+Numbers follow the order of `lean/Audit.lean` and the comments in the Lean file. Missing numbers are the 28 shared theorems, see section 3.
 
 | No. | Theorem (link to line) | Class | What is proved |
 |---|---|---|---|
@@ -174,7 +174,7 @@ Main theorems only. Small helper lemmas are left out.
 ## 3. Statements that are not covered here
 
 - **The 28 shared theorems** (the numbers missing in the table) are imported from [CausalSpectralClosures](https://github.com/aarontrowbridge/CausalSpectralClosures). They are not reviewed on this page.
-- **Computational complexity.** Some shared theorems and parts of the monograph mention complexity classes. These statements are not part of what is claimed here and were not reviewed.
+- **Computational complexity.** Some shared theorems mention complexity classes. These statements are not part of what is claimed here and were not reviewed.
 
 ## 4. How this page was made, and its limits
 

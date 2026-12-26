@@ -2,8 +2,8 @@ PYTHON ?= python3
 PDFLATEX ?= pdflatex
 LAKE ?= lake
 PAPER_DIR := paper
-PAPER_TEX := qg_spectral_closures.tex
-PAPER_JOB := qg_spectral_closures_v35
+PAPER_TEX := closures_gravity.tex
+PAPER_JOB := closures_gravity
 
 .PHONY: help lean figures paper verify clean
 
@@ -11,7 +11,7 @@ help:
 	@echo "Available targets:"
 	@echo "  make lean     - Build the Lean library and list the axioms used"
 	@echo "  make figures  - Regenerate all figures into paper/figures/"
-	@echo "  make paper    - Compile the old monograph (overwrites paper/qg_spectral_closures_v35.pdf)"
+	@echo "  make paper    - Compile the short paper"
 	@echo "  make verify   - Run path check, Python syntax check, figure smoke tests and the Lean build"
 	@echo "  make clean    - Remove LaTeX auxiliary files, Python caches, and preview PNGs"
 

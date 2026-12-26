@@ -1,6 +1,6 @@
 # Where each idea stands
 
-This project explored many ideas about positivity and gravity, most of them in the 71-page manuscript [`paper/qg_spectral_closures_v35.pdf`](../paper/qg_spectral_closures_v35.pdf). This page says for each of them what came out. **Where the manuscript says something else, this page counts.**
+This project explored many ideas about positivity and gravity. This page says for each of them what came out. The names and numbers are those used in the scripts and Lean files. **Where a script, figure or comment says something else, this page counts.** "The manuscript" below is a longer working text that is not part of this repository.
 
 The assessment was made on 25 December 2026 from the text, the code and the Lean statements, mainly with AI systems. No outside expert has checked it.
 
@@ -92,7 +92,7 @@ The assessment was made on 25 December 2026 from the text, the code and the Lean
 | "Cosmic meV triangle" | **set aside** | Two of the three scales are the same number by the Friedmann equation |
 | Remnants as dark matter | **not checked** | |
 | The Big Bang was a bounce | **set aside** | In the first version the bounce is assumed. In the second it depends on the sign of one scheme-dependent term. Later unrefereed work in this project points the other way: healthy positive closures have no bounce in a flat homogeneous universe |
-| Universal limit 0.0725 on anisotropy | **set aside** | With the density derived in the same monograph the limit is 7.3, which gives no protection |
+| Universal limit 0.0725 on anisotropy | **set aside** | With the density derived in the same manuscript the limit is 7.3, which gives no protection |
 | Explanation of the low entropy of the early universe (Weyl curvature) | **not supported** | The Lean theorem contains elementary inequalities and does not state the hypothesis. The numerical part was not checked |
 | Trans-Planckian corrections and non-Gaussianity are negligible | **not checked** | The Lean statement is elementary algebra for a chosen dispersion relation |
 

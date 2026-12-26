@@ -1,6 +1,6 @@
 # QuantumGravity
 
-An exploratory project on one question: **what does positivity of spectral weights tell us about gravity?** It holds a short paper with our main result, a long exploratory manuscript that follows the idea into many directions, numerical scripts, and Lean 4 files.
+An exploratory project on one question: **what does positivity of spectral weights tell us about gravity?** It holds a short paper with our main result, numerical scripts that follow the idea into many directions, and Lean 4 files.
 
 This is not a theory of quantum gravity, and nothing here has been peer reviewed. Many of the ideas are speculative. Some worked out, some did not.
 
@@ -9,7 +9,6 @@ This is not a theory of quantum gravity, and nothing here has been peer reviewed
 | **Short paper** | [`paper/closures_gravity.pdf`](paper/closures_gravity.pdf), *Spectral closures and a positivity criterion for matter-dressed gravity* (7 pages, draft). When is the exchange of a graviton, dressed by many matter fields, free of ghosts and tachyons, and what happens otherwise? Lean files and a check script are in [`positivity/`](positivity/) |
 | **Where each idea stands** | [`docs/STATUS_OF_IDEAS.md`](docs/STATUS_OF_IDEAS.md): what holds, what holds in part, what was set aside, and why |
 | **What Lean checks** | [`docs/WHAT_IS_PROVED.md`](docs/WHAT_IS_PROVED.md): each theorem in plain words |
-| **Exploratory manuscript** | [`paper/qg_spectral_closures_v35.pdf`](paper/qg_spectral_closures_v35.pdf) (71 pages). A working record of the exploration, stated more boldly than the evidence allows. Please read it together with the status page, which takes precedence |
 
 ## What holds
 
@@ -35,7 +34,7 @@ Python 3.10 or later with `numpy` and `matplotlib`. For Lean, install [elan](htt
 make verify    # path check, Python syntax, figure tests (redraws 9 figures), Lean build
 make lean      # Lean build and list of axioms only
 make figures   # draw all figures again into paper/figures/
-make paper     # compile the exploratory manuscript (overwrites the v35 PDF)
+make paper     # compile the short paper
 ```
 
 These commands show that the code runs. They do not test the physics.
@@ -45,7 +44,7 @@ These commands show that the code runs. They do not test the physics.
 | Folder | Content |
 |---|---|
 | `docs/` | status of each idea, and a plain-language guide to the Lean files |
-| `paper/` | the short paper; the exploratory manuscript and its figures |
+| `paper/` | the short paper; `paper/figures/` holds the figures drawn by the scripts |
 | `positivity/` | Lean files and a check script for the short paper |
 | `lean/` | the Lean library; it uses [CausalSpectralClosures](https://github.com/aarontrowbridge/CausalSpectralClosures) |
 | `qg_goal/` | a lattice model and two unproved target statements |
@@ -53,7 +52,7 @@ These commands show that the code runs. They do not test the physics.
 
 ## Use of AI
 
-The derivations, Lean files, scripts and the manuscript were written largely with AI systems, mainly Gemini. Claude audited the claims in December 2026 and wrote the present documentation. Both can be wrong, and no outside expert has checked either. The responsibility is with the author.
+The derivations, Lean files, scripts and texts were written largely with AI systems, mainly Gemini. Claude audited the claims in December 2026 and wrote the present documentation. Both can be wrong, and no outside expert has checked either. The responsibility is with the author.
 
 ## Citation and licences
 
